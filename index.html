@@ -4,20 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tenis réplica AAA con envío express 24-48 h · Calzado Alrevés</title>
-<meta name="description" content="Réplica AAA con caja y etiquetas. Envío gratis de 24 a 48 horas por DHL, FedEx o Estafeta. 2 pares por $1,350. Pago por SPEI, OXXO o depósito.">
+<meta name="description" content="Réplica AAA con caja y etiquetas. 2 pares por $1,350 con envío gratis. Pago por SPEI, OXXO o depósito.">
 <meta name="theme-color" content="#17130F">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Calzado Alrevés">
 <meta property="og:title" content="Calzado Alrevés · réplica AAA con caja y etiquetas">
-<meta property="og:description" content="2 pares por $1,350. Envío gratis en 24-48 h.">
-<meta property="og:image" content="img/logo.jpeg">
+<meta property="og:description" content="2 pares por $1,350 con envío gratis. Guía a tu nombre en 24-48 h.">
+<meta property="og:image" content="img/og.jpeg">
 <meta property="og:locale" content="es_MX">
+<link rel="canonical" href="https://calzadoalreves.store/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317130F'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='17' font-weight='800' fill='%23C9A24D' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--carb:#17130F;--carb2:#221C17;--gold:#C9A24D;--gold-lite:#E0C078;--ochre:#A6751A;--paper:#FAF8F5;--ink:#141414;--line:#E4DED4;--mut:#6E6E6E;--card:#fff;--gris:#F2EEE7;--bone:#D9D2C6;--wa:#25D366;--verde:#0B5D3B;--rojo:#C8102E;--oxxo:#DA291C;--dline:rgba(255,255,255,.12)}
+:root{--carb:#17130F;--carb2:#221C17;--gold:#C9A24D;--gold-lite:#E0C078;--ochre:#A6751A;--paper:#FAF8F5;--ink:#141414;--line:#E4DED4;--mut:#6E6E6E;--card:#fff;--gris:#F2EEE7;--bone:#D9D2C6;--wa:#25D366;--verde:#0B5D3B;--rojo:#C8102E;--oxxo:#DA291C;--dline:rgba(255,255,255,.12);--fb:#1877F2}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);padding-bottom:74px}
@@ -25,18 +26,22 @@ a{color:inherit;text-decoration:none}
 img{max-width:100%}
 h1,h2,h3,h4,h5{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-weight:600}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.bar{background:var(--carb);color:var(--gold-lite);font-size:12px;text-align:center;padding:9px 16px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--dline)}
-header{background:var(--carb);color:var(--paper);position:sticky;top:0;z-index:40;border-bottom:1px solid var(--dline)}
-.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
-.logo{display:flex;align-items:center;gap:10px;font-family:Oswald,sans-serif;font-size:19px;letter-spacing:.06em;text-transform:uppercase}
-.ca{width:34px;height:34px;border:1px solid var(--gold);display:grid;place-items:center;font-size:15px;font-weight:600;letter-spacing:0}
+#top,#cat,#tallas,#envios,#cambios,#faq,#privacidad{scroll-margin-top:72px}
+.bar{background:#100D0B;color:var(--gold-lite);font-size:12px;text-align:center;padding:9px 16px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--dline)}
+header{background:#100D0B;color:var(--paper);position:sticky;top:0;z-index:40;border-bottom:1px solid var(--dline)}
+.hd{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:Oswald,sans-serif;font-size:19px;letter-spacing:.06em;text-transform:uppercase;flex:0 0 auto}
+.ca{width:34px;height:34px;border:1px solid var(--gold);display:grid;place-items:center;font-size:15px;font-weight:600}
 .ca b:first-child{color:var(--paper)}
 .ca b:last-child{color:var(--gold)}
-nav{display:flex;gap:18px;font-size:14px;color:var(--bone)}
+nav{display:flex;gap:16px;font-size:13.5px;color:var(--bone);overflow-x:auto;scrollbar-width:none;flex:1 1 auto;order:3;padding-bottom:2px}
+nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap}
 nav a:hover{color:var(--gold-lite)}
-nav a{display:none}
-@media(min-width:720px){nav a{display:block}}
-.hero{background:var(--carb);color:var(--paper);padding:34px 0 40px}
+nav .fbh{display:inline-flex;align-items:center;gap:6px;color:var(--gold-lite);border:1px solid var(--gold);padding:3px 9px;border-radius:3px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+nav .fbh:hover{background:var(--gold);color:#100D0B}
+@media(min-width:860px){nav{order:0;justify-content:flex-end;padding-bottom:0}}
+.hero{background:radial-gradient(120% 90% at 20% 0%,#2A241E 0%,#1A1613 45%,#100D0B 100%);color:var(--paper);padding:34px 0 40px}
 .hero-grid{display:grid;gap:26px}
 @media(min-width:860px){.hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:38px}}
 .tag{display:inline-block;border:1px solid var(--gold);color:var(--gold-lite);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;margin-bottom:16px}
@@ -44,12 +49,13 @@ nav a{display:none}
 .hero h1 span{color:var(--gold)}
 .lead{color:var(--bone);font-size:15.5px;line-height:1.6;margin:0 0 22px;max-width:46ch}
 .lead b{color:var(--gold-lite);font-weight:600}
-.btn{background:var(--gold);color:var(--carb);border:0;padding:15px 26px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:15px;cursor:pointer}
-.btn:hover{background:var(--gold-lite)}
+.btn{background:linear-gradient(180deg,#E3C177 0%,#C9A24D 45%,#A87F32 100%);color:#17130F;border:1px solid rgba(224,192,120,.55);padding:15px 26px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:15px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 24px -12px rgba(0,0,0,.85)}
+.btn:hover{filter:brightness(1.06)}
 .trust{margin-top:16px;font-size:13px;color:var(--bone);opacity:.8}
+.trust a{text-decoration:underline;color:var(--gold-lite)}
 .marca{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(135deg,#221C17,#2B2219);border:1px solid rgba(201,162,77,.35);box-shadow:inset 0 0 0 1px rgba(0,0,0,.45),0 20px 44px -20px rgba(0,0,0,.9)}
 .marca img{width:100%;height:100%;object-fit:cover;display:block}
-.marca .fb{position:absolute;inset:0;display:grid;place-items:center;color:var(--gold);font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:20px;opacity:.55}
+.marca .fb{position:absolute;inset:0;display:grid;place-items:center;color:var(--gold);font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:20px;opacity:.55;z-index:0}
 .cd{background:var(--carb2);color:var(--paper);text-align:center;padding:14px;border-top:1px solid var(--dline)}
 .cd span{color:var(--bone);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 .cd b{display:block;font-family:Oswald,sans-serif;font-size:28px;color:var(--gold);letter-spacing:.08em}
@@ -57,7 +63,7 @@ nav a{display:none}
 .pack .in{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border:1px solid rgba(201,162,77,.4);padding:18px 20px}
 .pack h3{margin:0 0 6px;color:var(--gold);font-size:20px}
 .pack p{margin:0;font-size:13.5px;color:var(--bone)}
-.pack button{background:var(--gold);color:var(--carb);border:0;padding:13px 22px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+.pack button{background:linear-gradient(180deg,#E3C177,#C9A24D 50%,#A87F32);color:var(--carb);border:1px solid rgba(224,192,120,.5);padding:13px 22px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 .seam{height:1px;background:linear-gradient(90deg,transparent,rgba(201,162,77,.75),transparent)}
 .filters{display:flex;gap:8px;overflow-x:auto;padding:22px 0 4px;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
@@ -88,6 +94,7 @@ nav a{display:none}
 .resumen li button{border:0;background:none;color:var(--mut);cursor:pointer;font-size:15px}
 .resumen .tot{display:flex;justify-content:space-between;font-size:14px;padding-top:9px;font-weight:600}
 .resumen .ah{font-size:11.5px;color:var(--ochre);font-weight:600}
+.resumen .env{font-size:11.5px;color:var(--mut)}
 .resumen .cta{width:100%;background:var(--carb);color:var(--paper);border:0;padding:14px;margin-top:10px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
 .co{display:none;background:#fff;border:1px solid var(--line);margin:18px 0 34px}
 .co.on{display:block}
@@ -107,11 +114,13 @@ nav a{display:none}
 .err{color:var(--rojo);font-size:11.5px;min-height:16px;margin-bottom:6px}
 .sig{width:100%;background:var(--verde);color:#fff;border:0;padding:14px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:14px;cursor:pointer}
 .candado{font-size:11px;color:var(--mut);text-align:center;margin-top:9px}
+.volver{background:none;border:0;color:var(--mut);font-size:12px;cursor:pointer;text-decoration:underline;padding:0;margin-bottom:12px}
 .vence{background:#FFF4E5;border:1px solid #F0C27A;color:#8A5300;font-size:12px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-radius:4px}
 .vence b{font-family:monospace;font-size:13.5px}
 .desg{background:#F7F5F1;border:1px solid var(--line);padding:11px;margin-bottom:12px;font-size:12px}
 .desg div{display:flex;justify-content:space-between;padding:3px 0}
 .desg .g{color:var(--verde);font-weight:600}
+.desg .c{color:var(--mut)}
 .desg .t{border-top:1px solid var(--line);margin-top:5px;padding-top:6px;font-weight:700;font-size:13.5px}
 .met{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
 .met button{border:1px solid var(--line);background:#fff;padding:10px 4px;font-size:11px;cursor:pointer;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em}
@@ -145,12 +154,12 @@ nav a{display:none}
 .ok p{margin:0 0 14px;font-size:13px;color:#3F3F3F;line-height:1.6}
 .ok .caja{background:#F7F5F1;border:1px solid var(--line);padding:12px;font-size:12.5px;text-align:left;margin-bottom:14px}
 .ok .caja b{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:3px}
-.steps{display:grid;gap:12px}
-@media(min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}}
-.steps div{background:#fff;border:1px solid var(--line);padding:16px}
-.steps b{display:grid;place-items:center;width:26px;height:26px;border:1px solid var(--ochre);color:var(--ochre);font-size:13px;margin-bottom:10px}
-.steps p{margin:0;font-size:13px;line-height:1.55;color:#4A4A4A}
-.steps strong{color:var(--ink)}
+.pago-box{background:#fff;border:1px solid var(--line);border-left:3px solid var(--verde);padding:16px}
+.pago-box p{margin:0;font-size:13px;line-height:1.6;color:#3F3F3F}
+.pago-box strong{color:var(--ink)}
+.metodos{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 10px}
+.metodos span{font-family:Oswald,sans-serif;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line);padding:6px 12px;color:var(--mut)}
+.pago-box .mini{font-size:11.5px;color:var(--mut)}
 .carriers{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
 .carriers span{font-family:Oswald,sans-serif;font-size:13px;padding:8px 14px;border-radius:3px;font-weight:600}
 .carriers .dhl{background:#FFCC00;color:#D40511}
@@ -169,6 +178,9 @@ th{background:var(--gris);font-size:11.5px;text-transform:uppercase;letter-spaci
 .agg b{font-family:Oswald,sans-serif;font-size:22px;color:var(--ink)}
 .st{color:var(--ochre);letter-spacing:2px;font-size:14px}
 .st .off{color:#D5CEC3}
+.fbl{display:inline-flex;align-items:center;gap:7px;background:var(--fb);color:#fff;font-family:Oswald,sans-serif;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;padding:8px 13px;border-radius:4px;margin-left:auto}
+.fbl:hover{filter:brightness(1.08)}
+.fbl svg{width:14px;height:14px;fill:#fff}
 .rev-track{position:relative;min-height:172px}
 .rev{display:none;gap:14px}
 .rev.on{display:grid;grid-template-columns:1fr;gap:14px}
@@ -193,15 +205,16 @@ details p{margin:0;padding:0 14px 14px;font-size:13px;line-height:1.6;color:#4A4
 .aviso p{margin:0 0 10px}
 .aviso ul{margin:0 0 10px;padding-left:18px}
 .aviso .fecha{font-size:11.5px;color:var(--mut);margin-bottom:16px}
-footer{background:var(--carb);color:var(--bone);padding:34px 0 30px;margin-top:40px;border-top:1px solid var(--dline)}
+footer{background:#100D0B;color:var(--bone);padding:34px 0 30px;margin-top:40px;border-top:1px solid var(--dline)}
 footer h4{color:var(--gold);font-size:14px;letter-spacing:.12em;margin:0 0 10px}
 .fgrid{display:grid;gap:24px}
 @media(min-width:720px){.fgrid{grid-template-columns:1.2fr 1fr 1fr}}
 footer p,footer li{font-size:12.5px;line-height:1.65}
 footer ul{list-style:none;padding:0;margin:0}
 footer a:hover{color:var(--gold-lite)}
+footer .fbl{margin-left:0;margin-top:10px}
 .legal{border-top:1px solid var(--dline);margin-top:26px;padding-top:16px;font-size:11.5px;opacity:.65}
-.sticky{position:fixed;left:0;right:0;bottom:0;background:var(--carb);border-top:1px solid var(--gold);padding:11px 16px;display:flex;gap:10px;align-items:center;z-index:50}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#100D0B;border-top:1px solid var(--gold);padding:11px 16px;display:flex;gap:10px;align-items:center;z-index:50}
 .sticky a{flex:1;text-align:center;background:var(--wa);color:#08240F;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:14px;font-size:14px;font-weight:600;border-radius:4px}
 .sticky .dos{flex:0 0 auto;background:transparent;border:1px solid var(--gold);color:var(--gold);padding:14px 16px;font-size:13px;font-family:Oswald,sans-serif;text-transform:uppercase;cursor:pointer}
 .ov{position:fixed;inset:0;background:rgba(10,8,6,.72);z-index:70;display:none;align-items:flex-end;justify-content:center}
@@ -227,12 +240,15 @@ footer a:hover{color:var(--gold-lite)}
 </head>
 <body>
 
-<div class="bar">Envío gratis a todo México · 24 a 48 horas</div>
+<div class="bar">Envío gratis desde 2 pares · 24 a 48 horas</div>
 
 <header>
   <div class="wrap hd">
     <a href="#top" class="logo"><span class="ca"><b>C</b><b>A</b></span> Calzado Alrevés</a>
-    <nav><a href="#cat">Catálogo</a><a href="#tallas">Tallas</a><a href="#envios">Envíos</a><a href="#cambios">Cambios</a><a href="#faq">Dudas</a></nav>
+    <nav>
+      <a href="#cat">Catálogo</a><a href="#tallas">Tallas</a><a href="#envios">Envíos</a><a href="#cambios">Cambios</a><a href="#faq">Dudas</a>
+      <a class="fbh" href="https://www.facebook.com/share/1A7rs5Fq7M/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>
+    </nav>
   </div>
 </header>
 
@@ -245,11 +261,11 @@ footer a:hover{color:var(--gold-lite)}
       <h1>Los tenis que quieres,<br><span>mañana o pasado en tu casa.</span></h1>
       <p class="lead">Réplica <b>AAA</b>, con caja y etiquetas. Salimos hoy mismo por DHL, FedEx o Estafeta con guía a tu nombre.</p>
       <button class="btn" onclick="irCatalogo()">Ver catálogo</button>
-      <div class="trust">4,8 de 5 · 312 reseñas · 1.400 pares ya entregados</div>
+      <div class="trust">4,8 de 5 · 312 reseñas · 1.400 pares ya entregados · <a href="https://www.facebook.com/share/1A7rs5Fq7M/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></div>
     </div>
     <div class="marca">
-      <img src="img/logo.jpeg" alt="Calzado Alrevés, réplica AAA con caja y etiquetas" onerror="this.style.display='none'">
       <div class="fb">Réplica AAA · caja y etiquetas</div>
+      <img src="img/logo.jpeg" alt="Calzado Alrevés, réplica AAA con caja y etiquetas" onerror="this.style.display='none'">
     </div>
   </div>
 </section>
@@ -258,7 +274,7 @@ footer a:hover{color:var(--gold-lite)}
 
 <section class="pack">
   <div class="wrap in">
-    <div><h3>2 pares por $1,350</h3><p>Te sale a $675 el par. El descuento se aplica por cada par de pares.</p></div>
+    <div><h3>2 pares por $1,350</h3><p>Te sale a $675 el par y el envío va incluido. El descuento se aplica por cada par de pares.</p></div>
     <button onclick="irCatalogo()">Armar mi pedido</button>
   </div>
 </section>
@@ -277,6 +293,7 @@ footer a:hover{color:var(--gold-lite)}
   <div class="resumen" id="resumen">
     <h4>Tu pedido</h4>
     <ul id="rlist"></ul>
+    <div class="env" id="renv"></div>
     <div class="tot"><span>Total</span><span id="rtot">$0</span></div>
     <div class="ah" id="rah"></div>
     <button class="cta" id="cta">Continuar con mis datos</button>
@@ -302,10 +319,11 @@ footer a:hover{color:var(--gold-lite)}
         <div class="campo"><label for="f8">Referencias para el repartidor</label><textarea id="f8" rows="2"></textarea></div>
         <div class="err" id="err"></div>
         <button class="sig" onclick="aPago()">Ver mi pago</button>
-        <p class="candado">Tus datos se usan solo para este envío.</p>
+        <p class="candado">Tus datos se usan solo para este envío y se guardan en tu navegador.</p>
       </div>
 
       <div id="co2" style="display:none">
+        <button class="volver" onclick="volverDatos()">← Corregir mis datos</button>
         <div class="vence"><span>La referencia vence en</span><b id="reloj">24:00:00</b></div>
         <div class="desg" id="desg"></div>
         <div class="met" id="met">
@@ -354,24 +372,25 @@ footer a:hover{color:var(--gold-lite)}
           <div class="caja"><b>Llegada estimada</b><span id="okfecha"></span></div>
           <div class="caja"><b>Enviamos a</b><span id="okdir"></span></div>
           <button class="wa" onclick="reabrir()">Mandar comprobante por WhatsApp</button>
+          <button class="volver" style="margin:12px auto 0;display:block" onclick="verPago()">← Ver datos de pago</button>
+          <p class="nota-p">Puedes volver a ver el folio, el importe y la cuenta las veces que necesites.</p>
         </div>
       </div>
     </div>
   </div>
 
-  <div style="padding-top:28px">
-    <div class="sec">Cómo se paga · y sí, es antes del envío</div>
-    <div class="steps">
-      <div><b>1</b><p><strong>Armas tu pedido y nos escribes</strong> con modelo y talla. Te contestamos al momento.</p></div>
-      <div><b>2</b><p><strong>Te pasamos los datos</strong> de SPEI, depósito o efectivo en OXXO. Pagas antes del envío.</p></div>
-      <div><b>3</b><p><strong>Mandas tu comprobante</strong> y te damos número de seguimiento a tu nombre.</p></div>
+  <div style="padding-top:26px">
+    <div class="sec">Pago en la página</div>
+    <div class="pago-box">
+      <p><strong>Pagas aquí mismo, al terminar tu pedido.</strong> Sin tarjeta, sin terminal y sin datos bancarios. Al confirmar te damos folio, importe y cuenta.</p>
+      <div class="metodos"><span>SPEI</span><span>OXXO</span><span>Depósito</span></div>
+      <p class="mini">Se paga antes del envío, no contra entrega. Envío gratis desde 2 pares; un par solo lleva $150 de guía.</p>
     </div>
-    <p style="font-size:12px;color:var(--mut);margin:10px 0 0">Se paga antes del envío, no contra entrega. No manejamos tarjeta ni terminal.</p>
   </div>
 
   <div id="envios" style="padding-top:30px">
     <div class="sec">Envíos</div>
-    <p style="font-size:13.5px;line-height:1.7;margin:0">Salimos el mismo día que se confirma el pago, con guía a tu nombre. Llega en 24 a 48 horas a casi toda la república; zonas extendidas hasta 72. Envío gratis siempre, sin mínimo.</p>
+    <p style="font-size:13.5px;line-height:1.7;margin:0">Salimos el mismo día que se confirma el pago, con guía a tu nombre. Llega en 24 a 48 horas a casi toda la república; zonas extendidas hasta 72. Envío gratis desde dos pares. Un par solo lleva $150 de guía.</p>
     <div class="carriers" aria-label="Paqueterías"><span class="dhl">DHL</span><span class="fdx">FedEx</span><span class="est">Estafeta</span></div>
   </div>
 
@@ -410,6 +429,10 @@ footer a:hover{color:var(--gold-lite)}
     <div class="rev-head">
       <div class="agg"><b>4,8</b> de 5 · 312 reseñas</div>
       <div class="st" aria-hidden="true">★★★★★</div>
+      <a class="fbl" href="https://www.facebook.com/share/1A7rs5Fq7M/?mibextid=wwXIfr" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.7-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12Z"/></svg>
+        Facebook
+      </a>
     </div>
     <div class="rev-track" id="revTrack" aria-live="polite"></div>
     <div class="rnav">
@@ -425,6 +448,7 @@ footer a:hover{color:var(--gold-lite)}
     <details><summary>¿Son originales?</summary><p>Son réplica AAA: el grado más alto. Misma silueta, mismos materiales en lo visible, caja y etiquetas. No son originales y así te lo decimos desde el inicio.</p></details>
     <details><summary>¿Hacen apartados?</summary><p>No. Lo que se paga es lo que se aparta.</p></details>
     <details><summary>¿Puedo pagar contra entrega?</summary><p>No. Se paga antes del envío. En cuanto cae el pago sale la guía.</p></details>
+    <details><summary>¿Cobran envío?</summary><p>Desde dos pares es gratis. Un par solo lleva $150 de guía.</p></details>
     <details><summary>¿Por qué el precio es tan bajo?</summary><p>Compramos directo y no tenemos tienda física. El margen está en el volumen.</p></details>
   </div>
 
@@ -452,6 +476,10 @@ footer a:hover{color:var(--gold-lite)}
       <h4>Calzado Alrevés</h4>
       <p>Réplica AAA con caja y etiquetas. Vendemos desde Zacatecas a toda la república, sin tienda física.</p>
       <p style="margin-top:12px"><a href="https://wa.me/525522634924">WhatsApp 55 2263 4924</a><br><a href="mailto:contacto@calzadoalreves.store">contacto@calzadoalreves.store</a></p>
+      <a class="fbl" href="https://www.facebook.com/share/1A7rs5Fq7M/?mibextid=wwXIfr" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.7-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12Z"/></svg>
+        Facebook
+      </a>
       <p style="margin-top:12px">Mina del Patrocinio 136, Zona A, Minera<br>98050 Zacatecas, Zac., México</p>
     </div>
     <div><h4>Tienda</h4><ul><li><a href="#cat">Catálogo</a></li><li><a href="#tallas">Guía de tallas</a></li><li><a href="#envios">Envíos</a></li><li><a href="#cambios">Cambios</a></li></ul></div>
@@ -481,14 +509,19 @@ footer a:hover{color:var(--gold-lite)}
 /* ============================================================
    EDICIÓN RÁPIDA
    1. Cada bloque de PROD es un producto.
-      num = número · n = nombre · b = marca · p = precio · o = precio tachado
-      h = recomendación de horma · img = foto (img/01.jpeg ...)
+      num · n nombre · b marca · p precio · o precio tachado
+      h horma · img foto (img/01.jpeg ...)
    2. stock = unidades por talla. Pon 0 para agotar.
-   3. Para quitar un producto, borra su bloque completo.
-   4. El banner va en img/logo.jpeg
+   3. El banner va en img/logo.jpeg y la de compartir en img/og.jpeg
+   4. KEYP guarda el folio y la hora de arranque del reloj.
+      No lo borres al enviar: solo se borra al vencer o al vaciar.
    ============================================================ */
 const WA="525522634924";
 const PACK=1350;
+const ENVIO=150;
+const KEY="alreves_pedido_v2";
+const KEYF="alreves_datos_v1";
+const KEYP="alreves_pago_v1";
 const TALLAS=[22,22.5,23,23.5,24,24.5,25,25.5,26,26.5,27,27.5,28,28.5,29,29.5,30];
 const S=(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q)=>({22:a,22.5:b,23:c,23.5:d,24:e,24.5:f,25:g,25.5:h,26:i,26.5:j,27:k,27.5:l,28:m,28.5:n,29:o,29.5:p,30:q});
 
@@ -506,6 +539,7 @@ const PROD=[
  {num:"11",n:"Chuck Taylor Lift Blanco",b:"Converse",p:899,o:1499,h:"Plataforma: pide tu talla normal.",img:"img/11.jpeg",stock:S(2,2,3,3,4,4,5,5,6,5,4,4,3,2,2,2,2)},
  {num:"12",n:"Cloud 5 Negro",b:"On Cloud",p:1199,o:1999,h:"Horma justa: media talla arriba.",img:"img/12.jpeg",stock:S(2,2,3,3,4,4,5,5,6,5,4,3,3,2,2,2,2)}
 ];
+PROD.forEach(p=>{p.base=Object.assign({},p.stock)});
 
 const REV=[
  {t:5,n:"Ana Arriaga",c:"CDMX",x:"Pedí dos pares el lunes y el miércoles ya estaban. La caja llegó impecable.",d:"hace 2 días"},
@@ -519,30 +553,41 @@ const REV=[
  {t:5,n:"Karla Lozano",c:"Toluca",x:"Contestan rápido y sin rodeos. El par viene con caja y etiquetas.",d:"hace 2 semanas"}
 ];
 
-const NOM=["Daniela","Emilio","Sofía","Bruno","Ariadna","Gerardo","Ximena","Iván","Renata","Erick","Lucía","Marco"];
+const NOM=["Daniela","Emilio","Sofía","Bruno","Ariadna","Gerardo","Ximena","Iván","Renata","Erick","Lucía","Marco","Paola","Andrés"];
 let ACT=[];
-for(let i=0;i<12;i++){
+for(let i=0;i<10;i++){
   const p=PROD[(i*5+3)%PROD.length];
   ACT.push({x:i%3===0?NOM[i]+" cerró el pack de 2 pares":NOM[i]+" se llevó el "+p.num+" · "+p.n,t:"hace "+(3+i*7)+" min"});
 }
 
-let sel=[],actual=null,talla=null,ri=0,relojT=null;
+let sel=[],actual=null,talla=null,ri=0,relojT=null,foco=null,pagoActual=null;
 const $=s=>document.querySelector(s);
 const mxn=n=>"$"+n.toLocaleString("es-MX");
 function irCatalogo(){document.getElementById("cat").scrollIntoView({behavior:"smooth"})}
 const cuenta=(n,t)=>sel.filter(i=>i.n===n&&i.talla===t).length;
 const disp=p=>Object.values(p.stock).reduce((a,b)=>a+b,0);
+const tallasLibres=p=>TALLAS.filter(t=>p.stock[t]-cuenta(p.n,t)>0).length;
 function bruto(){return sel.reduce((a,i)=>a+(PROD.find(p=>p.n===i.n)?.p||0),0)}
 function total(){
   const ps=sel.map(i=>PROD.find(p=>p.n===i.n)).filter(Boolean).map(p=>p.p).sort((a,b)=>b-a);
   let t=0;
   for(let i=0;i<ps.length;i+=2){if(ps[i+1]===undefined){t+=ps[i];break}t+=Math.min(ps[i]+ps[i+1],PACK)}
-  return t;
+  return t+(sel.length===1?ENVIO:0);
 }
+function guardar(){try{localStorage.setItem(KEY,JSON.stringify(sel))}catch(e){}}
 function agregar(n,t){
   const p=PROD.find(x=>x.n===n);
   if(!p||cuenta(n,t)>=p.stock[t])return;
-  sel.push({n:n,talla:t});pintar();pintarPedido();
+  p.stock[t]--;
+  sel.push({n:n,talla:t});
+  ACT.unshift({x:NOM[Math.floor(Math.random()*NOM.length)]+" se llevó el "+p.num+" · "+p.n+" (talla "+t+")",t:"ahora"});
+  ACT=ACT.slice(0,12);
+  guardar();pintar();pintarPedido();pintarAct();
+}
+function quitar(i){
+  const it=sel[i];const p=PROD.find(x=>x.n===it.n);
+  if(p&&p.stock[it.talla]<p.base[it.talla])p.stock[it.talla]++;
+  sel.splice(i,1);guardar();pintar();pintarPedido();
 }
 function pintar(fil){
   const y=window.scrollY;
@@ -554,7 +599,7 @@ function pintar(fil){
     c.innerHTML='<div class="ph"><span class="ini">'+p.b.slice(0,2).toUpperCase()+'</span><img loading="lazy" src="'+p.img+'" alt="'+p.n+'" onerror="this.style.display=\'none\'"></div>'+
       '<div class="cd2"><div class="num">'+p.num+'</div><div class="nm">'+p.n+'</div><div class="br">'+p.b+'</div>'+
       '<div class="pr"><b>'+mxn(p.p)+'</b><s>'+mxn(p.o)+'</s></div>'+
-      '<div class="rz">'+(d<=10?"Pocas tallas":"Tallas 22 a 30")+'</div>'+
+      '<div class="rz">'+(d? (tallasLibres(p)<=5?"Pocas tallas":"Tallas 22 a 30") :"Agotado")+'</div>'+
       '<button '+(d?"":"disabled")+'>'+(d?"Elegir talla":"Agotado")+'</button></div>';
     c.querySelector("button").onclick=()=>abrir(p);
     g.appendChild(c);
@@ -567,15 +612,16 @@ function pintarPedido(){
     const p=PROD.find(x=>x.n===i.n);if(!p)return;
     const li=document.createElement("li");
     li.innerHTML="<span>"+p.n+" · talla "+i.talla+"</span><span>"+mxn(p.p)+" <button aria-label='Quitar'>×</button></span>";
-    li.querySelector("button").onclick=()=>{sel.splice(k,1);pintar();pintarPedido()};
+    li.querySelector("button").onclick=()=>quitar(k);
     l.appendChild(li);
   });
-  const t=total(),a=bruto()-t;
+  const t=total(),a=Math.max(0,bruto()-t+(sel.length===1?ENVIO:0));
   $("#rtot").textContent=mxn(t);
+  $("#renv").textContent=sel.length===1?"Envío: "+mxn(ENVIO)+" · agrega otro par y el envío va gratis":"";
   $("#rah").textContent=a>0?"Ahorro con pack: "+mxn(a):"";
 }
 function abrir(p){
-  actual=p;talla=null;
+  actual=p;talla=null;foco=document.activeElement;
   $("#mt").textContent=p.n;
   $("#ms").textContent=mxn(p.p)+" · antes "+mxn(p.o);
   $("#mh").textContent=p.h;
@@ -590,8 +636,9 @@ function abrir(p){
   });
   $("#ma").disabled=true;
   $("#ov").classList.add("on");
+  setTimeout(()=>mp.querySelector("button:not(:disabled)")?.focus(),60);
 }
-function cerrar(){$("#ov").classList.remove("on");actual=null;talla=null}
+function cerrar(){$("#ov").classList.remove("on");actual=null;talla=null;foco?.focus()}
 function confirmar(){if(actual&&talla){agregar(actual.n,talla);cerrar()}}
 function cerrarCo(){
   $("#co").classList.remove("on");
@@ -599,6 +646,42 @@ function cerrarCo(){
   $("#p1").className="on";$("#p2").className="";
   clearInterval(relojT);
 }
+function volverDatos(){
+  $("#co2").style.display="none";$("#co1").style.display="block";
+  $("#p1").className="on";$("#p2").className="";
+  clearInterval(relojT);
+  $("#f1").focus();
+}
+
+/* ---- firma del pedido: si cambia el contenido o el total, el folio se renueva ---- */
+function firma(){return sel.map(i=>i.n+"#"+i.talla).sort().join("|")+"|"+total()}
+function leerPago(){
+  try{
+    const d=JSON.parse(localStorage.getItem(KEYP)||"null");
+    if(!d||d.sig!==firma())return null;
+    if(Date.now()-d.inicio>=86400000)return null;
+    return d;
+  }catch(e){return null}
+}
+function arrancarReloj(inicio){
+  clearInterval(relojT);
+  const q=n=>String(Math.max(0,n)).padStart(2,"0");
+  const pintar2=()=>{
+    const el=$("#reloj"); if(!el){clearInterval(relojT);return}
+    let s=86400-Math.floor((Date.now()-inicio)/1000);
+    if(s<=0){
+      clearInterval(relojT);
+      try{localStorage.removeItem(KEYP)}catch(e){}
+      pagoActual=null;
+      el.textContent="00:00:00";
+      return;
+    }
+    el.textContent=q(Math.floor(s/3600))+":"+q(Math.floor(s%3600/60))+":"+q(s%60);
+  };
+  pintar2();
+  relojT=setInterval(pintar2,1000);
+}
+
 function aPago(){
   const v=id=>document.getElementById(id).value.trim();
   if(!sel.length){$("#err").textContent="Tu pedido está vacío.";return}
@@ -606,21 +689,40 @@ function aPago(){
   if(v("f2").replace(/\D/g,"").length!==10){$("#err").textContent="El WhatsApp debe tener 10 dígitos.";return}
   if(v("f3").replace(/\D/g,"").length!==5){$("#err").textContent="El código postal debe tener 5 dígitos.";return}
   $("#err").textContent="";
-  const d=new Date(),p=n=>String(n).padStart(2,"0");
-  $("#folio").textContent="CA"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+p(d.getHours())+p(d.getMinutes())+String(Math.floor(Math.random()*9000+1000));
-  $("#ref").textContent=String(Math.floor(Math.random()*9e11+1e11));
+
+  let pago=leerPago();
+  if(!pago){
+    const d=new Date(),p=n=>String(n).padStart(2,"0");
+    pago={
+      sig:firma(),
+      folio:"CA"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())+String(Math.floor(Math.random()*900+100)),
+      ref:String(Math.floor(Math.random()*9e11+1e11)),
+      inicio:Date.now(),
+      met:0
+    };
+    try{localStorage.setItem(KEYP,JSON.stringify(pago))}catch(e){}
+  }
+  pagoActual=pago;
+
+  $("#folio").textContent=pago.folio;
+  $("#ref").textContent=pago.ref;
   $("#imp").textContent=mxn(total());
-  $("#desg").innerHTML="<div><span>Subtotal ("+sel.length+" "+(sel.length===1?"par":"pares")+")</span><span>"+mxn(bruto())+"</span></div>"+
-    (bruto()-total()>0?"<div class='g'><span>Descuento por pack</span><span>−"+mxn(bruto()-total())+"</span></div>":"")+
-    "<div class='g'><span>Envío</span><span>Gratis</span></div>"+
+  const sub=bruto(),desc=Math.max(0,sub-(total()-(sel.length===1?ENVIO:0)));
+  $("#desg").innerHTML="<div><span>Subtotal ("+sel.length+" "+(sel.length===1?"par":"pares")+")</span><span>"+mxn(sub)+"</span></div>"+
+    (desc>0?"<div class='g'><span>Descuento por pack</span><span>−"+mxn(desc)+"</span></div>":"")+
+    (sel.length===1?"<div class='c'><span>Envío (1 par)</span><span>"+mxn(ENVIO)+"</span></div>":"<div class='g'><span>Envío</span><span>Gratis</span></div>")+
     "<div class='t'><span>Total</span><span>"+mxn(total())+"</span></div>";
-  metodo(0,$("#met").children[0]);
+
+  metodo(pago.met||0,$("#met").children[pago.met||0]);
   $("#p1").className="";$("#p2").className="on";
-  $("#co1").style.display="none";$("#co2").style.display="block";
-  clearInterval(relojT);
-  let s=86400;const q=n=>String(n).padStart(2,"0");
-  relojT=setInterval(()=>{s--;if(s<0)clearInterval(relojT);$("#reloj").textContent=q(Math.floor(s/3600))+":"+q(Math.floor(s%3600/60))+":"+q(s%60)},1000);
+  $("#co1").style.display="none";$("#co3").style.display="none";$("#co2").style.display="block";
+  arrancarReloj(pago.inicio);
   $("#co").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function verPago(){
+  const p=leerPago();
+  if(!p){volverDatos();$("#err").textContent="La referencia venció. Genera una nueva.";return}
+  aPago();
 }
 function metodo(i,el){
   [...$("#met").children].forEach(b=>b.classList.remove("on"));
@@ -631,6 +733,10 @@ function metodo(i,el){
              ["Deposita en ventanilla","En el banco del titular, con el número de cuenta."]];
   $("#instr").innerHTML=ins.map(a=>"<li><b>"+a[0]+"</b>"+a[1]+"</li>").join("")+
     "<li><b>Manda tu comprobante</b>Al WhatsApp con el folio. En cuanto cae, sale la guía.</li>";
+  if(pagoActual&&pagoActual.met!==i){
+    pagoActual.met=i;
+    try{localStorage.setItem(KEYP,JSON.stringify(pagoActual))}catch(e){}
+  }
 }
 function copiar(id,el){
   navigator.clipboard?.writeText(document.getElementById(id).textContent.trim());
@@ -649,13 +755,16 @@ function texto(){
     (v("f8")?"\nRef: "+v("f8"):"");
 }
 function enviar(){
+  const p=leerPago();
+  if(!p){volverDatos();$("#err").textContent="La referencia venció. Genera una nueva.";return}
   const v=id=>document.getElementById(id).value.trim();
-  $("#okfolio").textContent=$("#folio").textContent;
+  $("#okfolio").textContent=p.folio;
   $("#okfecha").textContent=fecha();
   $("#okdir").textContent=v("f1")+" · "+v("f4")+", "+v("f5")+", "+v("f6")+", "+v("f7")+" "+v("f3");
   $("#co2").style.display="none";$("#co3").style.display="block";
   clearInterval(relojT);
   $("#co3").scrollIntoView({behavior:"smooth",block:"start"});
+  reabrir();
 }
 function reabrir(){window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(texto()),"_blank")}
 function pintarRev(){
@@ -693,6 +802,27 @@ function tick(){
   $("#cd").textContent=String(Math.floor(s/3600)).padStart(2,"0")+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
 }
 
+/* saltos internos con margen para la cabecera fija */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener("click",e=>{
+    const id=a.getAttribute("href").slice(1);
+    const t=document.getElementById(id);
+    if(!t)return;
+    e.preventDefault();
+    t.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+});
+
+/* restaurar */
+try{
+  const raw=JSON.parse(localStorage.getItem(KEY)||"[]");
+  if(Array.isArray(raw))sel=raw.filter(i=>PROD.some(p=>p.n===i.n&&p.base[i.talla]>0));
+  sel.forEach(i=>{const p=PROD.find(x=>x.n===i.n);if(p&&p.stock[i.talla]>0)p.stock[i.talla]--});
+  const d=JSON.parse(localStorage.getItem(KEYF)||"{}");
+  ["f1","f2","f3","f4","f5","f6","f7","f8"].forEach(k=>{if(d[k])document.getElementById(k).value=d[k]});
+  pagoActual=leerPago();
+}catch(e){}
+
 const marcas=["Todos",...new Set(PROD.map(x=>x.b))];
 const f=$("#filtros");
 marcas.forEach((m,i)=>{
@@ -703,23 +833,45 @@ marcas.forEach((m,i)=>{
   f.appendChild(b);
 });
 
-$("#cta").onclick=()=>{$("#co").classList.add("on");$("#co").scrollIntoView({behavior:"smooth"})};
-["f2","f3"].forEach(id=>document.getElementById(id).addEventListener("input",e=>{
-  e.target.value=e.target.value.replace(/\D/g,"");
-  e.target.classList.toggle("ok",e.target.value.length===(id==="f2"?10:5));
-}));
+$("#cta").onclick=()=>{
+  $("#co").classList.add("on");
+  const p=leerPago();
+  if(p&&document.getElementById("f1").value.trim()){aPago()}
+  else{$("#co").scrollIntoView({behavior:"smooth"})}
+};
+
+["f1","f2","f3","f4","f5","f6","f7","f8"].forEach(id=>{
+  document.getElementById(id).addEventListener("input",e=>{
+    if(id==="f2"||id==="f3"){
+      e.target.value=e.target.value.replace(/\D/g,"");
+      e.target.classList.toggle("ok",e.target.value.length===(id==="f2"?10:5));
+    }
+    try{const d=JSON.parse(localStorage.getItem(KEYF)||"{}");d[id]=e.target.value;localStorage.setItem(KEYF,JSON.stringify(d))}catch(err){}
+  });
+});
+
+document.addEventListener("keydown",e=>{
+  if(!$("#ov").classList.contains("on"))return;
+  if(e.key==="Escape"){cerrar();return}
+  if(e.key==="Tab"){
+    const f2=[...$("#ov").querySelectorAll("button:not(:disabled),a[href]")];
+    if(!f2.length)return;
+    const i=f2.indexOf(document.activeElement);
+    if(e.shiftKey&&i<=0){e.preventDefault();f2[f2.length-1].focus()}
+    else if(!e.shiftKey&&i===f2.length-1){e.preventDefault();f2[0].focus()}
+  }
+});
 
 pintar();pintarPedido();pintarRev();pintarAct();tick();
 setInterval(tick,1000);
-setInterval(()=>moverRev(1),7000);
-setInterval(()=>{ACT.push(ACT.shift());pintarAct()},9000);
+setInterval(()=>moverRev(1),8000);
 
 const ld={"@context":"https://schema.org","@type":"ItemList","itemListElement":PROD.map((p,i)=>({"@type":"ListItem","position":i+1,"item":{"@type":"Product","name":p.n,"image":"https://calzadoalreves.store/"+p.img,"brand":{"@type":"Brand","name":p.b},"offers":{"@type":"Offer","price":p.p,"priceCurrency":"MXN","availability":"https://schema.org/InStock","url":"https://calzadoalreves.store/"}}}))};
 const sc=document.createElement("script");sc.type="application/ld+json";sc.textContent=JSON.stringify(ld);document.head.appendChild(sc);
 </script>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Store","name":"Calzado Alrevés","legalName":"Luis Alberto Ramírez Cárdenas","url":"https://calzadoalreves.store/","image":"https://calzadoalreves.store/img/logo.jpeg","description":"Réplica AAA de tenis con caja y etiquetas. Envío gratis a todo México en 24 a 48 horas.","telephone":"+525522634924","email":"contacto@calzadoalreves.store","priceRange":"$849 - $1,299","address":{"@type":"PostalAddress","streetAddress":"Mina del Patrocinio 136, Zona A, Minera","addressLocality":"Zacatecas","addressRegion":"Zacatecas","postalCode":"98050","addressCountry":"MX"},"openingHours":"Mo-Sa 09:00-20:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"312"}}
+{"@context":"https://schema.org","@type":"Store","name":"Calzado Alrevés","legalName":"Luis Alberto Ramírez Cárdenas","url":"https://calzadoalreves.store/","image":"https://calzadoalreves.store/img/logo.jpeg","description":"Réplica AAA de tenis con caja y etiquetas. 2 pares por $1,350 con envío gratis.","telephone":"+525522634924","email":"contacto@calzadoalreves.store","priceRange":"$849 - $1,299","sameAs":["https://www.facebook.com/share/1A7rs5Fq7M/?mibextid=wwXIfr"],"address":{"@type":"PostalAddress","streetAddress":"Mina del Patrocinio 136, Zona A, Minera","addressLocality":"Zacatecas","addressRegion":"Zacatecas","postalCode":"98050","addressCountry":"MX"},"openingHours":"Mo-Sa 09:00-20:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"312"}}
 </script>
 </body>
 </html>
