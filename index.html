@@ -78,11 +78,12 @@ nav .fbh:hover{background:var(--gold);color:#100D0B}
 .sub2{font-size:12px;color:var(--mut);margin:0 0 12px;line-height:1.55}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
-.card.pick{border-color:var(--carb);box-shadow:0 0 0 1px var(--carb)}
-.ph{position:relative;aspect-ratio:1;background:#fff;overflow:hidden;border-bottom:1px solid #F2EDE6}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:9%;display:block;transition:transform .4s ease}
-.card:hover .ph img{transform:scale(1.05)}
+.card.tuyo{border-color:var(--carb);box-shadow:0 0 0 1px var(--carb)}
+.ph{position:relative;aspect-ratio:1;background:#fff;overflow:hidden;border-bottom:1px solid #F2EDE6;padding:9%;min-width:0}
+.ph img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;transition:transform .4s ease}
+@media(hover:hover){.card:hover .ph img{transform:scale(1.05)}}
 .ph .ph-fb{display:none;position:absolute;inset:0;place-items:center;font-family:Oswald,sans-serif;font-size:24px;letter-spacing:.12em;color:#C4BAA9;background:repeating-linear-gradient(135deg,#F8F6F2,#F8F6F2 9px,#F2EDE5 9px,#F2EDE5 18px)}
+.ph.sinfoto{padding:0}
 .ph.sinfoto .ph-fb{display:grid}
 .b11{position:absolute;top:8px;right:8px;z-index:3;background:var(--carb);color:var(--gold-lite);font-family:Oswald,sans-serif;font-size:10px;letter-spacing:.1em;padding:3px 7px;border-radius:3px;border:1px solid var(--ochre)}
 .cn{position:absolute;top:8px;left:8px;z-index:3;background:var(--verde);color:#fff;font-family:Oswald,sans-serif;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;padding:3px 7px;border-radius:3px}
@@ -552,6 +553,8 @@ footer .fbl{margin-left:0;margin-top:10px}
       fondo blanco liso, mismo ángulo en todos, ~1000 px de lado.
    4. KEYP guarda el folio y la hora de arranque del reloj.
       No lo borres al enviar: solo se borra al vencer o al vaciar.
+   5. OJO con los nombres de clase: la tarjeta en pedido usa .tuyo
+      y la cuadrícula de tallas usa .pick. No los cruces.
    ============================================================ */
 const WA="525522634924";
 const PACK=1350;
@@ -640,7 +643,7 @@ function pintar(fil){
   PROD.filter(p=>!fil||fil==="Todos"||p.b===fil).forEach(p=>{
     const c=document.createElement("article");
     const enPedido=sel.some(i=>i.n===p.n);
-    c.className="card"+(enPedido?" pick":"");
+    c.className="card"+(enPedido?" tuyo":"");
     const d=disp(p);
     c.innerHTML='<div class="ph">'+(enPedido?'<span class="cn">En tu pedido</span>':'')+
       '<span class="ph-fb">'+p.num+'</span>'+
