@@ -190,11 +190,11 @@ nav .fbh:hover{background:var(--gold);color:#100D0B}
 .acts .all{background:#0B3C74;color:#fff}
 .acts .shr{background:#fff;border:1px solid #C9DCF0;color:#0B3C74}
 .tk{position:relative;background:#fff;border:1px solid #EADFD6;border-radius:14px;overflow:hidden;box-shadow:0 18px 34px -24px rgba(23,19,15,.45)}
-.tk .top{background:linear-gradient(150deg,#DA291C,#AF180E);padding:12px 16px;display:flex;align-items:center;gap:11px;color:#fff}
-.tk .top .lg{background:transparent;width:124px;display:flex;align-items:center;flex:0 0 auto}
-.tk .top .lg img,.tk .top .lg svg{display:block;width:124px;height:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.22))}
+.tk .top{background:linear-gradient(150deg,#DA291C,#AF180E);padding:14px 16px 15px;display:flex;align-items:center;gap:12px;color:#fff}
+.tk .top .lg{background:#fff;border-radius:10px;padding:7px 10px;display:flex;align-items:center;flex:0 0 auto;box-shadow:0 5px 14px rgba(0,0,0,.25)}
+.tk .top .lg img,.tk .top .lg svg{display:block;width:104px;height:auto}
 .tk .top b{font-family:Oswald,sans-serif;font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;opacity:.95}
-.tk .cut{position:relative;height:1px;margin:0 16px;background:repeating-linear-gradient(90deg,#E4D8CF 0 7px,transparent 7px 14px)}
+.tk .cut{position:relative;height:1px;margin:7px 16px 0;background:repeating-linear-gradient(90deg,#E4D8CF 0 7px,transparent 7px 14px)}
 .tk .cut:before,.tk .cut:after{content:"";position:absolute;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:1px solid #EADFD6}
 .tk .cut:before{left:-25px}
 .tk .cut:after{right:-25px}
@@ -1235,7 +1235,7 @@ async function descargar(el){
   el.disabled=true;
   try{
     await (document.fonts?document.fonts.ready:Promise.resolve());
-    const AZUL="#2E3A48", W=720, pad=40, H=1290;
+    const AZUL="#2E3A48", W=720, pad=40, H=1500;
     const c=document.createElement("canvas");
     c.width=W;c.height=H;
     const x=c.getContext("2d");
@@ -1260,27 +1260,34 @@ async function descargar(el){
     y+=lh+30;
 
     x.textAlign="left";x.fillStyle=AZUL;x.font="700 36px Inter,Arial,sans-serif";
-    y=envolver(x,"¡Referencia de pago OXXO generada!",pad,y,W-pad*2,44)+22;
+    y=envolver(x,"¡Referencia de pago OXXO generada!",pad,y,W-pad*2,44)+24;
 
+    /* tarjeta de datos */
     const ct=y;
-    const hw=(W-pad*2)/2;
+    const cpad=pad+30, cw=W-pad*2-60, hw=cw/2;
+    y+=34;
+
+    x.textAlign="left";
     x.strokeStyle="#DCDCDC";x.lineWidth=2;
-    x.beginPath();x.moveTo(pad+hw,y+118);x.lineTo(pad+hw,y);x.stroke();
-    x.beginPath();x.moveTo(pad,y+118);x.lineTo(W-pad,y+118);x.stroke();
-    x.fillStyle=AZUL;x.font="400 23px Inter,Arial,sans-serif";
-    x.fillText("Fecha de",pad+30,y+22);x.fillText("vencimiento",pad+30,y+52);x.fillText("Monto",pad+hw+30,y+22);
-    x.font="700 30px Inter,Arial,sans-serif";
-    x.fillText(d2(vd.getDate())+"/"+d2(vd.getMonth()+1)+"/"+vd.getFullYear(),pad+30,y+82);
-    x.fillText("MXN",pad+hw+30,y+52);
-    x.fillText(total().toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2}),pad+hw+30,y+84);
-    y+=142;
+    rrect(x,cpad,y,cw,132,12);x.stroke();
+    x.beginPath();x.moveTo(cpad+hw,y);x.lineTo(cpad+hw,y+132);x.stroke();
+    x.fillStyle=AZUL;x.font="400 21px Inter,Arial,sans-serif";
+    x.fillText("Fecha de vencimiento",cpad+22,y+24);
+    x.fillText("Monto",cpad+hw+22,y+24);
+    x.font="700 28px Inter,Arial,sans-serif";
+    x.fillText(d2(vd.getDate())+"/"+d2(vd.getMonth()+1)+"/"+vd.getFullYear(),cpad+22,y+60);
+    x.fillText("MXN",cpad+hw+22,y+60);
+    x.fillText(total().toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2}),cpad+hw+22,y+98);
+    y+=132+30;
 
     x.textAlign="center";
-    x.font="700 32px Inter,Arial,sans-serif";
-    x.fillText("Datos para pago",W/2,y);y+=46;
-    x.font="400 23px Inter,Arial,sans-serif";
-    y=envolver(x,"El importe será acreditado en su cuenta en menos de 12 minutos luego de hecho el pago en OXXO.",W/2,y,W-pad*2-60,31)+24;
+    x.font="700 30px Inter,Arial,sans-serif";
+    x.fillText("Datos para pago",W/2,y);y+=44;
+    x.textAlign="left";
+    x.font="400 22px Inter,Arial,sans-serif";
+    y=envolver(x,"El importe será acreditado en su cuenta en menos de 12 minutos luego de hecho el pago en OXXO.",cpad,y,cw,30)+26;
 
+    /* perforación */
     x.save();
     x.strokeStyle="#D8D3CB";x.lineWidth=2;x.setLineDash([9,9]);
     x.beginPath();x.moveTo(pad,y);x.lineTo(W-pad,y);x.stroke();
@@ -1288,45 +1295,58 @@ async function descargar(el){
     x.fillStyle="#EFECE7";x.strokeStyle="#DCD8D2";x.lineWidth=2;
     x.beginPath();x.arc(pad,y,13,0,Math.PI*2);x.fill();x.stroke();
     x.beginPath();x.arc(W-pad,y,13,0,Math.PI*2);x.fill();x.stroke();
-    y+=28;
+    y+=30;
 
+    /* QR real en lugar del código de barras */
     const num=REF_OXXO.replace(/\s/g,"");
-    const mods=barras(num);
-    const ancho=Math.min(2.6,460/mods.length);
-    let bx=pad+(W-pad*2-ancho*mods.length)/2;
-    x.fillStyle="#141414";
-    for(let i=0;i<mods.length;i++){
-      const w=+mods[i]*ancho;
-      if(i%2===0)x.fillRect(bx,y,w,104);
-      bx+=w;
+    const qs=240;
+    const qrImg=await cargarImg("img/oxxo.jpeg");
+    if(qrImg){
+      x.imageSmoothingEnabled=false;
+      x.drawImage(qrImg,(W-qs)/2,y,qs,qs);
+      x.imageSmoothingEnabled=true;
+    }else{
+      x.strokeStyle="#DCDCDC";x.lineWidth=2;
+      x.strokeRect((W-qs)/2,y,qs,qs);
+      x.fillStyle="#6E6E6E";x.font="400 18px Inter,Arial,sans-serif";
+      x.textAlign="center";x.fillText("QR no disponible",W/2,y+qs/2);x.textAlign="left";
     }
-    y+=104+20;
+    y+=qs+22;
 
-    x.font="400 25px monospace";
+    /* número */
+    x.fillStyle="#141414";x.font="400 25px monospace";x.textAlign="center";
     const esp=9;
     let tw=0;
     for(const ch of num)tw+=x.measureText(ch).width+esp;
     let nx=(W-tw+esp)/2;
     for(const ch of num){x.fillText(ch,nx,y);nx+=x.measureText(ch).width+esp;}
-    y+=52;
+    y+=50;
 
-    x.fillStyle="#6C8FD6";rrect(x,pad+30,y,W-pad*2-60,54,6);x.fill();
+    x.fillStyle="#6E6E6E";x.font="400 18px Inter,Arial,sans-serif";
+    x.fillText("Escanea el QR o dicta el número en caja",W/2,y);
+    y+=28;
+
+    /* botón imprimir */
+    x.fillStyle="#6C8FD6";rrect(x,cpad,y,cw,54,6);x.fill();
     x.fillStyle="#fff";x.font="400 26px Inter,Arial,sans-serif";
     x.fillText("Imprimir",W/2+11,y+14);
     x.strokeStyle="#fff";x.lineWidth=3;x.lineCap="round";x.lineJoin="round";
     x.beginPath();x.moveTo(W/2-52,y+16);x.lineTo(W/2-52,y+38);x.stroke();
     x.beginPath();x.moveTo(W/2-59,y+30);x.lineTo(W/2-52,y+39);x.lineTo(W/2-45,y+30);x.stroke();
-    y+=54+26;
+    y+=54+28;
+
+    /* borde de la tarjeta */
     x.strokeStyle="#DCDCDC";x.lineWidth=2;
     rrect(x,pad,ct,W-pad*2,y-ct,16);x.stroke();
-    y+=26;
+    y+=28;
 
+    x.textAlign="left";
     const ic=y;
     x.strokeStyle="#2B4A7D";x.lineWidth=6;x.lineCap="round";x.lineJoin="round";
     rrect(x,pad+6,ic+6,34,34,9);x.stroke();
     x.beginPath();x.moveTo(pad+23,ic+15);x.lineTo(pad+23,ic+30);x.stroke();
     x.beginPath();x.moveTo(pad+17,ic+24);x.lineTo(pad+23,ic+31);x.lineTo(pad+29,ic+24);x.stroke();
-    x.textAlign="left";x.fillStyle=AZUL;x.font="700 30px Inter,Arial,sans-serif";
+    x.fillStyle=AZUL;x.font="700 30px Inter,Arial,sans-serif";
     x.fillText("Importante",pad+52,ic+6);
     y=ic+58;
     x.font="400 21px Inter,Arial,sans-serif";
