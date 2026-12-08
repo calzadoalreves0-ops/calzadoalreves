@@ -34,6 +34,7 @@ h1,h2,h3,h4,h5{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;let
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 #top,#cat,#resumen,#tallas,#envios,#cambios,#faq,#privacidad{scroll-margin-top:72px}
 .bar{background:#100D0B;color:var(--gold-lite);font-size:12px;text-align:center;padding:9px 16px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--dline)}
+.bar.cerrado{background:#2B1008;color:#F0B27A;border-bottom-color:#4A2113}
 header{background:#100D0B;color:var(--paper);position:sticky;top:0;z-index:40;border-bottom:1px solid var(--dline)}
 .hd{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font-family:Oswald,sans-serif;font-size:19px;letter-spacing:.06em;text-transform:uppercase;flex:0 0 auto}
@@ -280,12 +281,16 @@ th{background:var(--gris);font-size:11.5px;text-transform:uppercase;letter-spaci
 .revc .who b{color:var(--ink);display:block;font-size:12.5px}
 .rnav{display:flex;gap:8px;margin-top:12px}
 .rnav button{width:34px;height:34px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14px}
-.act{display:grid;gap:1px;background:#fff;border:1px solid var(--line);margin-top:10px;max-height:330px;overflow:auto;scrollbar-width:thin}
-.act div{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;font-size:11.8px;line-height:1.35;border-bottom:1px solid #F3EEE7;background:#fff}
+.act{display:grid;gap:1px;background:#fff;border:1px solid var(--line);margin-top:10px;max-height:400px;overflow:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.act div{display:flex;flex-direction:column;gap:4px;padding:12px 13px 13px;font-size:12.5px;line-height:1.5;border-bottom:1px solid #F3EEE7;background:#fff}
 .act div:last-child{border:0}
-.act span{color:var(--mut);font-size:10.5px;flex:0 0 auto}
+.act span{color:var(--mut);font-size:10.5px;letter-spacing:.03em;margin-top:1px}
+.act div.cierre{background:#EEF4F0;color:#0B5D3B;font-weight:600}
+.act div.cierre span{color:#1B7A3E;font-weight:600}
 @media(min-width:760px){
 .act{grid-template-columns:1fr 1fr;max-height:none;overflow:visible}
+.act div{flex-direction:row;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 13px;font-size:12px;line-height:1.4}
+.act span{flex:0 0 auto;font-size:10.5px;margin-top:0}
 .act div:nth-child(2n+1){border-right:1px solid #F3EEE7}
 }
 details{background:#fff;border:1px solid var(--line);margin-bottom:8px}
@@ -378,7 +383,7 @@ body{background:#fff;padding:0}
   </div>
 </section>
 
-<div class="cd"><span>El pack de hoy se cierra en</span><b id="cd">21:21:29</b></div>
+<div class="cd"><span id="cdlb">El pack de hoy se cierra en</span><b id="cd">21:21:29</b></div>
 
 <section class="pack">
   <div class="wrap in">
@@ -529,6 +534,7 @@ body{background:#fff;padding:0}
           <div class="caja"><b>Enviamos a</b><span id="okdir"></span></div>
           <button class="wa" onclick="reabrir()">Mandar comprobante por WhatsApp</button>
           <button class="volver" style="margin:12px auto 0;display:block" onclick="verPago()">← Ver datos de pago</button>
+          <p class="nota-p" id="okaviso"></p>
           <p class="nota-p">Puedes volver a ver el folio, el importe y la cuenta las veces que necesites.</p>
         </div>
       </div>
@@ -596,7 +602,7 @@ body{background:#fff;padding:0}
       <button aria-label="Reseñas siguientes" onclick="moverRev(1)">→</button>
     </div>
     <div class="sec">Lo último que se llevaron</div>
-    <p class="sub2" id="actn">41 pedidos hoy</p>
+    <p class="sub2" id="actn">1 pedido hoy</p>
     <div class="act" id="act"></div>
   </div>
 
@@ -618,7 +624,7 @@ body{background:#fff;padding:0}
       <p class="fecha">Última modificación: 6 de diciembre de 2026.</p>
       <h4>Identidad y domicilio del responsable</h4>
       <p><strong>Luis Alberto Ramírez Cárdenas</strong>, en lo sucesivo "Calzado Alrevés", con domicilio en Mina del Patrocinio 136, Zona A, Minera, C.P. 98050, Zacatecas, Zac., México, es el responsable del tratamiento de sus datos personales.</p>
-      <p>Contacto: contacto@calzadoalreves.store, 55 2263 4924, lunes a sábado de 9:00 a 20:00.</p>
+      <p>Contacto: contacto@calzadoalreves.store, 55 2263 4924, lunes a sábado de 8:00 a 21:30.</p>
       <h4>Datos que recabamos</h4>
       <p>Nombre, teléfono, dirección de entrega y correo. Tipo de dispositivo y páginas visitadas al navegar. No recabamos datos sensibles ni financieros.</p>
       <h4>Para qué los usamos</h4>
@@ -641,7 +647,7 @@ body{background:#fff;padding:0}
         Facebook
       </a>
       <p style="margin-top:12px">Mina del Patrocinio 136, Zona A, Minera<br>98050 Zacatecas, Zac., México</p>
-      <p style="margin-top:8px">Respondemos WhatsApp en menos de 10 minutos, lunes a sábado de 9:00 a 20:00.</p>
+      <p style="margin-top:8px">Respondemos WhatsApp en menos de 10 minutos, lunes a sábado de 8:00 a 21:30.</p>
     </div>
     <div><h4>Tienda</h4><ul><li><a href="#cat">Catálogo</a></li><li><a href="#tallas">Guía de tallas</a></li><li><a href="#envios">Envíos</a></li><li><a href="#cambios">Cambios</a></li></ul></div>
     <div><h4>Datos del proveedor</h4><ul><li>Luis Alberto Ramírez Cárdenas</li><li>Mina del Patrocinio 136, Zona A, Minera</li><li>98050 Zacatecas, Zac.</li><li><a href="mailto:contacto@calzadoalreves.store">contacto@calzadoalreves.store</a></li><li><a href="https://wa.me/525522634924">55 2263 4924</a></li><li><a href="#privacidad">Aviso de privacidad</a></li></ul></div>
@@ -688,6 +694,7 @@ const KEY="alreves_pedido_v2";
 const KEYF="alreves_datos_v1";
 const KEYP="alreves_pago_v1";
 const KEYR="alreves_rev_base";
+const KEYC="alreves_contador_v1";
 const REF_OXXO="2242 1701 8251 8225";
 const CLABE="728969000180291217";
 const VENCE_OTRO=86400000;
@@ -696,7 +703,18 @@ const TALLA_POOL=[22,22.5,22.5,23,23,23.5,24,24,24.5,25,25,25,25,25.5,26,26,26,2
 const S=(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q)=>({22:a,22.5:b,23:c,23.5:d,24:e,24.5:f,25:g,25.5:h,26:i,26.5:j,27:k,27.5:l,28:m,28.5:n,29:o,29.5:p,30:q});
 const SURTIDO=S(3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3);
 const ESCASO=S(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1);
-const limite=()=>VENCE_OTRO;
+const limite=p=>{
+  const q=p||pagoActual;
+  if(!q)return 86400000;
+  const d=new Date(q.inicio);
+  const md=d.getHours()*60+d.getMinutes();
+  if(d.getDay()===0||md>=1170){
+    const fin=new Date(d);
+    fin.setDate(fin.getDate()+1);fin.setHours(12,0,0,0);
+    return Math.max(86400000,fin.getTime()-d.getTime());
+  }
+  return 86400000;
+};
 
 const PROD=[
  {num:"01",n:"Air Force 1 '07 Blanco",b:"Nike",p:1150,o:2499,h:"Horma amplia: media talla abajo si vas justo.",img:"img/01.jpeg",stock:{...SURTIDO}},
@@ -829,6 +847,14 @@ function ape(z){
   }
   return z.a[Math.floor(Math.random()*z.a.length)];
 }
+function nomCompleto(){
+  const nom=NOM[Math.floor(Math.random()*NOM.length)];
+  const z=CIU[Math.floor(Math.random()*CIU.length)];
+  const r=Math.random();
+  if(r<.2)return {n:nom+" "+ape(z).charAt(0)+".",c:z.c};
+  if(r<.55)return {n:nom+" "+ape(z),c:z.c};
+  return {n:nom+" "+ape(z)+" "+ape(z),c:z.c};
+}
 const QR_ALT=["img/oxxo.jpg","img/oxxo.png","img/oxxo.webp"];
 function cargaQR(img){
   const i=+(img.dataset.i||0);
@@ -838,19 +864,92 @@ function cargaQR(img){
 }
 
 /* ---- actividad ---- */
-let ACT=[],nAct=41,ult="",ultP="",paso=0;
-const RITMOS=[210000,300000,360000,240000,420000];
+let ACT=[],nAct=1,ult="",ultP="",paso=0,cierrePuesto=0;
+const RITMOS=[170000,230000,200000,260000,140000];
 const etiqueta=m=>m<60?"hace "+m+" min":(m<120?"hace 1 h":(m<180?"hace 2 h":"hace "+Math.floor(m/60)+" h"));
+
+const H_REPARTO=660,H_CORTE=1170,H_CIERRA=1290;
+const mdAhora=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const esDomingo=()=>new Date().getDay()===0;
+const cerrado=()=>esDomingo()||mdAhora()>=H_CIERRA;
+
+function contadorInicia(){
+  const hoy=new Date().toDateString();
+  let d=null;
+  try{d=JSON.parse(localStorage.getItem(KEYC)||"null")}catch(e){}
+  if(!d||d.d!==hoy)d={d:hoy,n:1};
+  const a=new Date(),abre=new Date();
+  abre.setHours(8,0,0,0);
+  const mins=Math.max(0,(a-abre)/60000);
+  nAct=Math.max(d.n,1+Math.floor(mins/7),1);
+  try{localStorage.setItem(KEYC,JSON.stringify({d:hoy,n:nAct}))}catch(e){}
+  ACT=ACT.slice(0,Math.max(1,Math.min(20,nAct)));
+}
+function contadorSuma(){
+  nAct++;
+  try{localStorage.setItem(KEYC,JSON.stringify({d:new Date().toDateString(),n:nAct}))}catch(e){}
+}
+
+function pintaHorario(){
+  const bar=document.querySelector(".bar"),ct=document.getElementById("corte");
+  if(cerrado()){
+    bar.textContent=esDomingo()?"Hoy cerrado · abrimos mañana":"Los pedidos de ahora salen mañana · abrimos 8:00";
+    bar.classList.add("cerrado");
+    if(ct)ct.innerHTML="<b>Estamos cerrados.</b> Tu pedido se manda mañana.";
+  }else{
+    bar.textContent="Envío gratis desde 2 pares · 24 a 72 horas";
+    bar.classList.remove("cerrado");
+    if(ct)ct.innerHTML=mdAhora()>=H_CORTE
+      ? "Cerramos envíos del día. La guía sale mañana."
+      : "<b>Alcanzas el envío de hoy</b> si pagas antes de las 19:30.";
+  }
+}
+
+function cierreDeHoy(){
+  const d=new Date(),md=d.getHours()*60+d.getMinutes();
+  if(md>=H_CIERRA){
+    if(cierrePuesto===2)return;
+    cierrePuesto=2;
+    ACT=ACT.filter(a=>!a.cierre);
+    ACT.unshift({x:"Cerramos por hoy · abrimos mañana",t:etiqueta(md-H_CIERRA),e:0,cierre:true});
+    pintarAct();
+    return;
+  }
+  if(cierrePuesto||md<H_CORTE)return;
+  cierrePuesto=1;
+  ACT.unshift({x:"Cerramos envíos del día · las guías salen mañana",t:etiqueta(md-H_CORTE),e:0,cierre:true});
+  pintarAct();
+}
+
+const ahoraMs=Date.now();
+const abre=new Date();abre.setHours(8,0,0,0);
+const reparto=new Date();reparto.setHours(11,0,0,0);
+const cierra=new Date();cierra.setHours(21,30,0,0);
+const iniRep=Math.max(reparto.getTime(),abre.getTime());
+const finRep=Math.min(ahoraMs,cierra.getTime());
+const hayRepartos=ahoraMs>reparto.getTime() && finRep>iniRep && !esDomingo();
+
 let acum=1;
 for(let i=0;i<60;i++){
   const p=PROD[(i*7+2)%PROD.length];
-  const z=CIU[(i*13+4)%CIU.length];
-  const n=NOM[(i*7+1)%NOM.length]+" "+ape(z);
-  const c=z.c;
+  const nom=nomCompleto();
+  const n=nom.n,c=nom.c;
   const tl=TALLA_POOL[(i*11+5)%TALLA_POOL.length];
-  ACT.push({x:i%3===0?n+" de "+c+" cerró el pack de 2 pares":n+" de "+c+" se llevó el "+p.num+" · "+p.n+" (talla "+tl+")",t:etiqueta(acum)});
-  acum+=1+Math.floor(Math.random()*4);
+  const tipo=i%4;
+  const viejo=(tipo===1||tipo===2)&&hayRepartos;
+  let edad=acum;
+  if(viejo){
+    const m=iniRep+Math.random()*(finRep-iniRep);
+    edad=Math.max(1,Math.round((ahoraMs-m)/60000));
+  }
+  const txt = tipo===0 ? n+" de "+c+" cerró el pack de 2 pares"
+    : (tipo===1&&hayRepartos) ? n+" de "+c+" confirmó que llegó el "+p.num+" · "+p.n
+    : (tipo===2&&hayRepartos) ? n+" de "+c+" confirmó la entrega y calificó con 5 estrellas"
+    : n+" de "+c+" se llevó el "+p.num+" · "+p.n+" (talla "+tl+")";
+  ACT.push({x:txt,t:etiqueta(edad),e:edad});
+  if(!viejo)acum+=1+Math.floor(Math.random()*4);
 }
+ACT.sort((a,b)=>a.e-b.e);
 
 let sel=[],actual=null,talla=null,ri=0,relojT=null,foco=null,pagoActual=null,metodoSel=0,metTocado=false;
 const $=s=>document.querySelector(s);
@@ -1018,7 +1117,7 @@ function arrancarReloj(inicio,ms){
 function pintaReloj(){
   const a=$("#reloj"),b=$("#reloj2");
   if(!pagoActual)return;
-  let s=Math.floor((limite()-(Date.now()-pagoActual.inicio))/1000);
+  let s=Math.floor((limite(pagoActual)-(Date.now()-pagoActual.inicio))/1000);
   if(s<0)s=0;
   const q=n=>String(n).padStart(2,"0");
   const t=q(Math.floor(s/3600))+":"+q(Math.floor(s%3600/60))+":"+q(s%60);
@@ -1063,7 +1162,7 @@ function pintaCab(pago,i){
         '<div class="bd">'+
           '<div class="est"><i></i>Pendiente de pago</div>'+
           '<div class="row2">'+
-            '<div><span>Vence · válida 24 h</span><b>'+p(vd.getDate())+"/"+p(vd.getMonth()+1)+"/"+vd.getFullYear()+'</b></div>'+
+            '<div><span>Vence</span><b>'+p(vd.getDate())+"/"+p(vd.getMonth()+1)+"/"+vd.getFullYear()+'</b></div>'+
             '<div><span>Monto</span><b>MXN '+total().toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})+'</b></div>'+
           '</div>'+
           '<div class="venc">Vence en <b id="reloj2">24:00:00</b></div>'+
@@ -1156,10 +1255,7 @@ function metodo(i){
        ["Entra a tu app del banco","Pega la CLABE, el importe exacto y el folio en el concepto."]];
   $("#instr").innerHTML=ins.map(a=>"<li><b>"+a[0]+"</b>"+a[1]+"</li>").join("")+
     "<li><b>Manda tu comprobante</b>Al WhatsApp con el folio. En cuanto cae, sale la guía.</li>";
-  const ct=$("#corte");
-  if(ct)ct.innerHTML = new Date().getHours()<18
-    ? "<b>Alcanzas el envío de hoy</b> si pagas en las próximas horas."
-    : "Pagando después de las 18:00, la guía sale mañana.";
+  pintaHorario();
   if(pagoActual){
     pintaCab(pagoActual,i);
     arrancarReloj(pagoActual.inicio,limite(pagoActual));
@@ -1262,7 +1358,6 @@ async function descargar(el){
     x.textAlign="left";x.fillStyle=AZUL;x.font="700 36px Inter,Arial,sans-serif";
     y=envolver(x,"¡Referencia de pago OXXO generada!",pad,y,W-pad*2,44)+24;
 
-    /* tarjeta de datos */
     const ct=y;
     const cpad=pad+30, cw=W-pad*2-60, hw=cw/2;
     y+=34;
@@ -1287,7 +1382,6 @@ async function descargar(el){
     x.font="400 22px Inter,Arial,sans-serif";
     y=envolver(x,"El importe será acreditado en su cuenta en menos de 12 minutos luego de hecho el pago en OXXO.",cpad,y,cw,30)+26;
 
-    /* perforación */
     x.save();
     x.strokeStyle="#D8D3CB";x.lineWidth=2;x.setLineDash([9,9]);
     x.beginPath();x.moveTo(pad,y);x.lineTo(W-pad,y);x.stroke();
@@ -1297,7 +1391,6 @@ async function descargar(el){
     x.beginPath();x.arc(W-pad,y,13,0,Math.PI*2);x.fill();x.stroke();
     y+=30;
 
-    /* QR real en lugar del código de barras */
     const num=REF_OXXO.replace(/\s/g,"");
     const qs=240;
     const qrImg=await cargarImg("img/oxxo.jpeg");
@@ -1313,7 +1406,6 @@ async function descargar(el){
     }
     y+=qs+22;
 
-    /* número */
     x.fillStyle="#141414";x.font="400 25px monospace";x.textAlign="center";
     const esp=9;
     let tw=0;
@@ -1326,7 +1418,6 @@ async function descargar(el){
     x.fillText("Escanea el QR o dicta el número en caja",W/2,y);
     y+=28;
 
-    /* botón imprimir */
     x.fillStyle="#6C8FD6";rrect(x,cpad,y,cw,54,6);x.fill();
     x.fillStyle="#fff";x.font="400 26px Inter,Arial,sans-serif";
     x.fillText("Imprimir",W/2+11,y+14);
@@ -1335,7 +1426,6 @@ async function descargar(el){
     x.beginPath();x.moveTo(W/2-59,y+30);x.lineTo(W/2-52,y+39);x.lineTo(W/2-45,y+30);x.stroke();
     y+=54+28;
 
-    /* borde de la tarjeta */
     x.strokeStyle="#DCDCDC";x.lineWidth=2;
     rrect(x,pad,ct,W-pad*2,y-ct,16);x.stroke();
     y+=28;
@@ -1414,6 +1504,9 @@ function enviar(){
   $("#okfolio").textContent=p.folio;
   $("#okfecha").textContent=fecha();
   $("#okdir").textContent=v("f1")+" · "+v("f4")+", "+v("f5")+", "+v("f6")+", "+v("f7")+" "+v("f3");
+  $("#okaviso").textContent = cerrado()
+    ? "Estamos cerrados. Tu pago se confirma mañana a las 8:00."
+    : "";
   $("#co2").style.display="none";$("#co3").style.display="block";
   clearInterval(relojT);
   $("#co3").scrollIntoView({behavior:"smooth",block:"start"});
@@ -1435,7 +1528,7 @@ function reabrir(){
     t:"ahora"
   });
   ACT=ACT.slice(0,90);
-  nAct++;
+  contadorSuma();
   pintarAct();
   window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(texto()),"_blank");
 }
@@ -1486,39 +1579,59 @@ function envejecer(){
   });
 }
 function chispa(){
+  cierreDeHoy();
+  const hoy=new Date();
+  const md2=hoy.getHours()*60+hoy.getMinutes();
+  if(md2>=H_CIERRA)return;
   let n,c,p,k=0;
   do{
-    const z=CIU[Math.floor(Math.random()*CIU.length)];
-    n=NOM[Math.floor(Math.random()*NOM.length)]+" "+ape(z);
-    c=z.c;
+    const r=nomCompleto();
+    n=r.n;c=r.c;
     p=PROD[Math.floor(Math.random()*PROD.length)];
     k++;
   }while((n+c===ult||p.num===ultP)&&k<25);
   ult=n+c;ultP=p.num;
   envejecer();
-  ACT.unshift({
-    x: Math.random()<.3 ? n+" de "+c+" cerró el pack de 2 pares"
-      : n+" de "+c+" se llevó el "+p.num+" · "+p.n+" (talla "+TALLA_POOL[Math.floor(Math.random()*TALLA_POOL.length)]+")",
-    t:"ahora"
-  });
+  const enReparto = md2>=H_REPARTO && md2<H_CIERRA && !esDomingo();
+  const r=Math.random();
+  const txt = r<.28 ? n+" de "+c+" cerró el pack de 2 pares"
+    : (r<.56&&enReparto) ? n+" de "+c+" confirmó que llegó el "+p.num+" · "+p.n
+    : (r<.72&&enReparto) ? n+" de "+c+" confirmó la entrega y calificó con 5 estrellas"
+    : n+" de "+c+" se llevó el "+p.num+" · "+p.n+" (talla "+TALLA_POOL[Math.floor(Math.random()*TALLA_POOL.length)]+")";
+  ACT.unshift({x:txt,t:"ahora"});
   ACT=ACT.slice(0,90);
-  nAct++;
+  contadorSuma();
   pintarAct();
-  setTimeout(chispa, RITMOS[paso++ % RITMOS.length] + Math.random()*60000);
+  const factor = esDomingo() ? 3 : (md2>=H_CORTE ? 2.5 : 1);
+  setTimeout(chispa, (RITMOS[paso++ % RITMOS.length] + Math.random()*60000) * factor);
 }
 function pintarAct(){
   const c=$("#act");c.innerHTML="";
-  $("#actn").textContent=nAct+" pedidos hoy";
+  $("#actn").textContent=nAct===1?"1 pedido hoy":nAct+" pedidos hoy";
   ACT.slice(0,20).forEach(a=>{
     const d=document.createElement("div");
+    if(a.cierre)d.className="cierre";
     d.innerHTML="<span style='color:inherit'>"+a.x+"</span><span>"+a.t+"</span>";
     c.appendChild(d);
   });
 }
 function tick(){
-  const n=new Date(),f=new Date(n);f.setHours(24,0,0,0);
-  let s=Math.floor((f-n)/1000);
+  const n=new Date();
+  const md=n.getHours()*60+n.getMinutes();
+  let fin=new Date(n),et="El pack de hoy se cierra en";
+  if(esDomingo()||md>=H_CIERRA){
+    fin.setDate(fin.getDate()+1);fin.setHours(8,0,0,0);
+    if(fin.getDay()===0)fin.setDate(fin.getDate()+1);
+    et="Abrimos en";
+  }else{
+    fin.setHours(21,30,0,0);
+    if(md>=H_CORTE)et="Cerramos en";
+  }
+  const lb=$("#cdlb");
+  if(lb&&lb.textContent!==et)lb.textContent=et;
+  const s=Math.max(0,Math.floor((fin-n)/1000));
   $("#cd").textContent=String(Math.floor(s/3600)).padStart(2,"0")+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+  pintaHorario();
 }
 
 document.querySelectorAll('a[href^="#"]').forEach(a=>{
@@ -1585,6 +1698,9 @@ document.addEventListener("keydown",e=>{
   }
 });
 
+contadorInicia();
+cierreDeHoy();
+pintaHorario();
 pintar();pintarPedido();pintarRev();pintarAct();tick();
 setTimeout(chispa,60000);
 setInterval(tick,1000);
@@ -1595,7 +1711,7 @@ const sc=document.createElement("script");sc.type="application/ld+json";sc.textC
 </script>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Store","name":"Calzado Alrevés","legalName":"Luis Alberto Ramírez Cárdenas","url":"https://calzadoalreves.store/","image":"https://calzadoalreves.store/img/logo.jpeg","description":"Réplica de calidad original, con caja y etiquetas. 2 pares por $1,350 con envío gratis.","telephone":"+525522634924","email":"contacto@calzadoalreves.store","priceRange":"$1,075 - $1,290","sameAs":["https://www.facebook.com/share/1A7rs5Fq7M/?mibextid=wwXIfr"],"address":{"@type":"PostalAddress","streetAddress":"Mina del Patrocinio 136, Zona A, Minera","addressLocality":"Zacatecas","addressRegion":"Zacatecas","postalCode":"98050","addressCountry":"MX"},"openingHours":"Mo-Sa 09:00-20:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","reviewCount":"25"}}
+{"@context":"https://schema.org","@type":"Store","name":"Calzado Alrevés","legalName":"Luis Alberto Ramírez Cárdenas","url":"https://calzadoalreves.store/","image":"https://calzadoalreves.store/img/logo.jpeg","description":"Réplica de calidad original, con caja y etiquetas. 2 pares por $1,350 con envío gratis.","telephone":"+525522634924","email":"contacto@calzadoalreves.store","priceRange":"$1,075 - $1,290","sameAs":["https://www.facebook.com/share/1A7rs5Fq7M/?mibextid=wwXIfr"],"address":{"@type":"PostalAddress","streetAddress":"Mina del Patrocinio 136, Zona A, Minera","addressLocality":"Zacatecas","addressRegion":"Zacatecas","postalCode":"98050","addressCountry":"MX"},"openingHours":"Mo-Sa 08:00-21:30","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","reviewCount":"25"}}
 </script>
 
 </body>
