@@ -76,6 +76,7 @@ nav .fbh:hover{background:var(--gold);color:#100D0B}
 .ph{position:relative;aspect-ratio:1;background:var(--gris);overflow:hidden;display:grid;place-items:center}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .b11{position:absolute;top:8px;right:8px;z-index:3;background:var(--carb);color:var(--gold-lite);font-family:Oswald,sans-serif;font-size:10px;letter-spacing:.1em;padding:3px 7px;border-radius:3px;border:1px solid var(--ochre)}
+.cn{position:absolute;top:8px;left:8px;z-index:3;background:var(--verde);color:#fff;font-family:Oswald,sans-serif;font-size:9.5px;letter-spacing:.06em;padding:3px 7px;border-radius:3px;text-transform:uppercase}
 .cd2{padding:11px 12px 13px;display:flex;flex-direction:column;gap:5px;flex:1}
 .num{font-size:10px;letter-spacing:.12em;color:var(--mut);font-family:Oswald,sans-serif}
 .nm{font-size:13px;font-weight:600;line-height:1.3}
@@ -90,6 +91,7 @@ nav .fbh:hover{background:var(--gold);color:#100D0B}
 .pp span{font-size:9px;text-transform:uppercase;letter-spacing:.05em;color:var(--verde);font-weight:700}
 .pp b{font-size:12.5px;color:var(--verde)}
 .rz{font-size:11.5px;color:var(--mut)}
+.rz b{color:var(--rojo);font-weight:600}
 .card button{margin-top:6px;background:var(--carb);color:var(--paper);border:0;padding:11px;font-size:12.5px;font-family:Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 .card button:disabled{background:#C9C3BA;cursor:not-allowed}
 .nota{font-size:12px;color:var(--mut);line-height:1.6;margin:16px 0 0}
@@ -231,7 +233,8 @@ footer .fbl{margin-left:0;margin-top:10px}
 .mod .sub{font-size:12.5px;color:var(--mut);margin:0 0 14px}
 .mod .sub b{color:var(--ink)}
 .mod .sub s{color:var(--mut)}
-.mod .hint{background:#fff;border:1px solid var(--line);padding:10px;font-size:12.5px;line-height:1.5;margin-bottom:14px}
+.mod .hint{background:#fff;border:1px solid var(--line);padding:10px;font-size:12.5px;line-height:1.5;margin-bottom:10px}
+.mod .urg{margin:0 0 14px;font-size:11.5px;color:var(--rojo);font-weight:600;line-height:1.45}
 .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:7px;margin-bottom:16px}
 .pick button{border:1px solid var(--line);background:#fff;padding:11px 4px;font-size:13px;cursor:pointer}
 .pick button i{display:block;font-style:normal;font-size:9.5px;color:var(--mut)}
@@ -239,6 +242,8 @@ footer .fbl{margin-left:0;margin-top:10px}
 .pick button.sel{background:var(--carb);color:var(--paper);border-color:var(--carb)}
 .pick button.sel u{color:var(--gold-lite)}
 .pick button:disabled{background:#EFEAE3;color:#B5AEA4;cursor:not-allowed;text-decoration:line-through}
+.pick button.mine{background:#EFF5F1;border-color:#CFE0D6;color:var(--verde);text-decoration:none;cursor:default}
+.pick button.mine u{color:var(--verde);font-weight:600}
 .mod .add{width:100%;background:var(--carb);color:var(--paper);border:0;padding:15px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:15px;cursor:pointer}
 .mod .add:disabled{background:#C9C3BA}
 .mod .cerrar{width:100%;background:none;border:0;color:var(--mut);padding:11px;font-size:12.5px;cursor:pointer}
@@ -293,7 +298,7 @@ footer .fbl{margin-left:0;margin-top:10px}
 
   <div id="cat">
     <div class="sec">Catálogo</div>
-    <p class="sub2">Precio de tienda = lo que cuesta en tienda oficial. Nuestro precio = un par. La promo es por los dos pares juntos, con envío incluido.</p>
+    <p class="sub2">Precio de tienda = lo que cuesta en tienda oficial. Nuestro precio = un par. La promo es por los dos pares juntos, con envío incluido. Puedes llevar dos tallas del mismo modelo.</p>
     <div class="grid" id="grid"></div>
     <p class="nota">El precio de tienda es el del modelo original y puede variar según temporada. La foto es de referencia: la silueta y el modelo son los que se muestran. Cada par se entrega con caja y etiquetas.</p>
   </div>
@@ -455,6 +460,7 @@ footer .fbl{margin-left:0;margin-top:10px}
     <div class="sec">Dudas frecuentes</div>
     <details><summary>¿Qué significa 1:1?</summary><p>Es el grado más alto de réplica: copia exacta en corte, materiales a la vista, caja y etiquetas. Se le dice 1:1 porque no hay diferencia visible con el original.</p></details>
     <details><summary>¿Son originales?</summary><p>No, es réplica 1:1 de calidad original. No salen de tienda oficial y por eso el precio es una fracción del de tienda.</p></details>
+    <details><summary>¿Puedo pedir dos pares del mismo modelo?</summary><p>Sí. Elige la talla, agrégalo, y vuelve a abrir la misma ficha para la otra talla. El pack de $1,350 aplica igual, aunque los dos pares sean del mismo modelo.</p></details>
     <details><summary>¿Por qué el par suelto cuesta más que en el pack?</summary><p>Porque la guía y el manejo de una sola pieza no se reparten entre dos. En el pack viajan los dos pares en la misma guía y ahí cabe el descuento.</p></details>
     <details><summary>¿Traen factura de la marca?</summary><p>No. Traen caja, etiquetas y código de barras del modelo, pero no factura fiscal de la marca. Si necesitas factura de tu compra, te damos comprobante con nuestros datos fiscales.</p></details>
     <details><summary>¿Puedo pagar contra entrega?</summary><p>No. Se paga antes del envío. En cuanto cae el pago sale la guía.</p></details>
@@ -509,6 +515,7 @@ footer .fbl{margin-left:0;margin-top:10px}
     <h3 id="mt"></h3>
     <p class="sub" id="ms"></p>
     <div class="hint" id="mh"></div>
+    <p class="urg" id="mu"></p>
     <div class="pick" id="mp"></div>
     <button class="add" id="ma" disabled onclick="confirmar()">Agregar al pedido</button>
     <button class="cerrar" onclick="cerrar()">Cerrar</button>
@@ -522,7 +529,8 @@ footer .fbl{margin-left:0;margin-top:10px}
    1. Cada bloque de PROD es un producto.
       num · n nombre · b marca · p precio de venta · o precio de tienda (tachado)
       h horma · img foto (img/01.jpeg ...)
-   2. stock = unidades por talla. Pon 0 para agotar.
+   2. stock = unidades por talla, en orden de la 22 a la 30.
+      3 = modelo surtido (sin aviso de últimos). 1 = última pieza. 0 = agotada.
    3. El banner va en img/logo.jpeg y la de compartir en img/og.jpeg
    4. KEYP guarda el folio y la hora de arranque del reloj.
       No lo borres al enviar: solo se borra al vencer o al vaciar.
@@ -537,18 +545,24 @@ const TALLAS=[22,22.5,23,23.5,24,24.5,25,25.5,26,26.5,27,27.5,28,28.5,29,29.5,30
 const S=(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q)=>({22:a,22.5:b,23:c,23.5:d,24:e,24.5:f,25:g,25.5:h,26:i,26.5:j,27:k,27.5:l,28:m,28.5:n,29:o,29.5:p,30:q});
 
 const PROD=[
- {num:"01",n:"Air Force 1 '07 Blanco",b:"Nike",p:1150,o:2499,h:"Horma amplia: media talla abajo si vas justo.",img:"img/01.jpeg",stock:S(1,1,1,0,2,1,1,0,1,1,0,1,1,0,1,0,0)},
- {num:"02",n:"Dunk Low Panda",b:"Nike",p:1200,o:2699,h:"Horma fiel. Pide tu talla.",img:"img/02.jpeg",stock:S(1,0,1,1,1,1,0,1,1,0,1,0,1,0,0,0,0)},
- {num:"03",n:"Vomero 5 Blanco",b:"Nike",p:1260,o:2899,h:"Horma amplia: media talla abajo.",img:"img/03.jpeg",stock:S(0,1,1,0,1,1,0,1,1,0,1,0,0,0,0,0,0)},
- {num:"04",n:"Free Metcon 6 Negro",b:"Nike",p:1285,o:2799,h:"Horma justa: media talla arriba.",img:"img/04.jpeg",stock:S(1,1,0,1,1,0,1,0,1,1,0,0,1,0,0,0,0)},
- {num:"05",n:"Blazer Mid '77 Blanco",b:"Nike",p:1145,o:2299,h:"Horma amplia: media talla abajo.",img:"img/05.jpeg",stock:S(1,0,1,0,1,0,0,1,1,0,1,0,0,0,0,0,0)},
- {num:"06",n:"530 Gris Plata",b:"New Balance",p:1210,o:2499,h:"Horma amplia: media talla abajo.",img:"img/06.jpeg",stock:S(0,1,0,1,0,1,0,1,1,0,0,1,0,0,0,0,0)},
- {num:"07",n:"1096R Metálico",b:"New Balance",p:1230,o:2599,h:"Horma muy amplia: talla completa abajo.",img:"img/07.jpeg",stock:S(1,0,1,0,1,0,0,1,0,0,0,1,0,0,0,0,0)},
- {num:"08",n:"Samba Blanco",b:"Adidas",p:1155,o:2299,h:"Horma angosta: media talla arriba.",img:"img/08.jpeg",stock:S(1,1,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0)},
- {num:"09",n:"Superstar Negro",b:"Adidas",p:1120,o:2199,h:"Horma amplia: media talla abajo.",img:"img/09.jpeg",stock:S(0,1,0,1,0,0,1,0,1,0,0,0,0,0,0,0,0)},
- {num:"10",n:"Chuck 70 Negro",b:"Converse",p:1080,o:1899,h:"Horma amplia: media talla abajo.",img:"img/10.jpeg",stock:S(1,1,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0)},
- {num:"11",n:"Chuck Taylor Lift Blanco",b:"Converse",p:1130,o:1999,h:"Plataforma: pide tu talla normal.",img:"img/11.jpeg",stock:S(0,0,1,0,0,1,0,0,1,0,0,0,0,0,0,0,0)},
- {num:"12",n:"Cloud 5 Negro",b:"On Cloud",p:1285,o:3299,h:"Horma justa: media talla arriba.",img:"img/12.jpeg",stock:S(1,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0)}
+ {num:"01",n:"Air Force 1 '07 Blanco",b:"Nike",p:1150,o:2499,h:"Horma amplia: media talla abajo si vas justo.",img:"img/01.jpeg",stock:S(3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3)},
+ {num:"02",n:"Dunk Low Panda",b:"Nike",p:1200,o:2699,h:"Horma fiel. Pide tu talla.",img:"img/02.jpeg",stock:S(3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3)},
+ {num:"03",n:"Vomero 5 Blanco",b:"Nike",p:1260,o:2899,h:"Horma amplia: media talla abajo.",img:"img/03.jpeg",stock:S(3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3)},
+ {num:"04",n:"Free Metcon 6 Negro",b:"Nike",p:1285,o:2799,h:"Horma justa: media talla arriba.",img:"img/04.jpeg",stock:S(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)},
+ {num:"05",n:"Blazer Mid '77 Blanco",b:"Nike",p:1145,o:2299,h:"Horma amplia: media talla abajo.",img:"img/05.jpeg",stock:S(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)},
+ {num:"06",n:"530 Gris Plata",b:"New Balance",p:1210,o:2499,h:"Horma amplia: media talla abajo.",img:"img/06.jpeg",stock:S(3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3)},
+ {num:"07",n:"1096R Metálico",b:"New Balance",p:1230,o:2599,h:"Horma muy amplia: talla completa abajo.",img:"img/07.jpeg",stock:S(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)},
+ {num:"08",n:"Samba Blanco",b:"Adidas",p:1155,o:2299,h:"Horma angosta: media talla arriba.",img:"img/08.jpeg",stock:S(3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3)},
+ {num:"09",n:"Superstar Negro",b:"Adidas",p:1120,o:2199,h:"Horma amplia: media talla abajo.",img:"img/09.jpeg",stock:S(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)},
+ {num:"10",n:"Chuck 70 Negro",b:"Converse",p:1080,o:1899,h:"Horma amplia: media talla abajo.",img:"img/10.jpeg",stock:S(3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3)},
+ {num:"11",n:"Chuck Taylor Lift Blanco",b:"Converse",p:1130,o:1999,h:"Plataforma: pide tu talla normal.",img:"img/11.jpeg",stock:S(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)},
+ {num:"12",n:"Cloud 5 Negro",b:"On Cloud",p:1285,o:3299,h:"Horma justa: media talla arriba.",img:"img/12.jpeg",stock:S(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1)},
+ {num:"13",n:"550 Blanco y Verde",b:"New Balance",p:1220,o:2599,h:"Horma justa: media talla arriba si eres de empeine alto.",img:"img/13.jpeg",stock:S(3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3)},
+ {num:"14",n:"2002R Gris Niebla",b:"New Balance",p:1270,o:3199,h:"Horma fiel. Pide tu talla normal.",img:"img/14.jpeg",stock:S(3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3)},
+ {num:"15",n:"9060 Negro y Gris",b:"New Balance",p:1285,o:3399,h:"Horma amplia: media talla abajo si prefieres ajuste pegado.",img:"img/15.jpeg",stock:S(3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3)},
+ {num:"16",n:"740 Plata y Azul",b:"New Balance",p:1215,o:2499,h:"Horma fiel. Pide tu talla.",img:"img/16.jpeg",stock:S(3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3)},
+ {num:"17",n:"327 Beige y Café",b:"New Balance",p:1165,o:2399,h:"Horma angosta: media talla arriba.",img:"img/17.jpeg",stock:S(3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3)},
+ {num:"18",n:"530 Blanco y Marino",b:"New Balance",p:1210,o:2499,h:"Horma amplia: media talla abajo.",img:"img/18.jpeg",stock:S(3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3)}
 ];
 PROD.forEach(p=>{p.base=Object.assign({},p.stock)});
 
@@ -578,6 +592,7 @@ function irCatalogo(){document.getElementById("cat").scrollIntoView({behavior:"s
 const cuenta=(n,t)=>sel.filter(i=>i.n===n&&i.talla===t).length;
 const disp=p=>Object.values(p.stock).reduce((a,b)=>a+b,0);
 const tallasLibres=p=>TALLAS.filter(t=>p.stock[t]-cuenta(p.n,t)>0).length;
+const apremia=p=>TALLAS.some(t=>p.stock[t]-cuenta(p.n,t)<=1);
 function bruto(){return sel.reduce((a,i)=>a+(PROD.find(p=>p.n===i.n)?.p||0),0)}
 function total(){
   const ps=sel.map(i=>PROD.find(p=>p.n===i.n)).filter(Boolean).map(p=>p.p).sort((a,b)=>b-a);
@@ -605,17 +620,20 @@ function pintar(fil){
   const g=$("#grid");g.innerHTML="";
   PROD.filter(p=>!fil||fil==="Todos"||p.b===fil).forEach(p=>{
     const c=document.createElement("article");
-    c.className="card"+(sel.some(i=>i.n===p.n)?" pick":"");
+    const enCart=sel.filter(i=>i.n===p.n).length;
+    c.className="card"+(enCart?" pick":"");
     const d=disp(p);
-    c.innerHTML='<div class="ph"><img loading="lazy" src="'+p.img+'" alt="'+p.n+'" onerror="this.style.display=\'none\'"><span class="b11">1:1</span></div>'+
+    const etq=tallasLibres(p)<=5?"Pocas tallas":"Tallas 22 a 30";
+    c.innerHTML='<div class="ph">'+(enCart?'<span class="cn">'+enCart+' en tu pedido</span>':'')+
+      '<img loading="lazy" src="'+p.img+'" alt="'+p.n+'" onerror="this.style.display=\'none\'"><span class="b11">1:1</span></div>'+
       '<div class="cd2"><div class="num">'+p.num+'</div><div class="nm">'+p.n+'</div><div class="br">'+p.b+'</div>'+
       '<div class="precios">'+
         '<div class="pt"><span>Precio de tienda</span><s>'+mxn(p.o)+'</s></div>'+
         '<div class="pn"><b>'+mxn(p.p)+'</b><span>el par</span></div>'+
         '<div class="pp"><span>2 pares</span><b>'+mxn(PACK)+'</b></div>'+
       '</div>'+
-      '<div class="rz">'+(d? (tallasLibres(p)<=5?"Pocas tallas":"Tallas 22 a 30") :"Agotado")+'</div>'+
-      '<button '+(d?"":"disabled")+'>'+(d?"Elegir talla":"Agotado")+'</button></div>';
+      '<div class="rz">'+(d? etq+(apremia(p)?" · <b>últimas</b>":""):"Agotado")+'</div>'+
+      '<button '+(d?"":"disabled")+'>'+(d? (enCart?"Agregar otra talla":"Elegir talla") :"Agotado")+'</button></div>';
     c.querySelector("button").onclick=()=>abrir(p);
     g.appendChild(c);
   });
@@ -640,12 +658,19 @@ function abrir(p){
   $("#mt").textContent=p.n;
   $("#ms").innerHTML="<b>"+mxn(p.p)+"</b> el par · <s>"+mxn(p.o)+"</s> en tienda · <b>"+mxn(PACK)+"</b> los dos pares";
   $("#mh").textContent="Calidad original. "+p.h+" Viene con caja y etiquetas.";
+  $("#mu").textContent=(apremia(p)?"Piezas limitadas en este modelo. ":"Buen surtido en este modelo. ")+"Puedes llevar dos tallas del mismo modelo.";
   const mp=$("#mp");mp.innerHTML="";
   TALLAS.forEach(t=>{
-    const libres=p.stock[t]-cuenta(p.n,t);
+    const enC=cuenta(p.n,t),libres=p.stock[t]-enC;
     const b=document.createElement("button");
-    b.innerHTML=t+(libres>0?"<i>"+libres+"</i>":"<i>—</i>")+(libres>0&&libres<=3?"<u>últimos</u>":"");
-    b.disabled=libres<=0;
+    if(libres>0){
+      b.innerHTML=t+"<i>"+libres+"</i>"+(libres<=2?"<u>últimos</u>":"");
+    }else if(enC>0){
+      b.className="mine";b.disabled=true;
+      b.innerHTML=t+"<u>en pedido</u>";
+    }else{
+      b.disabled=true;b.innerHTML=t+"<i>—</i>";
+    }
     b.onclick=()=>{[...mp.children].forEach(c=>c.classList.remove("sel"));b.classList.add("sel");talla=t;$("#ma").disabled=false};
     mp.appendChild(b);
   });
