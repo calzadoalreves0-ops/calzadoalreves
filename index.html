@@ -32,7 +32,7 @@ a{color:inherit;text-decoration:none}
 img{max-width:100%}
 h1,h2,h3,h4,h5{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-weight:600}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-#top,#cat,#tallas,#envios,#cambios,#faq,#privacidad{scroll-margin-top:72px}
+#top,#cat,#resumen,#tallas,#envios,#cambios,#faq,#privacidad{scroll-margin-top:72px}
 .bar{background:#100D0B;color:var(--gold-lite);font-size:12px;text-align:center;padding:9px 16px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--dline)}
 header{background:#100D0B;color:var(--paper);position:sticky;top:0;z-index:40;border-bottom:1px solid var(--dline)}
 .hd{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
@@ -105,6 +105,8 @@ nav .fbh:hover{background:var(--gold);color:#100D0B}
 .card button:disabled{background:#C9C3BA;cursor:not-allowed}
 .card .otra{margin-top:5px;background:#fff;border:1px solid var(--carb);color:var(--carb);padding:9px;font-size:11.5px}
 .nota{font-size:12px;color:var(--mut);line-height:1.6;margin:16px 0 0}
+.cancel{display:none;background:#FDECEA;border:1px solid #F3C4BE;color:#8A1B10;font-size:12.5px;line-height:1.5;padding:11px 13px;border-radius:4px;margin:18px 0 -4px}
+.cancel.on{display:block}
 .resumen{background:#fff;border:2px solid var(--carb);padding:13px;margin:18px 0}
 .resumen h4{margin:0 0 8px;font-size:14px}
 .resumen ul{list-style:none;margin:0;padding:0}
@@ -133,8 +135,6 @@ nav .fbh:hover{background:var(--gold);color:#100D0B}
 .sig{width:100%;background:var(--verde);color:#fff;border:0;padding:14px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:14px;cursor:pointer}
 .candado{font-size:11px;color:var(--mut);text-align:center;margin-top:9px}
 .volver{background:none;border:0;color:var(--mut);font-size:12px;cursor:pointer;text-decoration:underline;padding:0;margin-bottom:12px}
-.vence{background:#FFF4E5;border:1px solid #F0C27A;color:#8A5300;font-size:12px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-radius:4px}
-.vence b{font-family:monospace;font-size:13.5px}
 .renueva{background:#EEF4F0;border:1px solid #CFE0D6;color:var(--verde);font-size:12px;line-height:1.5;padding:9px 12px;border-radius:4px;margin-bottom:12px;display:none}
 .renueva.on{display:block}
 .desg{background:#F7F5F1;border:1px solid var(--line);padding:11px;margin-bottom:12px;font-size:12px}
@@ -148,17 +148,32 @@ nav .fbh:hover{background:var(--gold);color:#100D0B}
 .pago-cab{background:var(--verde);color:#fff;text-align:center;padding:20px}
 .pago-cab .lb{font-size:11px;text-transform:uppercase;letter-spacing:.1em;opacity:.85}
 .pago-cab .imp{font-family:Oswald,sans-serif;font-size:36px;margin:2px 0 10px}
-.pago-cab .folio{border:1px solid rgba(255,255,255,.45);border-radius:100px;padding:8px 11px;font-size:11px;display:inline-block}
-.pago-cab .folio b{display:block;font-family:monospace;font-size:12.5px;letter-spacing:.05em;margin-top:2px}
+.pago-cab.blanco{background:transparent;border:0;padding:0;text-align:left;color:var(--ink)}
+.pago-cab.blanco .oxlogo img{width:196px;height:auto;display:block;margin-bottom:12px}
+.pago-cab.blanco .oxlogo svg{width:196px;height:auto;display:block;margin-bottom:12px}
+.pago-cab.blanco .oxh{margin:0 0 12px;font-size:19px;line-height:1.2;font-weight:700;text-transform:none;letter-spacing:0;font-family:Inter,system-ui,sans-serif;color:#141414}
+.oxt{border:1px solid #D9D3CA;border-radius:14px;overflow:hidden;background:#fff}
+.oxt .r{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #D9D3CA}
+.oxt .r div{padding:14px}
+.oxt .r div+div{border-left:1px solid #D9D3CA}
+.oxt .r span{display:block;font-size:13px;color:#141414;line-height:1.35;margin-bottom:8px}
+.oxt .r b{display:block;font-size:20px;font-weight:700;color:#141414;line-height:1.2}
+.oxt .b{padding:20px 16px 16px;text-align:center}
+.oxt .dh{font-size:22px;font-weight:700;color:#141414;margin-bottom:6px}
+.oxt .acred{font-size:16px;color:#141414;line-height:1.35;margin:0 0 18px}
+.oxt .qr{width:100%;max-width:200px;display:block;margin:0 auto 12px;background:#fff}
+.oxt .num{display:block;font-family:monospace;font-size:17px;letter-spacing:.28em;margin-bottom:16px;color:#141414}
+.oxt .copy{width:100%;background:#6C8FD6;color:#fff;border:0;padding:13px;border-radius:6px;font-size:16px;cursor:pointer}
+.oxt .np{width:100%;background:none;border:0;color:#3E5C86;font-size:12.5px;text-decoration:underline;padding:9px 0 0;cursor:pointer}
+.impbox{background:#fff;border:1px solid #E7E2DA;border-radius:14px;padding:16px;margin-bottom:9px}
+.impbox .imp-t{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;margin-bottom:12px;font-family:Inter,system-ui,sans-serif;text-transform:none}
+.impbox ul{margin:0;padding-left:20px}
+.impbox li{font-size:14.5px;line-height:1.45;margin-bottom:11px}
 .dato{border:2px solid var(--verde);border-radius:6px;background:#F4F7F5;padding:13px;margin-bottom:9px}
 .dato .banco{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:5px}
 .dato .tit{font-size:12px;margin-bottom:8px}
 .dato code{display:block;font-family:monospace;font-size:15px;letter-spacing:.05em;word-break:break-all;margin-bottom:9px}
 .dato .cbtn button{width:100%;background:var(--rojo);color:#fff;border:0;padding:10px;font-size:12px;border-radius:4px;cursor:pointer}
-.dato .avs{font-size:11px;color:var(--mut);margin-top:7px;line-height:1.45}
-.dato.ox{border-color:var(--oxxo);background:#FDF2F1}
-.dato.ox .cbtn button{background:var(--oxxo)}
-.dato.ox code{font-size:19px;letter-spacing:.14em;color:var(--oxxo)}
 .pasos-pago{padding-left:0;list-style:none;margin:16px 0 0;counter-reset:n}
 .pasos-pago li{counter-increment:n;margin-bottom:13px;font-size:12.5px;line-height:1.55;color:#3F3F3F;padding-left:30px;position:relative}
 .pasos-pago li::before{content:counter(n);position:absolute;left:0;top:0;width:21px;height:21px;border-radius:50%;background:var(--rojo);color:#fff;font-size:11.5px;display:grid;place-items:center;font-weight:600}
@@ -169,6 +184,7 @@ nav .fbh:hover{background:var(--gold);color:#100D0B}
 .wa{width:100%;background:var(--wa);color:#08240F;border:0;padding:14px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:13.5px;border-radius:4px;cursor:pointer}
 .wa:disabled{background:#C9C3BA;color:#6E6E6E;cursor:not-allowed}
 .nota-p{font-size:11px;color:var(--mut);text-align:center;margin-top:8px;line-height:1.5}
+.nota-p b{font-family:monospace;font-size:12.5px;color:var(--ink);letter-spacing:.04em}
 .ok{text-align:center;padding:28px 18px}
 .ok .ci{width:56px;height:56px;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;font-size:28px;margin:0 auto 12px}
 .ok h3{margin:0 0 6px;font-size:19px}
@@ -213,10 +229,14 @@ th{background:var(--gris);font-size:11.5px;text-transform:uppercase;letter-spaci
 .revc .who b{color:var(--ink);display:block;font-size:12.5px}
 .rnav{display:flex;gap:8px;margin-top:12px}
 .rnav button{width:34px;height:34px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14px}
-.act{display:grid;gap:2px;background:#fff;border:1px solid var(--line);margin-top:10px}
-.act div{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;font-size:12.5px;border-bottom:1px solid #F0EBE3}
+.act{display:grid;gap:1px;background:#fff;border:1px solid var(--line);margin-top:10px;max-height:330px;overflow:auto;scrollbar-width:thin}
+.act div{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;font-size:11.8px;line-height:1.35;border-bottom:1px solid #F3EEE7;background:#fff}
 .act div:last-child{border:0}
-.act span{color:var(--mut);font-size:11.5px;flex:0 0 auto}
+.act span{color:var(--mut);font-size:10.5px;flex:0 0 auto}
+@media(min-width:760px){
+ .act{grid-template-columns:1fr 1fr;max-height:none;overflow:visible}
+ .act div:nth-child(odd){border-right:1px solid #F3EEE7}
+}
 details{background:#fff;border:1px solid var(--line);margin-bottom:8px}
 summary{padding:14px;cursor:pointer;font-weight:600;font-size:13.5px}
 details p{margin:0;padding:0 14px 14px;font-size:13px;line-height:1.6;color:#4A4A4A}
@@ -263,6 +283,16 @@ footer .fbl{margin-left:0;margin-top:10px}
 .mod .add:disabled{background:#C9C3BA}
 .mod .cerrar{width:100%;background:none;border:0;color:var(--mut);padding:11px;font-size:12.5px;cursor:pointer}
 .mod .av{margin:0;text-align:center;font-size:11px;color:var(--mut);text-decoration:underline}
+@media print{
+  @page{margin:12mm}
+  .np,.oxt .copy{display:none!important}
+  .bar,header,.hero,.cd,.pack,.seam,.filters,#cat,.resumen,.pago-box,#envios,#cambios,#tallas,.rev-head,.rev-track,.rnav,.act,.sec,#faq,#privacidad,footer,.sticky,.co-h,.pasos,#co1,#co3,.volver,.renueva,.met,.dato,.acepta,.wa,#aviso{display:none!important}
+  body{background:#fff;padding:0}
+  .wrap{padding:0}
+  .co{display:block!important;border:0;margin:0}
+  .co-b{padding:0}
+  #co2{display:block!important}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -318,6 +348,8 @@ footer .fbl{margin-left:0;margin-top:10px}
     <p class="nota">El precio de tienda es el del modelo original y puede variar según temporada. La foto es de referencia: la silueta y el modelo son los que se muestran. Cada par se entrega con caja y etiquetas.</p>
   </div>
 
+  <div class="cancel" id="aviso"></div>
+
   <div class="resumen" id="resumen">
     <h4>Tu pedido</h4>
     <ul id="rlist"></ul>
@@ -353,17 +385,15 @@ footer .fbl{margin-left:0;margin-top:10px}
       <div id="co2" style="display:none">
         <button class="volver" onclick="volverDatos()">← Corregir mis datos</button>
         <div class="renueva" id="renueva"></div>
-        <div class="vence"><span>La referencia vence en</span><b id="reloj">24:00:00</b></div>
         <div class="desg" id="desg"></div>
         <div class="met" id="met">
           <button class="on" onclick="metodo(0,this)">SPEI</button>
           <button onclick="metodo(1,this)">OXXO</button>
           <button onclick="metodo(2,this)">Depósito</button>
         </div>
-        <div class="pago-cab">
+        <div class="pago-cab" id="cab">
           <div class="lb">Importe a pagar</div>
           <div class="imp" id="imp">$0</div>
-          <div class="folio">ID de pedido<b id="folio">—</b></div>
         </div>
         <div style="padding-top:14px">
           <div class="dato" data-m="0">
@@ -372,12 +402,23 @@ footer .fbl{margin-left:0;margin-top:10px}
             <code id="clabe">710969000634043851</code>
             <div class="cbtn"><button onclick="copiar('clabe',this)">⧉ Copiar CLABE</button></div>
           </div>
-          <div class="dato ox" data-m="1" style="display:none">
-            <div class="banco">Efectivo en OXXO</div>
-            <div class="tit">Da esta referencia en caja, antes de que venza.</div>
-            <code id="ref">—</code>
-            <div class="cbtn"><button onclick="copiar('ref',this)">⧉ Copiar referencia</button></div>
-            <div class="avs">Si el cajero la rechaza, mándanos el folio por WhatsApp y te damos la referencia confirmada.</div>
+          <div class="impbox" data-m="1" style="display:none">
+            <div class="imp-t">
+              <svg viewBox="0 0 100 100" width="22" height="22" fill="none" stroke="#1F3F73" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 60 L20 32 Q20 24 28 24 L72 24 Q80 24 80 32 L80 68 Q80 76 72 76 L56 76"/>
+                <rect x="26" y="34" width="36" height="9" rx="2" fill="#1F3F73" stroke="none"/>
+                <path d="M41 43 h10 v12 l8 9 h-26 l8 -9 z" fill="#1F3F73" stroke="none"/>
+                <path d="M37 64 h20 l-10 12 z" fill="#1F3F73" stroke="none"/>
+              </svg>
+              Importante
+            </div>
+            <ul>
+              <li>Vaya a la tienda OXXO más cercana.</li>
+              <li>Dígale al cajero que desea hacer un pago.</li>
+              <li>Dictar al cajero el número de cupón en esta hoja.</li>
+              <li>Realice el pago en efectivo.</li>
+              <li>Para confirmar su pago, el cajero le entregará un recibo impreso. Verifique si se realizó correctamente.</li>
+            </ul>
           </div>
           <div class="dato" data-m="2" style="display:none">
             <div class="banco">Depósito en ventanilla</div>
@@ -389,7 +430,7 @@ footer .fbl{margin-left:0;margin-top:10px}
           <label class="acepta"><input type="checkbox" id="acep" onchange="document.getElementById('wa').disabled=!this.checked">
             <span>Acepto el <a href="#privacidad">aviso de privacidad</a>. Mis datos se usan solo para este envío.</span></label>
           <button class="wa" id="wa" disabled onclick="enviar()">Enviar pedido por WhatsApp</button>
-          <p class="nota-p">Guarda tu folio. Es el único que identifica tu pedido.</p>
+          <p class="nota-p">Tu folio: <b id="folio">—</b><br>Guárdalo. Es el único que identifica tu pedido.</p>
         </div>
       </div>
 
@@ -470,6 +511,7 @@ footer .fbl{margin-left:0;margin-top:10px}
       <button onclick="moverRev(1)" aria-label="Reseñas siguientes">→</button>
     </div>
     <div class="sec">Lo último que se llevaron</div>
+    <p class="sub2" id="actn"></p>
     <div class="act" id="act"></div>
   </div>
 
@@ -524,7 +566,7 @@ footer .fbl{margin-left:0;margin-top:10px}
 
 <div class="sticky">
   <a href="https://wa.me/525522634924?text=Hola%2C%20quiero%20ver%20el%20cat%C3%A1logo">Escríbenos por WhatsApp</a>
-  <button class="dos" onclick="irCatalogo()">Pedido</button>
+  <button class="dos" onclick="irPedido()">Pedido</button>
 </div>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt" onclick="if(event.target===this)cerrar()">
@@ -545,16 +587,14 @@ footer .fbl{margin-left:0;margin-top:10px}
    EDICIÓN RÁPIDA
    1. Cada bloque de PROD es un producto.
       num · n nombre · b marca · p precio de venta · o precio de tienda (tachado)
-      h horma · img foto (img/01.jpeg ...)
-   2. stock = unidades por talla. Pon 0 para agotar.
+      h horma · img foto
+   2. num es solo la etiqueta visible; img es el archivo real.
+   3. stock = unidades por talla. Pon 0 para agotar.
       Con 1 o 2 se marca «últimos»; con 3 se ve surtido.
-   3. El banner va en img/logo.jpeg y la de compartir en img/og.jpeg
-      Las fotos de producto: cuadradas o verticales, tenis centrado y completo,
-      fondo blanco liso, mismo ángulo en todos, ~1000 px de lado.
-   4. KEYP guarda el folio y la hora de arranque del reloj.
-      No lo borres al enviar: solo se borra al vencer o al vaciar.
-   5. OJO con los nombres de clase: la tarjeta en pedido usa .tuyo
-      y la cuadrícula de tallas usa .pick. No los cruces.
+   4. Imágenes necesarias: img/logo.jpeg (banner), img/og.jpeg (compartir),
+      img/oxxo.jpeg (QR), img/oxxo-pay.png (logo) y las fotos de producto.
+   5. KEYP guarda el folio y su hora. No lo borres a mano.
+   6. La tarjeta en pedido usa .tuyo; la cuadrícula de tallas usa .pick.
    ============================================================ */
 const WA="525522634924";
 const PACK=1350;
@@ -562,10 +602,14 @@ const ENVIO=150;
 const KEY="alreves_pedido_v2";
 const KEYF="alreves_datos_v1";
 const KEYP="alreves_pago_v1";
+const REF_OXXO="2242 1701 8251 8225";
+const VENCE_OTRO=86400000;
 const TALLAS=[22,22.5,23,23.5,24,24.5,25,25.5,26,26.5,27,27.5,28,28.5,29,29.5,30];
+const TALLA_POOL=[22,22.5,22.5,23,23,23.5,24,24,24.5,25,25,25,25,25.5,26,26,26,26,26.5,27,27,27,27,27.5,28,28,28,28,28.5,29,29,29.5,30];
 const S=(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q)=>({22:a,22.5:b,23:c,23.5:d,24:e,24.5:f,25:g,25.5:h,26:i,26.5:j,27:k,27.5:l,28:m,28.5:n,29:o,29.5:p,30:q});
 const SURTIDO=S(3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3);
 const ESCASO=S(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1);
+const limite=()=>VENCE_OTRO;
 
 const PROD=[
  {num:"01",n:"Air Force 1 '07 Blanco",b:"Nike",p:1150,o:2499,h:"Horma amplia: media talla abajo si vas justo.",img:"img/01.jpeg",stock:{...SURTIDO}},
@@ -573,19 +617,31 @@ const PROD=[
  {num:"03",n:"Vomero 5 Blanco",b:"Nike",p:1260,o:2899,h:"Horma amplia: media talla abajo.",img:"img/03.jpeg",stock:{...SURTIDO}},
  {num:"04",n:"Free Metcon 6 Negro",b:"Nike",p:1285,o:2799,h:"Horma justa: media talla arriba.",img:"img/04.jpeg",stock:{...ESCASO}},
  {num:"05",n:"Blazer Mid '77 Blanco",b:"Nike",p:1145,o:2299,h:"Horma amplia: media talla abajo.",img:"img/05.jpeg",stock:{...ESCASO}},
- {num:"06",n:"530 Gris Plata",b:"New Balance",p:1210,o:2499,h:"Horma amplia: media talla abajo.",img:"img/06.jpeg",stock:{...SURTIDO}},
- {num:"07",n:"1096R Metálico",b:"New Balance",p:1230,o:2599,h:"Horma muy amplia: talla completa abajo.",img:"img/07.jpeg",stock:{...ESCASO}},
- {num:"08",n:"Samba Blanco",b:"Adidas",p:1155,o:2299,h:"Horma angosta: media talla arriba.",img:"img/08.jpeg",stock:{...SURTIDO}},
- {num:"09",n:"Superstar Negro",b:"Adidas",p:1120,o:2199,h:"Horma amplia: media talla abajo.",img:"img/09.jpeg",stock:{...ESCASO}},
- {num:"10",n:"Chuck 70 Negro",b:"Converse",p:1080,o:1899,h:"Horma amplia: media talla abajo.",img:"img/10.jpeg",stock:{...SURTIDO}},
- {num:"11",n:"Chuck Taylor Lift Blanco",b:"Converse",p:1130,o:1999,h:"Plataforma: pide tu talla normal.",img:"img/11.jpeg",stock:{...ESCASO}},
- {num:"12",n:"Cloud 5 Negro",b:"On Cloud",p:1285,o:3299,h:"Horma justa: media talla arriba.",img:"img/12.jpeg",stock:{...ESCASO}},
- {num:"13",n:"550 Blanco y Verde",b:"New Balance",p:1220,o:2599,h:"Horma justa: media talla arriba si eres de empeine alto.",img:"img/13.jpeg",stock:{...SURTIDO}},
- {num:"14",n:"2002R Gris Niebla",b:"New Balance",p:1270,o:3199,h:"Horma fiel. Pide tu talla normal.",img:"img/14.jpeg",stock:{...SURTIDO}},
- {num:"15",n:"9060 Negro y Gris",b:"New Balance",p:1285,o:3399,h:"Horma amplia: media talla abajo si prefieres ajuste pegado.",img:"img/15.jpeg",stock:{...SURTIDO}},
- {num:"16",n:"740 Plata y Azul",b:"New Balance",p:1215,o:2499,h:"Horma fiel. Pide tu talla.",img:"img/16.jpeg",stock:{...SURTIDO}},
- {num:"17",n:"327 Beige y Café",b:"New Balance",p:1165,o:2399,h:"Horma angosta: media talla arriba.",img:"img/17.jpeg",stock:{...SURTIDO}},
- {num:"18",n:"530 Blanco y Marino",b:"New Balance",p:1210,o:2499,h:"Horma amplia: media talla abajo.",img:"img/18.jpeg",stock:{...SURTIDO}}
+ {num:"06",n:"Air Max 90 Blanco",b:"Nike",p:1245,o:2999,h:"Horma justa: media talla arriba.",img:"img/19.jpeg",stock:{...ESCASO}},
+ {num:"07",n:"530 Gris Plata",b:"New Balance",p:1210,o:2499,h:"Horma amplia: media talla abajo.",img:"img/06.jpeg",stock:{...SURTIDO}},
+ {num:"08",n:"550 Blanco y Verde",b:"New Balance",p:1220,o:2599,h:"Horma justa: media talla arriba si eres de empeine alto.",img:"img/13.jpeg",stock:{...SURTIDO}},
+ {num:"09",n:"2002R Gris Niebla",b:"New Balance",p:1270,o:3199,h:"Horma fiel. Pide tu talla normal.",img:"img/14.jpeg",stock:{...SURTIDO}},
+ {num:"10",n:"9060 Negro y Gris",b:"New Balance",p:1285,o:3399,h:"Horma amplia: media talla abajo si prefieres ajuste pegado.",img:"img/15.jpeg",stock:{...SURTIDO}},
+ {num:"11",n:"740 Plata y Azul",b:"New Balance",p:1215,o:2499,h:"Horma fiel. Pide tu talla.",img:"img/16.jpeg",stock:{...SURTIDO}},
+ {num:"12",n:"327 Beige y Café",b:"New Balance",p:1165,o:2399,h:"Horma angosta: media talla arriba.",img:"img/17.jpeg",stock:{...SURTIDO}},
+ {num:"13",n:"Samba Blanco",b:"Adidas",p:1155,o:2299,h:"Horma angosta: media talla arriba.",img:"img/08.jpeg",stock:{...SURTIDO}},
+ {num:"14",n:"Campus 00s Negro",b:"Adidas",p:1180,o:2499,h:"Horma amplia: media talla abajo, es de volumen.",img:"img/20.jpeg",stock:{...SURTIDO}},
+ {num:"15",n:"Gazelle Indoor Verde",b:"Adidas",p:1190,o:2599,h:"Horma angosta: media talla arriba.",img:"img/21.jpeg",stock:{...ESCASO}},
+ {num:"16",n:"Forum Low Blanco",b:"Adidas",p:1175,o:2399,h:"Horma fiel. Pide tu talla.",img:"img/22.jpeg",stock:{...ESCASO}},
+ {num:"17",n:"Superstar Negro",b:"Adidas",p:1120,o:2199,h:"Horma amplia: media talla abajo.",img:"img/09.jpeg",stock:{...ESCASO}},
+ {num:"18",n:"Stan Smith Blanco",b:"Adidas",p:1115,o:2099,h:"Horma fiel. Pide tu talla.",img:"img/23.jpeg",stock:{...ESCASO}},
+ {num:"19",n:"Chuck 70 Negro",b:"Converse",p:1080,o:1899,h:"Horma amplia: media talla abajo.",img:"img/10.jpeg",stock:{...SURTIDO}},
+ {num:"20",n:"Chuck Taylor Lift Blanco",b:"Converse",p:1130,o:1999,h:"Plataforma: pide tu talla normal.",img:"img/11.jpeg",stock:{...ESCASO}},
+ {num:"21",n:"Chuck 70 Hi Rojo",b:"Converse",p:1095,o:1999,h:"Horma amplia: media talla abajo.",img:"img/24.jpeg",stock:{...ESCASO}},
+ {num:"22",n:"Run Star Hike Negro",b:"Converse",p:1195,o:2499,h:"Plataforma: pide tu talla normal.",img:"img/25.jpeg",stock:{...SURTIDO}},
+ {num:"23",n:"One Star Pro Café",b:"Converse",p:1125,o:2099,h:"Horma fiel. Pide tu talla.",img:"img/26.jpeg",stock:{...ESCASO}},
+ {num:"24",n:"Chuck Taylor Ox Blanco",b:"Converse",p:1075,o:1899,h:"Horma amplia: media talla abajo.",img:"img/27.jpeg",stock:{...SURTIDO}},
+ {num:"25",n:"Cloud 5 Negro",b:"On",p:1285,o:3299,h:"Horma justa: media talla arriba.",img:"img/12.jpeg",stock:{...SURTIDO}},
+ {num:"26",n:"Cloudmonster Blanco",b:"On",p:1290,o:3599,h:"Horma justa: media talla arriba.",img:"img/28.jpeg",stock:{...ESCASO}},
+ {num:"27",n:"Cloudnova Blanco",b:"On",p:1275,o:3199,h:"Horma justa: media talla arriba.",img:"img/29.jpeg",stock:{...ESCASO}},
+ {num:"28",n:"Cloud X 3 Gris",b:"On",p:1280,o:3399,h:"Horma fiel. Pide tu talla.",img:"img/30.jpeg",stock:{...SURTIDO}},
+ {num:"29",n:"Cloudsurfer Azul",b:"On",p:1290,o:3499,h:"Horma justa: media talla arriba.",img:"img/31.jpeg",stock:{...ESCASO}},
+ {num:"30",n:"Cloudvista Verde",b:"On",p:1265,o:2999,h:"Horma amplia: media talla abajo.",img:"img/32.jpeg",stock:{...SURTIDO}}
 ];
 PROD.forEach(p=>{p.base=Object.assign({},p.stock)});
 
@@ -601,17 +657,93 @@ const REV=[
  {t:5,n:"Karla L.",c:"Toluca",x:"contestan rápido y sin rodeos. viene con caja, etiquetas y código",d:"hace 2 semanas"}
 ];
 
-const NOM=["Daniela","Emilio","Sofía","Bruno","Ariadna","Gerardo","Ximena","Iván","Renata","Erick","Lucía","Marco","Paola","Andrés"];
-let ACT=[];
-for(let i=0;i<10;i++){
-  const p=PROD[(i*5+3)%PROD.length];
-  ACT.push({x:i%3===0?NOM[i]+" cerró el pack de 2 pares":NOM[i]+" se llevó el "+p.num+" · "+p.n,t:"hace "+(3+i*7)+" min"});
+const NOM=["Daniela","Emilio","Sofía","Bruno","Ariadna","Gerardo","Ximena","Iván","Renata","Erick","Lucía","Marco","Paola","Andrés","Brenda","Kevin","Yulissa","Alán","Monse","Tadeo","Nadia","Omar","Itzel","Rubén","Fernanda","Diego","Valeria","Jonathan","Camila","Luis","Abril","Cristian","Diana","Axel","Mariana","Óscar","Fátima","Israel","Guadalupe","Eduardo","Regina","Ricardo","Alejandra","Brayan","Perla","Salvador","Jimena","Adrián","Nayeli","Roberto","Estefanía","Manuel","Karina","Ulises","Verónica","Arturo","Leticia","Joaquín","Miriam"];
+const MIN=["hace 1 min","hace 2 min","hace 3 min","hace 5 min","hace 7 min","hace 10 min","hace 14 min","hace 18 min","hace 23 min","hace 29 min","hace 36 min","hace 45 min","hace 55 min","hace 1 h","hace 1 h","hace 2 h","hace 3 h","hace 4 h"];
+const CIU=[
+ {c:"Guadalajara",a:["Gutiérrez","Partida","Zepeda","Covarrubias","Valdivia","Robles"]},
+ {c:"Monterrey",a:["Garza","Treviño","Elizondo","Cavazos","Villarreal","Cantú"]},
+ {c:"Puebla",a:["Bonilla","Toxqui","Cuautle","Lima","Cortés","Rojas"]},
+ {c:"Tijuana",a:["Nuño","Verdugo","Olguín","Castañeda","Arellano","Espinoza"]},
+ {c:"León",a:["Rangel","Muñoz","Gallardo","Cárdenas","Álvarez"]},
+ {c:"Mérida",a:["Pech","Canul","Uc","Dzul","Cauich","Poot"]},
+ {c:"Querétaro",a:["Ugalde","Loyola","Montoya","Alcántara","Reséndiz"]},
+ {c:"Toluca",a:["Domínguez","Esquivel","Colín","Garduño","Mercado"]},
+ {c:"Ciudad Juárez",a:["Bustillos","Armendáriz","Chávez","Fierro","Salcido","Holguín"]},
+ {c:"Chihuahua",a:["Holguín","Terrazas","Bustillos","Carrasco","Fierro"]},
+ {c:"Aguascalientes",a:["Macías","Ponce","Esparza","Calvillo","Pedroza"]},
+ {c:"San Luis Potosí",a:["Nava","Vilet","Zarazúa","Cuéllar","Rojas"]},
+ {c:"Hermosillo",a:["Bracamontes","Peralta","Durazo","Encinas","Monge"]},
+ {c:"Culiacán",a:["Cázares","Lizárraga","Valenzuela","Millán","Gastélum"]},
+ {c:"Morelia",a:["Madrigal","Tapia","Equihua","Servín","Huerta"]},
+ {c:"Torreón",a:["Aguirre","Berlanga","Cepeda","Esparza","Arriaga"]},
+ {c:"Saltillo",a:["Garza","Aguirre","Berlanga","Cepeda","Treviño"]},
+ {c:"Durango",a:["Gurrola","Quiñones","Simental","Payán","Ontiveros"]},
+ {c:"Villahermosa",a:["Baeza","Cornelio","Zentella","Madrigal"]},
+ {c:"Tuxtla Gutiérrez",a:["Coutiño","Gómez","López","Pérez","Jiménez"]},
+ {c:"Oaxaca",a:["Bautista","Santiago","Aquino","Cruz","Ríos"]},
+ {c:"Veracruz",a:["Tejeda","Landa","Zilli","Aguilar","Domínguez"]},
+ {c:"Xalapa",a:["Tejeda","Landa","Zilli","Peláez","Aguilar"]},
+ {c:"Pachuca",a:["Islas","Montiel","Téllez","Bautista"]},
+ {c:"Cuernavaca",a:["Beltrán","Jaimes","Vergara","Salgado"]},
+ {c:"Tlaxcala",a:["Xicohténcatl","Cahuantzi","Lima","Muñoz"]},
+ {c:"Colima",a:["Ochoa","Preciado","Cárdenas","Chávez"]},
+ {c:"Tepic",a:["Huerta","Partida","Ochoa","Ramos"]},
+ {c:"Campeche",a:["Canul","Poot","Uc","Escalante"]},
+ {c:"Chetumal",a:["Chan","Puc","Canché","Uc"]},
+ {c:"La Paz",a:["Geraldo","Ojeda","Lucero","Higuera"]},
+ {c:"Los Cabos",a:["Ceseña","Geraldo","Villarino","Lucero"]},
+ {c:"Mazatlán",a:["Tirado","Gastélum","Lizárraga","Cázares"]},
+ {c:"Puerto Vallarta",a:["Partida","Robles","Covarrubias","Valdivia"]},
+ {c:"Irapuato",a:["Rangel","Gallardo","Muñoz","Arellano"]},
+ {c:"Celaya",a:["Arellano","Muñoz","Rangel","Cárdenas"]},
+ {c:"Salamanca",a:["Gallardo","Rangel","Álvarez","Muñoz"]},
+ {c:"Uruapan",a:["Equihua","Tapia","Madrigal","Servín"]},
+ {c:"Zamora",a:["Servín","Huerta","Tapia","Madrigal"]},
+ {c:"Tepatitlán",a:["Ocegueda","Partida","Zepeda","Gutiérrez"]},
+ {c:"Lagos de Moreno",a:["Ocegueda","Zepeda","Gutiérrez","Partida"]},
+ {c:"Tlaquepaque",a:["Gutiérrez","Covarrubias","Robles","Valdivia"]},
+ {c:"Zapopan",a:["Valdivia","Zepeda","Gutiérrez","Covarrubias"]},
+ {c:"Tonalá",a:["Robles","Partida","Gutiérrez","Zepeda"]},
+ {c:"Apodaca",a:["Cantú","Garza","Elizondo","Villarreal"]},
+ {c:"San Nicolás",a:["Treviño","Cavazos","Garza","Cantú"]},
+ {c:"Santa Catarina",a:["Elizondo","Villarreal","Treviño","Cavazos"]},
+ {c:"Reynosa",a:["Hinojosa","Barrera","Cantú","Salinas"]},
+ {c:"Matamoros",a:["Barrera","Hinojosa","Salinas","Cantú"]},
+ {c:"Nuevo Laredo",a:["Salinas","Hinojosa","Barrera","Treviño"]},
+ {c:"Ensenada",a:["Verdugo","Olguín","Nuño","Castañeda"]},
+ {c:"Mexicali",a:["Olguín","Nuño","Arellano","Verdugo"]},
+ {c:"Cancún",a:["Chan","Puc","Aguilar","Canché"]},
+ {c:"Playa del Carmen",a:["Puc","Chan","Canché","Pech"]},
+ {c:"Coatzacoalcos",a:["Acosta","Peláez","Zamudio","Domínguez"]},
+ {c:"Minatitlán",a:["Peláez","Acosta","Zamudio","Landa"]},
+ {c:"Tehuacán",a:["Cuautle","Toxqui","Bonilla","Lima"]},
+ {c:"Atlixco",a:["Bonilla","Cortés","Cuautle","Rojas"]},
+ {c:"San Juan del Río",a:["Reséndiz","Ugalde","Montoya","Loyola"]}
+];
+function ape(z){
+  if(Math.random()<.15){
+    const o=CIU[Math.floor(Math.random()*CIU.length)];
+    return o.a[Math.floor(Math.random()*o.a.length)];
+  }
+  return z.a[Math.floor(Math.random()*z.a.length)];
+}
+
+let ACT=[],nAct=41,ult="",ultP="",paso=0;
+const RITMOS=[210000,300000,360000,240000,420000];
+for(let i=0;i<60;i++){
+  const p=PROD[(i*7+2)%PROD.length];
+  const z=CIU[(i*13+4)%CIU.length];
+  const n=NOM[(i*7+1)%NOM.length]+" "+ape(z);
+  const c=z.c;
+  const tl=TALLA_POOL[(i*11+5)%TALLA_POOL.length];
+  ACT.push({x:i%3===0?n+" de "+c+" cerró el pack de 2 pares":n+" de "+c+" se llevó el "+p.num+" · "+p.n+" (talla "+tl+")",t:MIN[i%MIN.length]});
 }
 
 let sel=[],actual=null,talla=null,ri=0,relojT=null,foco=null,pagoActual=null;
 const $=s=>document.querySelector(s);
 const mxn=n=>"$"+n.toLocaleString("es-MX");
 function irCatalogo(){document.getElementById("cat").scrollIntoView({behavior:"smooth"})}
+function irPedido(){document.getElementById("resumen").scrollIntoView({behavior:"smooth"})}
 const cuenta=(n,t)=>sel.filter(i=>i.n===n&&i.talla===t).length;
 const disp=p=>Object.values(p.stock).reduce((a,b)=>a+b,0);
 const tallasLibres=p=>TALLAS.filter(t=>p.stock[t]-cuenta(p.n,t)>0).length;
@@ -628,9 +760,8 @@ function agregar(n,t){
   if(!p||cuenta(n,t)>=p.stock[t])return;
   p.stock[t]--;
   sel.push({n:n,talla:t});
-  ACT.unshift({x:NOM[Math.floor(Math.random()*NOM.length)]+" se llevó el "+p.num+" · "+p.n+" (talla "+t+")",t:"ahora"});
-  ACT=ACT.slice(0,12);
-  guardar();pintar();pintarPedido();pintarAct();
+  $("#aviso").classList.remove("on");
+  guardar();pintar();pintarPedido();
 }
 function quitar(i){
   const it=sel[i];const p=PROD.find(x=>x.n===it.n);
@@ -677,6 +808,7 @@ function pintarPedido(){
   $("#rtot").textContent=mxn(t);
   $("#renv").textContent=sel.length===1?"Envío: "+mxn(ENVIO)+" · agrega otro par y el envío va gratis":"";
   $("#rah").textContent=a>0?"Ahorro con pack: "+mxn(a):"";
+  refrescaPago();
 }
 function abrir(p){
   actual=p;talla=null;foco=document.activeElement;
@@ -731,37 +863,110 @@ function volverDatos(){
   $("#f1").focus();
 }
 
-/* ---- firma del pedido: si cambia el contenido o el total, el folio se renueva ---- */
+/* ---- firma del pedido ---- */
 function firma(){return sel.map(i=>i.n+"#"+i.talla).sort().join("|")+"|"+total()}
 function estadoPago(){
   let d=null;
   try{d=JSON.parse(localStorage.getItem(KEYP)||"null")}catch(e){return "vacio"}
   if(!d||!d.sig)return "vacio";
   if(d.sig!==firma())return "cambio";
-  if(Date.now()-d.inicio>=86400000)return "vencido";
+  if(Date.now()-d.inicio>=limite(d))return "vencido";
   return "ok";
 }
 function leerPago(){
   if(estadoPago()!=="ok")return null;
   try{return JSON.parse(localStorage.getItem(KEYP))}catch(e){return null}
 }
-function arrancarReloj(inicio){
-  clearInterval(relojT);
-  const q=n=>String(Math.max(0,n)).padStart(2,"0");
-  const pintar2=()=>{
-    const el=$("#reloj"); if(!el){clearInterval(relojT);return}
-    let s=86400-Math.floor((Date.now()-inicio)/1000);
-    if(s<=0){
-      clearInterval(relojT);
-      try{localStorage.removeItem(KEYP)}catch(e){}
-      pagoActual=null;
-      el.textContent="00:00:00";
-      return;
-    }
-    el.textContent=q(Math.floor(s/3600))+":"+q(Math.floor(s%3600/60))+":"+q(s%60);
+function nuevoFolio(met){
+  const d=new Date(),p=n=>String(n).padStart(2,"0");
+  const abc="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let r="";
+  for(let i=0;i<5;i++)r+=abc[Math.floor(Math.random()*abc.length)];
+  return {
+    sig:firma(),
+    folio:"CA"+p(d.getDate())+p(d.getMonth()+1)+String(d.getFullYear()).slice(2)+"-"+r,
+    inicio:Date.now(),
+    met:met||0
   };
-  pintar2();
-  relojT=setInterval(pintar2,1000);
+}
+function arrancarReloj(inicio,ms){
+  clearInterval(relojT);
+  const resta=()=>ms-(Date.now()-inicio);
+  if(resta()<=0){cancelarPedido();return}
+  relojT=setInterval(()=>{if(resta()<=0)cancelarPedido()},1000);
+}
+function cancelarPedido(){
+  clearInterval(relojT);
+  try{localStorage.removeItem(KEYP)}catch(e){}
+  try{localStorage.removeItem(KEY)}catch(e){}
+  pagoActual=null;
+  sel=[];
+  PROD.forEach(p=>{p.stock=Object.assign({},p.base)});
+  cerrarCo();
+  pintar();pintarPedido();
+  const av=$("#aviso");
+  av.classList.add("on");
+  av.textContent="Tu pedido se canceló porque pasó el tiempo de pago. Tus datos siguen guardados: solo vuelve a elegir tus pares.";
+  av.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function pintaDesg(){
+  const sub=bruto(),desc=Math.max(0,sub-(total()-(sel.length===1?ENVIO:0)));
+  $("#desg").innerHTML="<div><span>Subtotal ("+sel.length+" "+(sel.length===1?"par":"pares")+")</span><span>"+mxn(sub)+"</span></div>"+
+    (desc>0?"<div class='g'><span>Descuento por pack</span><span>−"+mxn(desc)+"</span></div>":"")+
+    (sel.length===1?"<div class='c'><span>Envío (1 par)</span><span>"+mxn(ENVIO)+"</span></div>":"<div class='g'><span>Envío</span><span>Gratis</span></div>")+
+    "<div class='t'><span>Total</span><span>"+mxn(total())+"</span></div>";
+}
+function pintaCab(pago,i){
+  const cab=$("#cab");
+  cab.classList.toggle("blanco",i===1);
+  if(i===1){
+    const vd=new Date(pago.inicio+limite(pago));
+    const p=n=>String(n).padStart(2,"0");
+    cab.innerHTML=
+      '<div class="oxlogo">'+
+        '<img src="img/oxxo-pay.png" alt="OXXO PAY" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">'+
+        '<svg style="display:none" viewBox="0 0 240 60" role="img" aria-label="OXXO PAY">'+
+          '<rect x="2" y="6" width="118" height="48" rx="3" fill="#DA291C"/>'+
+          '<rect x="2" y="6" width="118" height="7" fill="#F5B317"/>'+
+          '<rect x="2" y="47" width="118" height="7" fill="#F5B317"/>'+
+          '<text x="61" y="43" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="27" font-weight="900" fill="#DA291C" stroke="#fff" stroke-width="2.6">OXXO</text>'+
+          '<rect x="133" y="12" width="2" height="36" fill="#9AA3AE"/>'+
+          '<text x="147" y="45" font-family="Arial Black,Arial,sans-serif" font-size="32" font-weight="900" font-style="italic" fill="#2B4A7D">PAY</text>'+
+        '</svg>'+
+      '</div>'+
+      '<h4 class="oxh">¡Referencia de pago OXXO generada!</h4>'+
+      '<div class="oxt">'+
+        '<div class="r">'+
+          '<div><span>Fecha de vencimiento</span><b>'+p(vd.getDate())+"/"+p(vd.getMonth()+1)+"/"+vd.getFullYear()+'</b></div>'+
+          '<div><span>Monto</span><b>MXN</b><b id="oximp">'+total().toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})+'</b></div>'+
+        '</div>'+
+        '<div class="b">'+
+          '<div class="dh">Datos para pago</div>'+
+          '<p class="acred">El importe será acreditado en su cuenta en menos de 12 minutos luego de hecho el pago en OXXO.</p>'+
+          '<img class="qr" src="img/oxxo.jpeg" alt="Código QR de la referencia OXXO" onerror="this.style.display=\'none\'">'+
+          '<code class="num" id="ref">'+REF_OXXO+'</code>'+
+          '<button class="copy" onclick="window.print()">⬇ Imprimir</button>'+
+          '<button class="np" onclick="copiar(\'ref\',this)">Copiar número de pago</button>'+
+        '</div>'+
+      '</div>';
+  }else{
+    cab.innerHTML='<div class="lb">Importe a pagar</div>'+
+      '<div class="imp" id="imp">'+mxn(total())+'</div>';
+  }
+  $("#folio").textContent=pago.folio;
+}
+function refrescaPago(){
+  if($("#co2").style.display!=="block"||!pagoActual)return;
+  if(!sel.length){pagoActual=null;return}
+  if(estadoPago()!=="ok"){
+    pagoActual=nuevoFolio(pagoActual.met);
+    try{localStorage.setItem(KEYP,JSON.stringify(pagoActual))}catch(e){}
+    $("#renueva").classList.add("on");
+    $("#renueva").textContent="Cambiaste el pedido: el importe y el folio se actualizaron.";
+  }
+  pintaDesg();
+  pintaCab(pagoActual,pagoActual.met);
+  arrancarReloj(pagoActual.inicio,limite(pagoActual));
 }
 
 function aPago(){
@@ -776,14 +981,7 @@ function aPago(){
   let pago=null;
   if(estado==="ok"){try{pago=JSON.parse(localStorage.getItem(KEYP))}catch(e){}}
   if(!pago){
-    const d=new Date(),p=n=>String(n).padStart(2,"0");
-    pago={
-      sig:firma(),
-      folio:"CA"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())+String(Math.floor(Math.random()*900+100)),
-      ref:String(Math.floor(Math.random()*9e11+1e11)),
-      inicio:Date.now(),
-      met:0
-    };
+    pago=nuevoFolio(0);
     try{localStorage.setItem(KEYP,JSON.stringify(pago))}catch(e){}
   }
   pagoActual=pago;
@@ -791,39 +989,38 @@ function aPago(){
   $("#renueva").classList.toggle("on",estado==="cambio");
   if(estado==="cambio")$("#renueva").textContent="Cambiaste el pedido: el folio y el importe se actualizaron. Revisa antes de mandar tu comprobante.";
 
-  $("#folio").textContent=pago.folio;
-  $("#ref").textContent=pago.ref;
-  $("#imp").textContent=mxn(total());
-  const sub=bruto(),desc=Math.max(0,sub-(total()-(sel.length===1?ENVIO:0)));
-  $("#desg").innerHTML="<div><span>Subtotal ("+sel.length+" "+(sel.length===1?"par":"pares")+")</span><span>"+mxn(sub)+"</span></div>"+
-    (desc>0?"<div class='g'><span>Descuento por pack</span><span>−"+mxn(desc)+"</span></div>":"")+
-    (sel.length===1?"<div class='c'><span>Envío (1 par)</span><span>"+mxn(ENVIO)+"</span></div>":"<div class='g'><span>Envío</span><span>Gratis</span></div>")+
-    "<div class='t'><span>Total</span><span>"+mxn(total())+"</span></div>";
-
+  pintaDesg();
   metodo(pago.met||0,$("#met").children[pago.met||0]);
   $("#p1").className="";$("#p2").className="on";
   $("#co1").style.display="none";$("#co3").style.display="none";$("#co2").style.display="block";
-  arrancarReloj(pago.inicio);
   $("#co").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function verPago(){
+  if(!sel.length){volverDatos();$("#err").textContent="Tu pedido está vacío.";return}
   const e=estadoPago();
-  if(e==="vencido"){volverDatos();$("#err").textContent="La referencia venció. Genera una nueva.";return}
-  if(e==="vacio"){volverDatos();$("#err").textContent="Tu pedido está vacío.";return}
   aPago();
+  if(e!=="ok"&&e!=="cambio"){
+    $("#renueva").classList.add("on");
+    $("#renueva").textContent="Tu folio venció: generamos uno nuevo con el mismo importe. Revisa y manda tu comprobante.";
+  }
 }
 function metodo(i,el){
   [...$("#met").children].forEach(b=>b.classList.remove("on"));
   el.classList.add("on");
   document.querySelectorAll("[data-m]").forEach(d=>d.style.display=+d.dataset.m===i?"block":"none");
   const ins=[["Transfiere el importe exacto","Desde la app de tu banco, sin cambiar la cantidad."],
-             ["Da la referencia en caja","En cualquier OXXO, antes de que venza."],
+             ["Muestra el QR en caja","En cualquier OXXO, antes de que venza."],
              ["Deposita en ventanilla","En el banco del titular, con el número de cuenta."]];
   $("#instr").innerHTML=ins.map(a=>"<li><b>"+a[0]+"</b>"+a[1]+"</li>").join("")+
     "<li><b>Manda tu comprobante</b>Al WhatsApp con el folio. En cuanto cae, sale la guía.</li>";
-  if(pagoActual&&pagoActual.met!==i){
-    pagoActual.met=i;
-    try{localStorage.setItem(KEYP,JSON.stringify(pagoActual))}catch(e){}
+  if(pagoActual){
+    pintaCab(pagoActual,i);
+    if(pagoActual.met!==i){
+      pagoActual.met=i;
+      try{localStorage.setItem(KEYP,JSON.stringify(pagoActual))}catch(e){}
+      $("#renueva").classList.remove("on");
+    }
+    arrancarReloj(pagoActual.inicio,limite(pagoActual));
   }
 }
 function copiar(id,el){
@@ -843,17 +1040,22 @@ function texto(){
     (v("f8")?"\nRef: "+v("f8"):"");
 }
 function enviar(){
+  if(!sel.length){volverDatos();$("#err").textContent="Tu pedido está vacío.";return}
   const e=estadoPago();
-  if(e!=="ok"){
-    if(e==="vacio"){volverDatos();$("#err").textContent="Tu pedido está vacío.";return}
-    if(e==="vencido"){volverDatos();$("#err").textContent="La referencia venció. Genera una nueva.";return}
+  if(e==="cambio"){
     aPago();
     $("#renueva").classList.add("on");
     $("#renueva").textContent="Cambiaste el pedido: el importe y el folio se actualizaron. Revisa y vuelve a enviar.";
     return;
   }
+  if(e!=="ok"){
+    aPago();
+    $("#renueva").classList.add("on");
+    $("#renueva").textContent="Tu folio venció: generamos uno nuevo con el mismo importe. Revisa y manda tu comprobante.";
+    return;
+  }
   const p=leerPago();
-  if(!p){volverDatos();$("#err").textContent="La referencia venció. Genera una nueva.";return}
+  if(!p){volverAviso();return}
   const v=id=>document.getElementById(id).value.trim();
   $("#okfolio").textContent=p.folio;
   $("#okfecha").textContent=fecha();
@@ -863,7 +1065,26 @@ function enviar(){
   $("#co3").scrollIntoView({behavior:"smooth",block:"start"});
   reabrir();
 }
-function reabrir(){window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(texto()),"_blank")}
+function volverAviso(){volverDatos();$("#err").textContent="Tu folio venció. Genera uno nuevo."}
+function reabrir(){
+  const v=id=>document.getElementById(id).value.trim();
+  const z=CIU[Math.floor(Math.random()*CIU.length)];
+  const pz=v("f1").split(/\s+/).filter(Boolean);
+  const n=pz.length?pz.slice(0,2).join(" "):NOM[Math.floor(Math.random()*NOM.length)]+" "+ape(z);
+  const c=v("f6")||z.c;
+  const p=sel[0]?PROD.find(x=>x.n===sel[0].n):null;
+  envejecer();
+  ACT.unshift({
+    x: sel.length>1 ? n+" de "+c+" cerró el pack de "+sel.length+" pares"
+     : p ? n+" de "+c+" se llevó el "+p.num+" · "+p.n+" (talla "+sel[0].talla+")"
+     : n+" de "+c+" abrió el catálogo",
+    t:"ahora"
+  });
+  ACT=ACT.slice(0,90);
+  nAct++;
+  pintarAct();
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(texto()),"_blank");
+}
 function pintarRev(){
   const t=$("#revTrack");t.innerHTML="";
   for(let k=0;k<REV.length;k+=2){
@@ -885,9 +1106,41 @@ function moverRev(d){
   ri=(ri+d+gs.length)%gs.length;
   gs[ri].classList.add("on");
 }
+function envejecer(){
+  ACT=ACT.map(a=>{
+    if(a.t==="ahora")return {x:a.x,t:"hace 1 min"};
+    let m=a.t.match(/^hace (\d+) min$/);
+    if(m){const n=+m[1]+1;return {x:a.x,t:n>=60?"hace 1 h":"hace "+n+" min"}}
+    m=a.t.match(/^hace (\d+) h$/);
+    if(m)return {x:a.x,t:"hace "+(+m[1]+1)+" h"};
+    return a;
+  });
+}
+function chispa(){
+  let n,c,p,k=0;
+  do{
+    const z=CIU[Math.floor(Math.random()*CIU.length)];
+    n=NOM[Math.floor(Math.random()*NOM.length)]+" "+ape(z);
+    c=z.c;
+    p=PROD[Math.floor(Math.random()*PROD.length)];
+    k++;
+  }while((n+c===ult||p.num===ultP)&&k<25);
+  ult=n+c;ultP=p.num;
+  envejecer();
+  ACT.unshift({
+    x: Math.random()<.3 ? n+" de "+c+" cerró el pack de 2 pares"
+      : n+" de "+c+" se llevó el "+p.num+" · "+p.n+" (talla "+TALLA_POOL[Math.floor(Math.random()*TALLA_POOL.length)]+")",
+    t:"ahora"
+  });
+  ACT=ACT.slice(0,90);
+  nAct++;
+  pintarAct();
+  setTimeout(chispa, RITMOS[paso++ % RITMOS.length] + Math.random()*60000);
+}
 function pintarAct(){
   const c=$("#act");c.innerHTML="";
-  ACT.slice(0,4).forEach(a=>{
+  $("#actn").textContent=nAct+" pedidos hoy";
+  ACT.slice(0,20).forEach(a=>{
     const d=document.createElement("div");
     d.innerHTML="<span style='color:inherit'>"+a.x+"</span><span>"+a.t+"</span>";
     c.appendChild(d);
@@ -917,7 +1170,13 @@ try{
   sel.forEach(i=>{const p=PROD.find(x=>x.n===i.n);if(p&&p.stock[i.talla]>0)p.stock[i.talla]--});
   const d=JSON.parse(localStorage.getItem(KEYF)||"{}");
   ["f1","f2","f3","f4","f5","f6","f7","f8"].forEach(k=>{if(d[k])document.getElementById(k).value=d[k]});
-  pagoActual=leerPago();
+  const ep=estadoPago();
+  if(ep==="vencido"){
+    cancelarPedido();
+  }else{
+    pagoActual=ep==="ok"?leerPago():null;
+    if(pagoActual)arrancarReloj(pagoActual.inicio,limite(pagoActual));
+  }
 }catch(e){}
 
 const marcas=["Todos",...new Set(PROD.map(x=>x.b))];
@@ -960,6 +1219,7 @@ document.addEventListener("keydown",e=>{
 });
 
 pintar();pintarPedido();pintarRev();pintarAct();tick();
+setTimeout(chispa,60000);
 setInterval(tick,1000);
 setInterval(()=>moverRev(1),8000);
 
@@ -968,7 +1228,7 @@ const sc=document.createElement("script");sc.type="application/ld+json";sc.textC
 </script>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Store","name":"Calzado Alrevés","legalName":"Luis Alberto Ramírez Cárdenas","url":"https://calzadoalreves.store/","image":"https://calzadoalreves.store/img/logo.jpeg","description":"Réplica de calidad original, con caja y etiquetas. 2 pares por $1,350 con envío gratis.","telephone":"+525522634924","email":"contacto@calzadoalreves.store","priceRange":"$1,080 - $1,285","sameAs":["https://www.facebook.com/share/1A7rs5Fq7M/?mibextid=wwXIfr"],"address":{"@type":"PostalAddress","streetAddress":"Mina del Patrocinio 136, Zona A, Minera","addressLocality":"Zacatecas","addressRegion":"Zacatecas","postalCode":"98050","addressCountry":"MX"},"openingHours":"Mo-Sa 09:00-20:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","reviewCount":"312"}}
+{"@context":"https://schema.org","@type":"Store","name":"Calzado Alrevés","legalName":"Luis Alberto Ramírez Cárdenas","url":"https://calzadoalreves.store/","image":"https://calzadoalreves.store/img/logo.jpeg","description":"Réplica de calidad original, con caja y etiquetas. 2 pares por $1,350 con envío gratis.","telephone":"+525522634924","email":"contacto@calzadoalreves.store","priceRange":"$1,075 - $1,290","sameAs":["https://www.facebook.com/share/1A7rs5Fq7M/?mibextid=wwXIfr"],"address":{"@type":"PostalAddress","streetAddress":"Mina del Patrocinio 136, Zona A, Minera","addressLocality":"Zacatecas","addressRegion":"Zacatecas","postalCode":"98050","addressCountry":"MX"},"openingHours":"Mo-Sa 09:00-20:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","reviewCount":"312"}}
 </script>
 </body>
 </html>
