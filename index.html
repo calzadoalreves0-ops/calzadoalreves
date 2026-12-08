@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tenis réplica de calidad original · envío 24-72 h · Calzado Alrevés</title>
-<meta name="description" content="Réplica con calidad original, caja y etiquetas. 2 pares por $1,350 con envío gratis. Pago por SPEI, OXXO o depósito.">
+<meta name="description" content="Réplica con calidad original, caja y etiquetas. 2 pares por $1,350 con envío gratis. Pago por transferencia o depósito en OXXO.">
 <meta name="theme-color" content="#17130F">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Calzado Alrevés">
@@ -143,9 +143,12 @@ nav .fbh:hover{background:var(--gold);color:#100D0B}
 .desg .g{color:var(--verde);font-weight:600}
 .desg .c{color:var(--mut)}
 .desg .t{border-top:1px solid var(--line);margin-top:5px;padding-top:6px;font-weight:700;font-size:13.5px}
-.met{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
-.met button{border:1px solid var(--line);background:#fff;padding:10px 4px;font-size:11px;cursor:pointer;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.met{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.met button{border:1px solid var(--line);background:#fff;padding:11px 4px;font-size:11px;cursor:pointer;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em}
 .met button.on{border-color:var(--verde);background:#EEF4F0;color:var(--verde);font-weight:600;box-shadow:inset 0 -3px 0 var(--verde)}
+.metactual{font-size:12px;color:var(--mut);margin:0 0 12px}
+.metactual b{color:var(--ink)}
+.metactual button{background:none;border:0;color:var(--verde);font-size:12px;text-decoration:underline;cursor:pointer;padding:0}
 .pago-cab{background:var(--verde);color:#fff;text-align:center;padding:20px}
 .pago-cab .lb{font-size:11px;text-transform:uppercase;letter-spacing:.1em;opacity:.85}
 .pago-cab .imp{font-family:Oswald,sans-serif;font-size:36px;margin:2px 0 10px}
@@ -286,7 +289,7 @@ footer .fbl{margin-left:0;margin-top:10px}
 @media print{
 @page{margin:12mm}
 .np,.oxt .copy{display:none!important}
-.bar,header,.hero,.cd,.pack,.seam,.filters,#cat,.resumen,.pago-box,#envios,#cambios,#tallas,.rev-head,.rev-track,.rnav,.act,.sec,#faq,#privacidad,footer,.sticky,.co-h,.pasos,#co1,#co3,.volver,.renueva,.met,.dato,.acepta,.wa,#aviso,.desg,.pasos-pago{display:none!important}
+.bar,header,.hero,.cd,.pack,.seam,.filters,#cat,.resumen,.pago-box,#envios,#cambios,#tallas,.rev-head,.rev-track,.rnav,.act,.sec,#faq,#privacidad,footer,.sticky,.co-h,.pasos,#co1,#co3,.volver,.renueva,.metactual,.dato,.acepta,.wa,#aviso,.desg,.pasos-pago{display:none!important}
 body{background:#fff;padding:0}
 .wrap{padding:0}
 .co{border:0;margin:0;display:block!important}
@@ -377,6 +380,12 @@ body{background:#fff;padding:0}
         </div>
         <div class="campo"><label for="f7">Estado</label><input id="f7"></div>
         <div class="campo"><label for="f8">Referencias para el repartidor</label><textarea id="f8" rows="2"></textarea></div>
+        <div class="campo"><label>Forma de pago</label>
+          <div class="met" id="metsel">
+            <button type="button" class="on" onclick="elegir(0)">Transferencia</button>
+            <button type="button" onclick="elegir(1)">Depósito en OXXO</button>
+          </div>
+        </div>
         <div class="err" id="err"></div>
         <button class="sig" onclick="aPago()">Ver mi pago</button>
         <p class="candado">Tus datos se usan solo para este envío y se guardan en tu navegador.</p>
@@ -386,21 +395,17 @@ body{background:#fff;padding:0}
         <button class="volver" onclick="volverDatos()">← Corregir mis datos</button>
         <div class="renueva" id="renueva"></div>
         <div class="desg" id="desg"></div>
-        <div class="met" id="met">
-          <button class="on" onclick="metodo(0,this)">SPEI</button>
-          <button onclick="metodo(1,this)">OXXO</button>
-          <button onclick="metodo(2,this)">Depósito</button>
-        </div>
+        <p class="metactual">Pago con <b id="metactual">transferencia</b> · <button onclick="volverDatos()">cambiar método</button></p>
         <div class="pago-cab" id="cab">
           <div class="lb">Importe a pagar</div>
           <div class="imp" id="imp">$0</div>
         </div>
         <div style="padding-top:14px">
           <div class="dato" data-m="0">
-            <div class="banco">Transferencia SPEI</div>
-            <div class="tit">Titular: Luis Alberto Ramírez Cárdenas</div>
-            <code id="clabe">710969000634043851</code>
-            <div class="cbtn"><button onclick="copiar('clabe',this)">⧉ Copiar CLABE</button></div>
+            <div class="banco">Transferencia a cuenta · Banorte</div>
+            <div class="tit">Titular: Calzado Alrevés</div>
+            <code id="clabe">4189 1400 1416 5343</code>
+            <div class="cbtn"><button onclick="copiar('clabe',this)">⧉ Copiar número de cuenta</button></div>
           </div>
           <div class="impbox" data-m="1" style="display:none">
             <div class="imp-t">
@@ -419,12 +424,6 @@ body{background:#fff;padding:0}
               <li>Realice el pago en efectivo.</li>
               <li>Para confirmar su pago, el cajero le entregará un recibo impreso. Verifique si se realizó correctamente.</li>
             </ul>
-          </div>
-          <div class="dato" data-m="2" style="display:none">
-            <div class="banco">Depósito en ventanilla</div>
-            <div class="tit">Titular: Luis Alberto Ramírez Cárdenas</div>
-            <code id="cuenta">646180123456789013</code>
-            <div class="cbtn"><button onclick="copiar('cuenta',this)">⧉ Copiar cuenta</button></div>
           </div>
           <ol class="pasos-pago" id="instr"></ol>
           <label class="acepta"><input type="checkbox" id="acep" onchange="document.getElementById('wa').disabled=!this.checked">
@@ -453,8 +452,8 @@ body{background:#fff;padding:0}
   <div style="padding-top:26px">
     <div class="sec">Pago en la página</div>
     <div class="pago-box">
-      <p><strong>Pagas aquí mismo, al terminar tu pedido.</strong> Sin tarjeta, sin terminal y sin datos bancarios. Al confirmar te damos folio, importe y cuenta.</p>
-      <div class="metodos"><span>SPEI</span><span>OXXO</span><span>Depósito</span></div>
+      <p><strong>Pagas aquí mismo, al terminar tu pedido.</strong> Sin tarjeta, sin terminal y sin datos bancarios. Al confirmar te damos folio, importe y referencia.</p>
+      <div class="metodos"><span>Transferencia</span><span>Depósito en OXXO</span></div>
       <p class="mini">Se paga antes del envío, no contra entrega. Envío gratis desde 2 pares; un par solo lleva $150 de guía.</p>
     </div>
   </div>
@@ -750,7 +749,7 @@ for(let i=0;i<60;i++){
   acum+=1+Math.floor(Math.random()*4);
 }
 
-let sel=[],actual=null,talla=null,ri=0,relojT=null,foco=null,pagoActual=null;
+let sel=[],actual=null,talla=null,ri=0,relojT=null,foco=null,pagoActual=null,metodoSel=0;
 const $=s=>document.querySelector(s);
 const mxn=n=>"$"+n.toLocaleString("es-MX");
 function irPedido(){document.getElementById("resumen").scrollIntoView({behavior:"smooth"})}
@@ -872,6 +871,10 @@ function volverDatos(){
   clearInterval(relojT);
   $("#f1").focus();
 }
+function elegir(i){
+  metodoSel=i;
+  [...$("#metsel").children].forEach((b,k)=>b.classList.toggle("on",k===i));
+}
 
 /* ---- firma del pedido ---- */
 function firma(){return sel.map(i=>i.n+"#"+i.talla).sort().join("|")+"|"+total()}
@@ -989,16 +992,20 @@ function aPago(){
   let pago=null;
   if(estado==="ok"){try{pago=JSON.parse(localStorage.getItem(KEYP))}catch(e){}}
   if(!pago){
-    pago=nuevoFolio(0);
+    pago=nuevoFolio(metodoSel);
     try{localStorage.setItem(KEYP,JSON.stringify(pago))}catch(e){}
   }
   pagoActual=pago;
+  metodoSel=pago.met||0;
+  elegir(metodoSel);
+  pago.met=metodoSel;
+  try{localStorage.setItem(KEYP,JSON.stringify(pago))}catch(e){}
 
   $("#renueva").classList.toggle("on",estado==="cambio");
   if(estado==="cambio")$("#renueva").textContent="Cambiaste el pedido: el folio y el importe se actualizaron. Revisa antes de mandar tu comprobante.";
 
   pintaDesg();
-  metodo(pago.met||0,$("#met").children[pago.met||0]);
+  metodo(metodoSel);
   $("#p1").className="";$("#p2").className="on";
   $("#co1").style.display="none";$("#co3").style.display="none";$("#co2").style.display="block";
   $("#co").scrollIntoView({behavior:"smooth",block:"start"});
@@ -1012,22 +1019,19 @@ function verPago(){
     $("#renueva").textContent="Tu folio venció: generamos uno nuevo con el mismo importe. Revisa y manda tu comprobante.";
   }
 }
-function metodo(i,el){
-  [...$("#met").children].forEach(b=>b.classList.remove("on"));
-  el.classList.add("on");
+function metodo(i){
+  $("#metactual").textContent = i===1 ? "depósito en OXXO" : "transferencia";
   document.querySelectorAll("[data-m]").forEach(d=>d.style.display=+d.dataset.m===i?"block":"none");
-  const ins=[["Transfiere el importe exacto","Desde la app de tu banco, sin cambiar la cantidad."],
-             ["Muestra el QR en caja","En cualquier OXXO, antes de que venza."],
-             ["Deposita en ventanilla","En el banco del titular, con el número de cuenta."]];
+  const ins = i===1
+    ? [["Ten listo el número de pago","Es el que va abajo del QR, en esta hoja."],
+       ["Ve a la caja del OXXO","Dile al cajero que es un pago con referencia."],
+       ["Paga en efectivo el importe exacto","Antes de que venza la referencia."]]
+    : [["Transfiere el importe exacto","A la cuenta 4189 1400 1416 5343, desde la app de tu banco."],
+       ["Respeta el monto","Si cambias la cantidad, el pedido no cuadra."]];
   $("#instr").innerHTML=ins.map(a=>"<li><b>"+a[0]+"</b>"+a[1]+"</li>").join("")+
     "<li><b>Manda tu comprobante</b>Al WhatsApp con el folio. En cuanto cae, sale la guía.</li>";
   if(pagoActual){
     pintaCab(pagoActual,i);
-    if(pagoActual.met!==i){
-      pagoActual.met=i;
-      try{localStorage.setItem(KEYP,JSON.stringify(pagoActual))}catch(e){}
-      $("#renueva").classList.remove("on");
-    }
     arrancarReloj(pagoActual.inicio,limite(pagoActual));
   }
 }
