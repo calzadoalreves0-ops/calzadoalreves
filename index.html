@@ -36,18 +36,21 @@ h1,h2,h3,h4,h5{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;let
 .bar{background:#100D0B;color:var(--gold-lite);font-size:12px;text-align:center;padding:9px 16px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--dline)}
 .bar.cerrado{background:#2B1008;color:#F0B27A;border-bottom-color:#4A2113}
 header{background:#100D0B;color:var(--paper);position:sticky;top:0;z-index:40;border-bottom:1px solid var(--dline)}
-.hd{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font-family:Oswald,sans-serif;font-size:19px;letter-spacing:.06em;text-transform:uppercase;flex:0 0 auto}
-.ca{width:34px;height:34px;border:1px solid var(--gold);display:grid;place-items:center;font-size:15px;font-weight:600}
+.hd{display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
+.logo{order:1;display:flex;align-items:center;gap:10px;font-family:Oswald,sans-serif;font-size:19px;letter-spacing:.06em;text-transform:uppercase;flex:0 0 auto}
+.ca{width:34px;height:34px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;gap:1px;font-size:14px;font-weight:600;line-height:1;flex:0 0 auto}
 .ca b:first-child{color:var(--paper)}
 .ca b:last-child{color:var(--gold)}
-nav{display:flex;gap:16px;font-size:13.5px;color:var(--bone);overflow-x:auto;scrollbar-width:none;flex:1 1 auto;order:3;padding-bottom:2px}
+.hfb{order:2;margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:var(--gold-lite);border:1px solid var(--gold);padding:5px 11px;border-radius:3px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;flex:0 0 auto}
+.hfb:hover{background:var(--gold);color:#100D0B}
+nav{order:3;display:flex;gap:16px;font-size:13.5px;color:var(--bone);overflow-x:auto;scrollbar-width:none;flex:1 1 100%;width:100%;justify-content:flex-start;padding-bottom:2px}
 nav::-webkit-scrollbar{display:none}
 nav a{white-space:nowrap}
 nav a:hover{color:var(--gold-lite)}
-nav .fbh{display:inline-flex;align-items:center;gap:6px;color:var(--gold-lite);border:1px solid var(--gold);padding:3px 9px;border-radius:3px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-nav .fbh:hover{background:var(--gold);color:#100D0B}
-@media(min-width:860px){nav{order:0;justify-content:flex-end;padding-bottom:0}}
+@media(min-width:860px){
+nav{order:2;flex:1 1 auto;width:auto;justify-content:flex-end;padding-bottom:0}
+.hfb{order:3;margin-left:0}
+}
 .hero{background:radial-gradient(120% 90% at 20% 0%,#2A241E 0%,#1A1613 45%,#100D0B 100%);color:var(--paper);padding:34px 0 40px}
 .hero-grid{display:grid;gap:26px}
 @media(min-width:860px){.hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:38px}}
@@ -60,8 +63,8 @@ nav .fbh:hover{background:var(--gold);color:#100D0B}
 .btn:hover{filter:brightness(1.06)}
 .trust{margin-top:16px;font-size:13px;color:var(--bone);opacity:.8}
 .trust a{text-decoration:underline;color:var(--gold-lite)}
-.marca{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(135deg,#221C17,#2B2219);border:1px solid rgba(201,162,77,.35);box-shadow:inset 0 0 0 1px rgba(0,0,0,.45),0 20px 44px -20px rgba(0,0,0,.9)}
-.marca img{width:100%;height:100%;object-fit:cover;display:block}
+.marca{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#EDEBE7;border:1px solid rgba(201,162,77,.45);box-shadow:0 26px 52px -22px rgba(0,0,0,.95),inset 0 0 0 1px rgba(255,255,255,.06)}
+.marca img{width:100%;height:100%;object-fit:cover;object-position:center 58%;display:block}
 .cd{background:var(--carb2);color:var(--paper);text-align:center;padding:14px;border-top:1px solid var(--dline)}
 .cd span{color:var(--bone);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 .cd b{display:block;font-family:Oswald,sans-serif;font-size:28px;color:var(--gold);letter-spacing:.08em}
@@ -359,9 +362,9 @@ body{background:#fff;padding:0}
 <header>
   <div class="wrap hd">
     <a href="#top" class="logo"><span class="ca"><b>C</b><b>A</b></span> Calzado Alrevés</a>
+    <a class="hfb" href="https://www.facebook.com/share/1A7rs5Fq7M/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>
     <nav>
       <a href="#cat">Catálogo</a><a href="#tallas">Tallas</a><a href="#envios">Envíos</a><a href="#cambios">Cambios</a><a href="#faq">Dudas</a>
-      <a class="fbh" href="https://www.facebook.com/share/1A7rs5Fq7M/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>
     </nav>
   </div>
 </header>
@@ -378,7 +381,7 @@ body{background:#fff;padding:0}
       <div class="trust">4,7 de 5 · 25 reseñas · 1.400 pares entregados · <a href="https://www.facebook.com/share/1A7rs5Fq7M/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></div>
     </div>
     <div class="marca">
-      <img src="img/logo.jpeg" alt="Calzado Alrevés, tenis réplica con calidad original, caja y etiquetas">
+      <img src="img/hero.jpeg" alt="Dos pares de Air Force 1 blancos con caja, cordones y etiqueta">
     </div>
   </div>
 </section>
@@ -681,7 +684,7 @@ body{background:#fff;padding:0}
       h horma · img foto
    2. num es solo la etiqueta visible; img es el archivo real.
    3. stock = unidades por talla. Pon 0 para agotar.
-   4. Imágenes necesarias en img/: logo.jpeg, og.jpeg, oxxo.jpeg (QR),
+   4. Imágenes necesarias en img/: hero.jpeg, logo.jpeg, og.jpeg, oxxo.jpeg (QR),
       oxxo-pay.jpeg (logo) y las fotos de producto.
    5. KEYP guarda el folio y su hora. No lo borres a mano.
    6. metodoSel guarda el método elegido; metTocado distingue la elección
