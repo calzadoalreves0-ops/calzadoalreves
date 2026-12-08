@@ -149,8 +149,6 @@ nav .fbh:hover{background:var(--gold);color:#100D0B}
 .pago-cab .lb{font-size:11px;text-transform:uppercase;letter-spacing:.1em;opacity:.85}
 .pago-cab .imp{font-family:Oswald,sans-serif;font-size:36px;margin:2px 0 10px}
 .pago-cab.blanco{background:transparent;border:0;padding:0;text-align:left;color:var(--ink)}
-.pago-cab.blanco .oxlogo img{width:196px;height:auto;display:block;margin-bottom:12px}
-.pago-cab.blanco .oxlogo svg{width:196px;height:auto;display:block;margin-bottom:12px}
 .pago-cab.blanco .oxh{margin:0 0 12px;font-size:19px;line-height:1.2;font-weight:700;text-transform:none;letter-spacing:0;font-family:Inter,system-ui,sans-serif;color:#141414}
 .oxt{border:1px solid #D9D3CA;border-radius:14px;overflow:hidden;background:#fff}
 .oxt .r{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #D9D3CA}
@@ -165,6 +163,7 @@ nav .fbh:hover{background:var(--gold);color:#100D0B}
 .oxt .num{display:block;font-family:monospace;font-size:17px;letter-spacing:.28em;margin-bottom:16px;color:#141414}
 .oxt .copy{width:100%;background:#6C8FD6;color:#fff;border:0;padding:13px;border-radius:6px;font-size:16px;cursor:pointer}
 .oxt .np{width:100%;background:none;border:0;color:#3E5C86;font-size:12.5px;text-decoration:underline;padding:9px 0 0;cursor:pointer}
+.oxt .sinqr::after{content:"QR no disponible. Dicta el número en caja.";display:block;font-size:12px;color:var(--mut);margin-bottom:12px}
 .impbox{background:#fff;border:1px solid #E7E2DA;border-radius:14px;padding:16px;margin-bottom:9px}
 .impbox .imp-t{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;margin-bottom:12px;font-family:Inter,system-ui,sans-serif;text-transform:none}
 .impbox ul{margin:0;padding-left:20px}
@@ -286,7 +285,7 @@ footer .fbl{margin-left:0;margin-top:10px}
 @media print{
   @page{margin:12mm}
   .np,.oxt .copy{display:none!important}
-  .bar,header,.hero,.cd,.pack,.seam,.filters,#cat,.resumen,.pago-box,#envios,#cambios,#tallas,.rev-head,.rev-track,.rnav,.act,.sec,#faq,#privacidad,footer,.sticky,.co-h,.pasos,#co1,#co3,.volver,.renueva,.met,.dato,.acepta,.wa,#aviso{display:none!important}
+  .bar,header,.hero,.cd,.pack,.seam,.filters,#cat,.resumen,.pago-box,#envios,#cambios,#tallas,.rev-head,.rev-track,.rnav,.act,.sec,#faq,#privacidad,footer,.sticky,.co-h,.pasos,#co1,#co3,.volver,.renueva,.met,.dato,.acepta,.wa,#aviso,.desg,.pasos-pago{display:none!important}
   body{background:#fff;padding:0}
   .wrap{padding:0}
   .co{display:block!important;border:0;margin:0}
@@ -591,8 +590,8 @@ footer .fbl{margin-left:0;margin-top:10px}
    2. num es solo la etiqueta visible; img es el archivo real.
    3. stock = unidades por talla. Pon 0 para agotar.
       Con 1 o 2 se marca «últimos»; con 3 se ve surtido.
-   4. Imágenes necesarias: img/logo.jpeg (banner), img/og.jpeg (compartir),
-      img/oxxo.jpeg (QR), img/oxxo-pay.png (logo) y las fotos de producto.
+   4. Imágenes necesarias en img/: logo.jpeg, og.jpeg, oxxo.jpeg (QR),
+      oxxo-pay.jpeg (logo) y las fotos de producto.
    5. KEYP guarda el folio y su hora. No lo borres a mano.
    6. La tarjeta en pedido usa .tuyo; la cuadrícula de tallas usa .pick.
    ============================================================ */
@@ -726,6 +725,13 @@ function ape(z){
     return o.a[Math.floor(Math.random()*o.a.length)];
   }
   return z.a[Math.floor(Math.random()*z.a.length)];
+}
+const QR_ALT=["img/oxxo.jpg","img/oxxo.png","img/oxxo.webp"];
+function cargaQR(img){
+  const i=+(img.dataset.i||0);
+  if(i<QR_ALT.length){img.dataset.i=i+1;img.src=QR_ALT[i];return}
+  img.style.display="none";
+  img.parentElement.classList.add("sinqr");
 }
 
 let ACT=[],nAct=41,ult="",ultP="",paso=0;
@@ -923,16 +929,15 @@ function pintaCab(pago,i){
     const vd=new Date(pago.inicio+limite(pago));
     const p=n=>String(n).padStart(2,"0");
     cab.innerHTML=
-      '<div class="oxlogo">'+
-        '<img src="img/oxxo-pay.jpeg" alt="OXXO PAY" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">'+
-        '<svg style="display:none" viewBox="0 0 240 60" role="img" aria-label="OXXO PAY">'+
+      '<div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">'+
+        '<img src="img/oxxo-pay.jpeg" alt="OXXO" style="flex:1 1 auto;min-width:0;width:100%;height:auto;display:block" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">'+
+        '<svg style="display:none;flex:1 1 auto;min-width:0;width:100%;height:auto" viewBox="0 0 122 60" aria-hidden="true">'+
           '<rect x="2" y="6" width="118" height="48" rx="3" fill="#DA291C"/>'+
           '<rect x="2" y="6" width="118" height="7" fill="#F5B317"/>'+
           '<rect x="2" y="47" width="118" height="7" fill="#F5B317"/>'+
           '<text x="61" y="43" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="27" font-weight="900" fill="#DA291C" stroke="#fff" stroke-width="2.6">OXXO</text>'+
-          '<rect x="133" y="12" width="2" height="36" fill="#9AA3AE"/>'+
-          '<text x="147" y="45" font-family="Arial Black,Arial,sans-serif" font-size="32" font-weight="900" font-style="italic" fill="#2B4A7D">PAY</text>'+
         '</svg>'+
+        '<span style="flex:0 0 auto;font-family:Arial Black,Arial,sans-serif;font-style:italic;font-weight:900;font-size:44px;color:#2B4A7D;border-left:2px solid #9AA3AE;padding-left:14px;line-height:1">PAY</span>'+
       '</div>'+
       '<h4 class="oxh">¡Referencia de pago OXXO generada!</h4>'+
       '<div class="oxt">'+
@@ -943,7 +948,7 @@ function pintaCab(pago,i){
         '<div class="b">'+
           '<div class="dh">Datos para pago</div>'+
           '<p class="acred">El importe será acreditado en su cuenta en menos de 12 minutos luego de hecho el pago en OXXO.</p>'+
-          '<img class="qr" src="img/oxxo.jpeg" alt="Código QR de la referencia OXXO" onerror="this.style.display=\'none\'">'+
+          '<img class="qr" src="img/oxxo.jpeg" alt="Código QR de la referencia OXXO" onerror="cargaQR(this)">'+
           '<code class="num" id="ref">'+REF_OXXO+'</code>'+
           '<button class="copy" onclick="window.print()">⬇ Imprimir</button>'+
           '<button class="np" onclick="copiar(\'ref\',this)">Copiar número de pago</button>'+
