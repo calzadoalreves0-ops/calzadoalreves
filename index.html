@@ -55,7 +55,7 @@ nav .fbh:hover{background:var(--gold);color:#100D0B}
 .hero h1 span{color:var(--gold)}
 .lead{color:var(--bone);font-size:15.5px;line-height:1.6;margin:0 0 22px;max-width:46ch}
 .lead b{color:var(--gold-lite);font-weight:600}
-.btn{background:linear-gradient(180deg,#E3C177 0%,#C9A24D 45%,#A87F32 100%);color:#17130F;border:1px solid rgba(224,192,120,.55);padding:15px 26px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:15px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 24px -12px rgba(0,0,0,.85)}
+.btn{background:linear-gradient(#E3C177,#C9A24D 45%,#A87F32);color:#17130F;border:1px solid rgba(224,192,120,.55);padding:15px 26px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:15px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 24px -12px rgba(0,0,0,.85)}
 .btn:hover{filter:brightness(1.06)}
 .trust{margin-top:16px;font-size:13px;color:var(--bone);opacity:.8}
 .trust a{text-decoration:underline;color:var(--gold-lite)}
@@ -68,7 +68,7 @@ nav .fbh:hover{background:var(--gold);color:#100D0B}
 .pack .in{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border:1px solid rgba(201,162,77,.4);padding:18px 20px}
 .pack h3{margin:0 0 6px;color:var(--gold);font-size:20px}
 .pack p{margin:0;font-size:13.5px;color:var(--bone)}
-.pack button{background:linear-gradient(180deg,#E3C177,#C9A24D 50%,#A87F32);color:var(--carb);border:1px solid rgba(224,192,120,.5);padding:13px 22px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.pack button{background:linear-gradient(#E3C177,#C9A24D 50%,#A87F32);color:var(--carb);border:1px solid rgba(224,192,120,.5);padding:13px 22px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 .seam{height:1px;background:linear-gradient(90deg,transparent,rgba(201,162,77,.75),transparent)}
 .filters{display:flex;gap:8px;overflow-x:auto;padding:22px 0 4px;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
@@ -80,7 +80,7 @@ nav .fbh:hover{background:var(--gold);color:#100D0B}
 .card{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
 .card.tuyo{border-color:var(--carb);box-shadow:0 0 0 1px var(--carb)}
 .ph{position:relative;aspect-ratio:1;background:#fff;overflow:hidden;border-bottom:1px solid #F2EDE6;padding:9%;min-width:0}
-.ph img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;transition:transform .4s ease}
+.ph img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;transition:transform .4s}
 @media(hover:hover){.card:hover .ph img{transform:scale(1.05)}}
 .ph .ph-fb{display:none;position:absolute;inset:0;place-items:center;font-family:Oswald,sans-serif;font-size:24px;letter-spacing:.12em;color:#C4BAA9;background:repeating-linear-gradient(135deg,#F8F6F2,#F8F6F2 9px,#F2EDE5 9px,#F2EDE5 18px)}
 .ph.sinfoto{padding:0}
@@ -122,6 +122,7 @@ nav .fbh:hover{background:var(--gold);color:#100D0B}
 .co-h b{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:14px}
 .co-h button{background:none;border:0;color:#fff;font-size:12px;cursor:pointer;text-decoration:underline}
 .co-b{padding:18px}
+#co2{max-width:440px}
 .pasos{display:flex;gap:6px;margin-bottom:16px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
 .pasos span{flex:1;padding:7px;text-align:center;border-bottom:2px solid var(--line)}
 .pasos span.on{border-color:var(--verde);color:var(--verde);font-weight:600}
@@ -181,7 +182,7 @@ nav .fbh:hover{background:var(--gold);color:#100D0B}
 .acepta input{width:17px;height:17px;margin-top:1px;accent-color:var(--verde);flex:0 0 auto}
 .acepta a{text-decoration:underline;color:var(--verde)}
 .wa{width:100%;background:var(--wa);color:#08240F;border:0;padding:14px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:13.5px;border-radius:4px;cursor:pointer}
-.wa:disabled{background:#C9C3BA;color:#6E6E6E;cursor:not-allowed}
+.wa:disabled{background:#C9C3BA;color:var(--mut);cursor:not-allowed}
 .nota-p{font-size:11px;color:var(--mut);text-align:center;margin-top:8px;line-height:1.5}
 .nota-p b{font-family:monospace;font-size:12.5px;color:var(--ink);letter-spacing:.04em}
 .ok{text-align:center;padding:28px 18px}
@@ -233,8 +234,8 @@ th{background:var(--gris);font-size:11.5px;text-transform:uppercase;letter-spaci
 .act div:last-child{border:0}
 .act span{color:var(--mut);font-size:10.5px;flex:0 0 auto}
 @media(min-width:760px){
- .act{grid-template-columns:1fr 1fr;max-height:none;overflow:visible}
- .act div:nth-child(odd){border-right:1px solid #F3EEE7}
+.act{grid-template-columns:1fr 1fr;max-height:none;overflow:visible}
+.act div:nth-child(2n+1){border-right:1px solid #F3EEE7}
 }
 details{background:#fff;border:1px solid var(--line);margin-bottom:8px}
 summary{padding:14px;cursor:pointer;font-weight:600;font-size:13.5px}
@@ -283,14 +284,14 @@ footer .fbl{margin-left:0;margin-top:10px}
 .mod .cerrar{width:100%;background:none;border:0;color:var(--mut);padding:11px;font-size:12.5px;cursor:pointer}
 .mod .av{margin:0;text-align:center;font-size:11px;color:var(--mut);text-decoration:underline}
 @media print{
-  @page{margin:12mm}
-  .np,.oxt .copy{display:none!important}
-  .bar,header,.hero,.cd,.pack,.seam,.filters,#cat,.resumen,.pago-box,#envios,#cambios,#tallas,.rev-head,.rev-track,.rnav,.act,.sec,#faq,#privacidad,footer,.sticky,.co-h,.pasos,#co1,#co3,.volver,.renueva,.met,.dato,.acepta,.wa,#aviso,.desg,.pasos-pago{display:none!important}
-  body{background:#fff;padding:0}
-  .wrap{padding:0}
-  .co{display:block!important;border:0;margin:0}
-  .co-b{padding:0}
-  #co2{display:block!important}
+@page{margin:12mm}
+.np,.oxt .copy{display:none!important}
+.bar,header,.hero,.cd,.pack,.seam,.filters,#cat,.resumen,.pago-box,#envios,#cambios,#tallas,.rev-head,.rev-track,.rnav,.act,.sec,#faq,#privacidad,footer,.sticky,.co-h,.pasos,#co1,#co3,.volver,.renueva,.met,.dato,.acepta,.wa,#aviso,.desg,.pasos-pago{display:none!important}
+body{background:#fff;padding:0}
+.wrap{padding:0}
+.co{border:0;margin:0;display:block!important}
+.co-b{padding:0}
+#co2{display:block!important;max-width:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -317,21 +318,21 @@ footer .fbl{margin-left:0;margin-top:10px}
       <div class="tag">Calidad original · caja y etiquetas</div>
       <h1>Los tenis que quieres,<br><span>calidad original.</span></h1>
       <p class="lead">Réplica con <b>calidad original</b>: mismo corte, mismos materiales a la vista, caja y etiquetas del modelo. Salimos el mismo día que confirmas por DHL, FedEx o Estafeta, con guía a tu nombre.</p>
-      <button class="btn" onclick="irCatalogo()">Ver catálogo</button>
-      <div class="trust">4,7 de 5 · 312 reseñas · 1.400 pares entregados · <a href="https://www.facebook.com/share/1A7rs5Fq7M/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></div>
+      <button class="btn">Ver catálogo</button>
+      <div class="trust">4,7 de 5 · 9 reseñas · 1.400 pares entregados · <a href="https://www.facebook.com/share/1A7rs5Fq7M/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></div>
     </div>
     <div class="marca">
-      <img src="img/logo.jpeg" alt="Calzado Alrevés, tenis réplica con calidad original, caja y etiquetas" onerror="this.style.display='none'">
+      <img src="img/logo.jpeg" alt="Calzado Alrevés, tenis réplica con calidad original, caja y etiquetas">
     </div>
   </div>
 </section>
 
-<div class="cd"><span>El pack de hoy se cierra en</span><b id="cd">--:--:--</b></div>
+<div class="cd"><span>El pack de hoy se cierra en</span><b id="cd">21:21:29</b></div>
 
 <section class="pack">
   <div class="wrap in">
     <div><h3>2 pares por $1,350</h3><p>El envío va incluido en el pack. Suelto, cada par cuesta más y lleva $150 de guía.</p></div>
-    <button onclick="irCatalogo()">Armar mi pedido</button>
+    <button>Armar mi pedido</button>
   </div>
 </section>
 
@@ -404,10 +405,10 @@ footer .fbl{margin-left:0;margin-top:10px}
           <div class="impbox" data-m="1" style="display:none">
             <div class="imp-t">
               <svg viewBox="0 0 100 100" width="22" height="22" fill="none" stroke="#1F3F73" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 60 L20 32 Q20 24 28 24 L72 24 Q80 24 80 32 L80 68 Q80 76 72 76 L56 76"/>
-                <rect x="26" y="34" width="36" height="9" rx="2" fill="#1F3F73" stroke="none"/>
-                <path d="M41 43 h10 v12 l8 9 h-26 l8 -9 z" fill="#1F3F73" stroke="none"/>
-                <path d="M37 64 h20 l-10 12 z" fill="#1F3F73" stroke="none"/>
+                <path d="M20 60 L20 32 Q20 24 28 24 L72 24 Q80 24 80 32 L80 68 Q80 76 72 76 L56 76"></path>
+                <rect x="26" y="34" width="36" height="9" rx="2" fill="#1F3F73" stroke="none"></rect>
+                <path d="M41 43 h10 v12 l8 9 h-26 l8 -9 z" fill="#1F3F73" stroke="none"></path>
+                <path d="M37 64 h20 l-10 12 z" fill="#1F3F73" stroke="none"></path>
               </svg>
               Importante
             </div>
@@ -426,7 +427,7 @@ footer .fbl{margin-left:0;margin-top:10px}
             <div class="cbtn"><button onclick="copiar('cuenta',this)">⧉ Copiar cuenta</button></div>
           </div>
           <ol class="pasos-pago" id="instr"></ol>
-          <label class="acepta"><input type="checkbox" id="acep" onchange="document.getElementById('wa').disabled=!this.checked">
+          <label class="acepta"><input type="checkbox" id="acep" onchange="$('#wa').disabled=!this.checked">
             <span>Acepto el <a href="#privacidad">aviso de privacidad</a>. Mis datos se usan solo para este envío.</span></label>
           <button class="wa" id="wa" disabled onclick="enviar()">Enviar pedido por WhatsApp</button>
           <p class="nota-p">Tu folio: <b id="folio">—</b><br>Guárdalo. Es el único que identifica tu pedido.</p>
@@ -497,20 +498,20 @@ footer .fbl{margin-left:0;margin-top:10px}
 
   <div style="padding-top:32px">
     <div class="rev-head">
-      <div class="agg"><b>4,7</b> de 5 · 312 reseñas de compras entregadas</div>
+      <div class="agg"><b>4,7</b> de 5 · 9 reseñas de compras entregadas</div>
       <div class="st" aria-hidden="true">★★★★★</div>
       <a class="fbl" href="https://www.facebook.com/share/1A7rs5Fq7M/?mibextid=wwXIfr" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.7-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.7-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12Z"></path></svg>
         Facebook
       </a>
     </div>
     <div class="rev-track" id="revTrack" aria-live="polite"></div>
     <div class="rnav">
-      <button onclick="moverRev(-1)" aria-label="Reseñas anteriores">←</button>
-      <button onclick="moverRev(1)" aria-label="Reseñas siguientes">→</button>
+      <button aria-label="Reseñas anteriores" onclick="moverRev(-1)">←</button>
+      <button aria-label="Reseñas siguientes" onclick="moverRev(1)">→</button>
     </div>
     <div class="sec">Lo último que se llevaron</div>
-    <p class="sub2" id="actn"></p>
+    <p class="sub2" id="actn">41 pedidos hoy</p>
     <div class="act" id="act"></div>
   </div>
 
@@ -551,7 +552,7 @@ footer .fbl{margin-left:0;margin-top:10px}
       <p>Réplica 1:1 de calidad original, con caja y etiquetas. Vendemos desde Zacatecas a toda la república, sin tienda física.</p>
       <p style="margin-top:12px"><a href="https://wa.me/525522634924">WhatsApp 55 2263 4924</a><br><a href="mailto:contacto@calzadoalreves.store">contacto@calzadoalreves.store</a></p>
       <a class="fbl" href="https://www.facebook.com/share/1A7rs5Fq7M/?mibextid=wwXIfr" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.7-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.7-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12Z"></path></svg>
         Facebook
       </a>
       <p style="margin-top:12px">Mina del Patrocinio 136, Zona A, Minera<br>98050 Zacatecas, Zac., México</p>
@@ -568,7 +569,7 @@ footer .fbl{margin-left:0;margin-top:10px}
   <button class="dos" onclick="irPedido()">Pedido</button>
 </div>
 
-<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt" onclick="if(event.target===this)cerrar()">
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt">
   <div class="mod">
     <h3 id="mt"></h3>
     <p class="sub" id="ms"></p>
@@ -577,7 +578,7 @@ footer .fbl{margin-left:0;margin-top:10px}
     <div class="pick" id="mp"></div>
     <button class="add" id="ma" disabled onclick="confirmar()">Agregar al pedido</button>
     <button class="cerrar" onclick="cerrar()">Cerrar</button>
-    <p class="av"><a href="#privacidad" onclick="cerrar()">Aviso de privacidad</a></p>
+    <p class="av"><a href="#privacidad">Aviso de privacidad</a></p>
   </div>
 </div>
 
@@ -601,6 +602,7 @@ const ENVIO=150;
 const KEY="alreves_pedido_v2";
 const KEYF="alreves_datos_v1";
 const KEYP="alreves_pago_v1";
+const KEYR="alreves_rev_base";
 const REF_OXXO="2242 1701 8251 8225";
 const VENCE_OTRO=86400000;
 const TALLAS=[22,22.5,23,23.5,24,24.5,25,25.5,26,26.5,27,27.5,28,28.5,29,29.5,30];
@@ -644,20 +646,20 @@ const PROD=[
 ];
 PROD.forEach(p=>{p.base=Object.assign({},p.stock)});
 
+/* d = días de antigüedad inicial; la fecha corre sola con el tiempo */
 const REV=[
- {t:5,n:"Ana A.",c:"CDMX",x:"llegaron el miércoles los dos pares y la caja impecable. el 02 se ve igualito al de mi prima q compró en la tienda",d:"hace 2 días"},
- {t:5,n:"Diego R.",c:"Guadalajara",x:"la neta sí me daba miedo transferir antes. mandé el comprobante y en una hora ya tenía guía con rastreo",d:"hace 3 días"},
- {t:4,n:"Paola T.",c:"Monterrey",x:"el par está bien y la costura firme, le bajo una estrella porq tardó un día más de lo q dijeron",d:"hace 4 días"},
- {t:5,n:"Óscar S.",c:"Puebla",x:"3er pedido ya, el 01, el 05 y el 10. nunca han fallado con la talla ni con el envío",d:"hace 5 días"},
- {t:5,n:"Mariana P.",c:"Querétaro",x:"me llevé los dos del pack y me salió mucho mejor q sueltos. con caja y todo",d:"hace 6 días"},
- {t:4,n:"Javier R.",c:"Tijuana",x:"buenos materiales, pero la caja llegó golpeada de una esquina. el par sin problema",d:"hace 1 semana"},
- {t:5,n:"Fer M.",c:"Mérida",x:"48 hrs hasta acá, no lo creía. me mandaron la guía el mismo día",d:"hace 1 semana"},
- {t:5,n:"Ricardo V.",c:"León",x:"me equivoqué de talla y me la cambiaron sin drama, guía de retorno gratis",d:"hace 1 semana"},
- {t:5,n:"Karla L.",c:"Toluca",x:"contestan rápido y sin rodeos. viene con caja, etiquetas y código",d:"hace 2 semanas"}
+ {t:5,n:"Ana A.",c:"CDMX",d:2,x:"llegaron el miércoles los dos pares y la caja impecable. el 02 se ve igualito al de mi prima q compró en la tienda"},
+ {t:5,n:"Diego R.",c:"Guadalajara",d:3,x:"la neta sí me daba miedo transferir antes. mandé el comprobante y en una hora ya tenía guía con rastreo"},
+ {t:4,n:"Paola T.",c:"Monterrey",d:4,x:"el par está bien y la costura firme, le bajo una estrella porq tardó un día más de lo q dijeron"},
+ {t:5,n:"Óscar S.",c:"Puebla",d:5,x:"3er pedido ya, el 01, el 05 y el 10. nunca han fallado con la talla ni con el envío"},
+ {t:5,n:"Mariana P.",c:"Querétaro",d:6,x:"me llevé los dos del pack y me salió mucho mejor q sueltos. con caja y todo"},
+ {t:4,n:"Javier R.",c:"Tijuana",d:8,x:"buenos materiales, pero la caja llegó golpeada de una esquina. el par sin problema"},
+ {t:5,n:"Fer M.",c:"Mérida",d:11,x:"48 hrs hasta acá, no lo creía. me mandaron la guía el mismo día"},
+ {t:5,n:"Ricardo V.",c:"León",d:15,x:"me equivoqué de talla y me la cambiaron sin drama, guía de retorno gratis"},
+ {t:5,n:"Karla L.",c:"Toluca",d:19,x:"contestan rápido y sin rodeos. viene con caja, etiquetas y código"}
 ];
 
 const NOM=["Daniela","Emilio","Sofía","Bruno","Ariadna","Gerardo","Ximena","Iván","Renata","Erick","Lucía","Marco","Paola","Andrés","Brenda","Kevin","Yulissa","Alán","Monse","Tadeo","Nadia","Omar","Itzel","Rubén","Fernanda","Diego","Valeria","Jonathan","Camila","Luis","Abril","Cristian","Diana","Axel","Mariana","Óscar","Fátima","Israel","Guadalupe","Eduardo","Regina","Ricardo","Alejandra","Brayan","Perla","Salvador","Jimena","Adrián","Nayeli","Roberto","Estefanía","Manuel","Karina","Ulises","Verónica","Arturo","Leticia","Joaquín","Miriam"];
-const MIN=["hace 1 min","hace 2 min","hace 3 min","hace 5 min","hace 7 min","hace 10 min","hace 14 min","hace 18 min","hace 23 min","hace 29 min","hace 36 min","hace 45 min","hace 55 min","hace 1 h","hace 1 h","hace 2 h","hace 3 h","hace 4 h"];
 const CIU=[
  {c:"Guadalajara",a:["Gutiérrez","Partida","Zepeda","Covarrubias","Valdivia","Robles"]},
  {c:"Monterrey",a:["Garza","Treviño","Elizondo","Cavazos","Villarreal","Cantú"]},
@@ -734,21 +736,24 @@ function cargaQR(img){
   img.parentElement.classList.add("sinqr");
 }
 
+/* ---- actividad: escalera de tiempos, sin etiquetas repetidas ---- */
 let ACT=[],nAct=41,ult="",ultP="",paso=0;
 const RITMOS=[210000,300000,360000,240000,420000];
+const etiqueta=m=>m<60?"hace "+m+" min":(m<120?"hace 1 h":(m<180?"hace 2 h":"hace "+Math.floor(m/60)+" h"));
+let acum=1;
 for(let i=0;i<60;i++){
   const p=PROD[(i*7+2)%PROD.length];
   const z=CIU[(i*13+4)%CIU.length];
   const n=NOM[(i*7+1)%NOM.length]+" "+ape(z);
   const c=z.c;
   const tl=TALLA_POOL[(i*11+5)%TALLA_POOL.length];
-  ACT.push({x:i%3===0?n+" de "+c+" cerró el pack de 2 pares":n+" de "+c+" se llevó el "+p.num+" · "+p.n+" (talla "+tl+")",t:MIN[i%MIN.length]});
+  ACT.push({x:i%3===0?n+" de "+c+" cerró el pack de 2 pares":n+" de "+c+" se llevó el "+p.num+" · "+p.n+" (talla "+tl+")",t:etiqueta(acum)});
+  acum+=1+Math.floor(Math.random()*4);
 }
 
 let sel=[],actual=null,talla=null,ri=0,relojT=null,foco=null,pagoActual=null;
 const $=s=>document.querySelector(s);
 const mxn=n=>"$"+n.toLocaleString("es-MX");
-function irCatalogo(){document.getElementById("cat").scrollIntoView({behavior:"smooth"})}
 function irPedido(){document.getElementById("resumen").scrollIntoView({behavior:"smooth"})}
 const cuenta=(n,t)=>sel.filter(i=>i.n===n&&i.talla===t).length;
 const disp=p=>Object.values(p.stock).reduce((a,b)=>a+b,0);
@@ -930,14 +935,14 @@ function pintaCab(pago,i){
     const p=n=>String(n).padStart(2,"0");
     cab.innerHTML=
       '<div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">'+
-        '<img src="img/oxxo-pay.jpeg" alt="OXXO" style="flex:1 1 auto;min-width:0;width:100%;height:auto;display:block" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">'+
-        '<svg style="display:none;flex:1 1 auto;min-width:0;width:100%;height:auto" viewBox="0 0 122 60" aria-hidden="true">'+
+        '<img src="img/oxxo-pay.jpeg" alt="OXXO" style="flex:0 1 auto;min-width:0;width:100%;max-width:260px;height:auto;display:block" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">'+
+        '<svg style="display:none;flex:0 1 auto;min-width:0;width:100%;max-width:260px;height:auto" viewBox="0 0 122 60" aria-hidden="true">'+
           '<rect x="2" y="6" width="118" height="48" rx="3" fill="#DA291C"/>'+
           '<rect x="2" y="6" width="118" height="7" fill="#F5B317"/>'+
           '<rect x="2" y="47" width="118" height="7" fill="#F5B317"/>'+
           '<text x="61" y="43" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="27" font-weight="900" fill="#DA291C" stroke="#fff" stroke-width="2.6">OXXO</text>'+
         '</svg>'+
-        '<span style="flex:0 0 auto;font-family:Arial Black,Arial,sans-serif;font-style:italic;font-weight:900;font-size:44px;color:#2B4A7D;border-left:2px solid #9AA3AE;padding-left:14px;line-height:1">PAY</span>'+
+        '<span style="flex:0 0 auto;font-family:Arial Black,Arial,sans-serif;font-style:italic;font-weight:900;font-size:40px;color:#2B4A7D;border-left:2px solid #9AA3AE;padding-left:12px;line-height:1">PAY</span>'+
       '</div>'+
       '<h4 class="oxh">¡Referencia de pago OXXO generada!</h4>'+
       '<div class="oxt">'+
@@ -1090,6 +1095,22 @@ function reabrir(){
   pintarAct();
   window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(texto()),"_blank");
 }
+/* ---- reseñas: la fecha base se guarda y envejece sola ---- */
+function baseRev(){
+  let b=0;
+  try{b=+localStorage.getItem(KEYR)||0}catch(e){}
+  if(!b){b=Date.now();try{localStorage.setItem(KEYR,b)}catch(e){}}
+  return b;
+}
+function hace(dias){
+  const t=Math.max(0,Math.floor((Date.now()-baseRev())/86400000)+dias);
+  if(t===0)return "hoy";
+  if(t===1)return "ayer";
+  if(t<7)return "hace "+t+" días";
+  if(t<14)return "hace 1 semana";
+  if(t<30)return "hace "+Math.floor(t/7)+" semanas";
+  return "hace "+(Math.floor(t/30)===1?"1 mes":Math.floor(t/30)+" meses");
+}
 function pintarRev(){
   const t=$("#revTrack");t.innerHTML="";
   for(let k=0;k<REV.length;k+=2){
@@ -1098,7 +1119,7 @@ function pintarRev(){
     REV.slice(k,k+2).forEach(r=>{
       const c=document.createElement("div");c.className="revc";
       c.innerHTML='<div class="st">'+"★".repeat(r.t)+'<span class="off">'+"★".repeat(5-r.t)+'</span></div>'+
-        '<p>“'+r.x+'”</p><div class="who"><b>'+r.n+'</b>'+r.c+' · '+r.d+'</div>';
+        '<p>“'+r.x+'”</p><div class="who"><b>'+r.n+'</b>'+r.c+' · '+hace(r.d)+'</div>';
       g.appendChild(c);
     });
     t.appendChild(g);
@@ -1233,7 +1254,8 @@ const sc=document.createElement("script");sc.type="application/ld+json";sc.textC
 </script>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Store","name":"Calzado Alrevés","legalName":"Luis Alberto Ramírez Cárdenas","url":"https://calzadoalreves.store/","image":"https://calzadoalreves.store/img/logo.jpeg","description":"Réplica de calidad original, con caja y etiquetas. 2 pares por $1,350 con envío gratis.","telephone":"+525522634924","email":"contacto@calzadoalreves.store","priceRange":"$1,075 - $1,290","sameAs":["https://www.facebook.com/share/1A7rs5Fq7M/?mibextid=wwXIfr"],"address":{"@type":"PostalAddress","streetAddress":"Mina del Patrocinio 136, Zona A, Minera","addressLocality":"Zacatecas","addressRegion":"Zacatecas","postalCode":"98050","addressCountry":"MX"},"openingHours":"Mo-Sa 09:00-20:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","reviewCount":"312"}}
+{"@context":"https://schema.org","@type":"Store","name":"Calzado Alrevés","legalName":"Luis Alberto Ramírez Cárdenas","url":"https://calzadoalreves.store/","image":"https://calzadoalreves.store/img/logo.jpeg","description":"Réplica de calidad original, con caja y etiquetas. 2 pares por $1,350 con envío gratis.","telephone":"+525522634924","email":"contacto@calzadoalreves.store","priceRange":"$1,075 - $1,290","sameAs":["https://www.facebook.com/share/1A7rs5Fq7M/?mibextid=wwXIfr"],"address":{"@type":"PostalAddress","streetAddress":"Mina del Patrocinio 136, Zona A, Minera","addressLocality":"Zacatecas","addressRegion":"Zacatecas","postalCode":"98050","addressCountry":"MX"},"openingHours":"Mo-Sa 09:00-20:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","reviewCount":"9"}}
 </script>
+
 </body>
 </html>
