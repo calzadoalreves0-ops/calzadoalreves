@@ -1540,6 +1540,48 @@ function reabrir(){
   pintarAct();
   window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(texto()),"_blank");
 }
+  /* registro de pedidos en la hoja */
+const REG="https://script.google.com/macros/s/AKfycby6vzSNMhMZyp7Wy6-0ucjFnJRvulT9zBWFYeBGudmFeu9qrAUm1kvWLCPDYG_bUrRWpQ/exec";
+function registrar(p,tipo){
+  try{
+    const v=id=>(document.getElementById(id)?.value||"").trim();
+    const d={
+      folio:p.folio,
+      nombre:v("f1"),
+      tel:v("f2"),
+      dir:v("f4")+(v("f5")?" | Col. "+v("f5"):""),
+      cp:v("f3"),
+      ciudad:v("f6")+(v("f7")?", "+v("f7"):""),
+      items:sel.map(i=>i.n+" T"+i.talla).join(" ; "),
+      total:mxn(total()),
+      metodo:p.met===1?"OXXO":"Transferencia",
+      notas:(tipo||"nuevo")+(v("f8")?" | "+v("f8"):"")
+    };
+    fetch(REG,{method:"POST",mode:"no-cors",keepalive:true,
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify(d)});
+  }catch(e){}
+}
+const aPagoViejo=aPago;
+aPago=function(){
+  aPagoViejo.apply(this,arguments);
+  const p=leerPago();
+  if(p&&!p.reg){
+    p.reg=1;
+    try{localStorage.setItem(KEYP,JSON.stringify(p))}catch(e){}
+    registrar(p);
+  }
+};
+const reabrirViejo=reabrir;
+reabrir=function(){
+  const p=leerPago();
+  if(p&&!p.env){
+    p.env=1;
+    try{localStorage.setItem(KEYP,JSON.stringify(p))}catch(e){}
+    registrar(p,"enviado a WhatsApp");
+  }
+  reabrirViejo.apply(this,arguments);
+};
 function baseRev(){
   let b=0;
   try{b=+localStorage.getItem(KEYR)||0}catch(e){}
