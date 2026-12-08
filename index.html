@@ -594,6 +594,8 @@ body{background:#fff;padding:0}
       oxxo-pay.jpeg (logo recortado al cuadro) y las fotos de producto.
    5. KEYP guarda el folio y su hora. No lo borres a mano.
    6. La tarjeta en pedido usa .tuyo; la cuadrícula de tallas usa .pick.
+   7. metodoSel guarda el método elegido; metTocado distingue la elección
+      del cliente de un folio restaurado.
    ============================================================ */
 const WA="525522634924";
 const PACK=1350;
@@ -749,7 +751,7 @@ for(let i=0;i<60;i++){
   acum+=1+Math.floor(Math.random()*4);
 }
 
-let sel=[],actual=null,talla=null,ri=0,relojT=null,foco=null,pagoActual=null,metodoSel=0;
+let sel=[],actual=null,talla=null,ri=0,relojT=null,foco=null,pagoActual=null,metodoSel=0,metTocado=false;
 const $=s=>document.querySelector(s);
 const mxn=n=>"$"+n.toLocaleString("es-MX");
 function irPedido(){document.getElementById("resumen").scrollIntoView({behavior:"smooth"})}
@@ -863,6 +865,7 @@ function cerrarCo(){
   $("#co1").style.display="block";$("#co2").style.display="none";$("#co3").style.display="none";
   $("#p1").className="on";$("#p2").className="";
   $("#renueva").classList.remove("on");
+  metodoSel=0;metTocado=false;elegir(0,false);
   clearInterval(relojT);
 }
 function volverDatos(){
@@ -871,9 +874,11 @@ function volverDatos(){
   clearInterval(relojT);
   $("#f1").focus();
 }
-function elegir(i){
+function elegir(i,toco=true){
   metodoSel=i;
-  [...$("#metsel").children].forEach((b,k)=>b.classList.toggle("on",k===i));
+  metTocado=toco;
+  const m=$("#metsel");
+  if(m)[...m.children].forEach((b,k)=>b.classList.toggle("on",k===i));
 }
 
 /* ---- firma del pedido ---- */
@@ -970,13 +975,14 @@ function refrescaPago(){
   if($("#co2").style.display!=="block"||!pagoActual)return;
   if(!sel.length){pagoActual=null;return}
   if(estadoPago()!=="ok"){
-    pagoActual=nuevoFolio(pagoActual.met);
+    pagoActual=nuevoFolio(metodoSel);
     try{localStorage.setItem(KEYP,JSON.stringify(pagoActual))}catch(e){}
     $("#renueva").classList.add("on");
     $("#renueva").textContent="Cambiaste el pedido: el importe y el folio se actualizaron.";
   }
+  pagoActual.met=metodoSel;
   pintaDesg();
-  pintaCab(pagoActual,pagoActual.met);
+  pintaCab(pagoActual,metodoSel);
   arrancarReloj(pagoActual.inicio,limite(pagoActual));
 }
 
@@ -996,8 +1002,8 @@ function aPago(){
     try{localStorage.setItem(KEYP,JSON.stringify(pago))}catch(e){}
   }
   pagoActual=pago;
-  metodoSel=pago.met||0;
-  elegir(metodoSel);
+  if(!metTocado)metodoSel=(pago.met===1?1:0);
+  elegir(metodoSel,metTocado);
   pago.met=metodoSel;
   try{localStorage.setItem(KEYP,JSON.stringify(pago))}catch(e){}
 
@@ -1020,8 +1026,9 @@ function verPago(){
   }
 }
 function metodo(i){
-  $("#metactual").textContent = i===1 ? "depósito en OXXO" : "transferencia";
   document.querySelectorAll("[data-m]").forEach(d=>d.style.display=+d.dataset.m===i?"block":"none");
+  const ma=$("#metactual");
+  if(ma)ma.textContent = i===1 ? "depósito en OXXO" : "transferencia";
   const ins = i===1
     ? [["Ten listo el número de pago","Es el que va abajo del QR, en esta hoja."],
        ["Ve a la caja del OXXO","Dile al cajero que es un pago con referencia."],
