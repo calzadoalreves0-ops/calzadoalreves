@@ -318,7 +318,7 @@ body{background:#fff;padding:0}
       <div class="tag">Calidad original · caja y etiquetas</div>
       <h1>Los tenis que quieres,<br><span>calidad original.</span></h1>
       <p class="lead">Réplica con <b>calidad original</b>: mismo corte, mismos materiales a la vista, caja y etiquetas del modelo. Salimos el mismo día que confirmas por DHL, FedEx o Estafeta, con guía a tu nombre.</p>
-      <button class="btn">Ver catálogo</button>
+      <button class="btn" onclick="document.getElementById('cat').scrollIntoView({behavior:'smooth'})">Ver catálogo</button>
       <div class="trust">4,7 de 5 · 9 reseñas · 1.400 pares entregados · <a href="https://www.facebook.com/share/1A7rs5Fq7M/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></div>
     </div>
     <div class="marca">
@@ -332,7 +332,7 @@ body{background:#fff;padding:0}
 <section class="pack">
   <div class="wrap in">
     <div><h3>2 pares por $1,350</h3><p>El envío va incluido en el pack. Suelto, cada par cuesta más y lleva $150 de guía.</p></div>
-    <button>Armar mi pedido</button>
+    <button onclick="irPedido()">Armar mi pedido</button>
   </div>
 </section>
 
@@ -427,7 +427,7 @@ body{background:#fff;padding:0}
             <div class="cbtn"><button onclick="copiar('cuenta',this)">⧉ Copiar cuenta</button></div>
           </div>
           <ol class="pasos-pago" id="instr"></ol>
-          <label class="acepta"><input type="checkbox" id="acep" onchange="$('#wa').disabled=!this.checked">
+          <label class="acepta"><input type="checkbox" id="acep" onchange="document.getElementById('wa').disabled=!this.checked">
             <span>Acepto el <a href="#privacidad">aviso de privacidad</a>. Mis datos se usan solo para este envío.</span></label>
           <button class="wa" id="wa" disabled onclick="enviar()">Enviar pedido por WhatsApp</button>
           <p class="nota-p">Tu folio: <b id="folio">—</b><br>Guárdalo. Es el único que identifica tu pedido.</p>
@@ -646,7 +646,6 @@ const PROD=[
 ];
 PROD.forEach(p=>{p.base=Object.assign({},p.stock)});
 
-/* d = días de antigüedad inicial; la fecha corre sola con el tiempo */
 const REV=[
  {t:5,n:"Ana A.",c:"CDMX",d:2,x:"llegaron el miércoles los dos pares y la caja impecable. el 02 se ve igualito al de mi prima q compró en la tienda"},
  {t:5,n:"Diego R.",c:"Guadalajara",d:3,x:"la neta sí me daba miedo transferir antes. mandé el comprobante y en una hora ya tenía guía con rastreo"},
@@ -736,7 +735,7 @@ function cargaQR(img){
   img.parentElement.classList.add("sinqr");
 }
 
-/* ---- actividad: escalera de tiempos, sin etiquetas repetidas ---- */
+/* ---- actividad: escalera de tiempos ---- */
 let ACT=[],nAct=41,ult="",ultP="",paso=0;
 const RITMOS=[210000,300000,360000,240000,420000];
 const etiqueta=m=>m<60?"hace "+m+" min":(m<120?"hace 1 h":(m<180?"hace 2 h":"hace "+Math.floor(m/60)+" h"));
@@ -955,7 +954,7 @@ function pintaCab(pago,i){
           '<p class="acred">El importe será acreditado en su cuenta en menos de 12 minutos luego de hecho el pago en OXXO.</p>'+
           '<img class="qr" src="img/oxxo.jpeg" alt="Código QR de la referencia OXXO" onerror="cargaQR(this)">'+
           '<code class="num" id="ref">'+REF_OXXO+'</code>'+
-          '<button class="copy" onclick="window.print()">⬇ Imprimir</button>'+
+          '<button class="copy" onclick="descargar(this)">⬇ Descargar referencia</button>'+
           '<button class="np" onclick="copiar(\'ref\',this)">Copiar número de pago</button>'+
         '</div>'+
       '</div>';
@@ -1037,6 +1036,129 @@ function copiar(id,el){
   navigator.clipboard?.writeText(document.getElementById(id).textContent.trim());
   const o=el.textContent;el.textContent="✓ Copiado";setTimeout(()=>el.textContent=o,1500);
 }
+function rrect(x,a,b,w,h,r){
+  if(x.roundRect){x.beginPath();x.roundRect(a,b,w,h,r);return}
+  x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();
+}
+function envolver(x,t,a,b,max,alto){
+  const p=t.split(" ");let l="",n=0;
+  for(const q of p){
+    const s=l?l+" "+q:q;
+    if(x.measureText(s).width>max&&l){x.fillText(l,a,b+n*alto);l=q;n++}
+    else l=s;
+  }
+  if(l){x.fillText(l,a,b+n*alto);n++}
+  return b+n*alto;
+}
+function cargarImg(src){
+  return new Promise(r=>{
+    let f=false;
+    const fin=v=>{if(!f){f=true;r(v)}};
+    const i=new Image();
+    i.onload=()=>fin(i);
+    i.onerror=()=>fin(null);
+    i.src=src;
+    setTimeout(()=>fin(null),2500);
+  });
+}
+async function descargar(el){
+  const p=leerPago();
+  if(!p){volverAviso();return}
+  const o=el.textContent;
+  el.textContent="Generando…";
+  el.disabled=true;
+  try{
+    await (document.fonts?document.fonts.ready:Promise.resolve());
+    const W=620,pad=34,H=900;
+    const c=document.createElement("canvas");
+    c.width=W;c.height=H;
+    const x=c.getContext("2d");
+    x.fillStyle="#fff";x.fillRect(0,0,W,H);
+    x.textBaseline="top";
+    const d2=n=>String(n).padStart(2,"0");
+    const vd=new Date(p.inicio+limite(p));
+    const gen=new Date(p.inicio);
+    const fch=d=>d2(d.getDate())+"/"+d2(d.getMonth()+1)+"/"+d.getFullYear()+" "+d2(d.getHours())+":"+d2(d.getMinutes());
+
+    const logo=await cargarImg("img/oxxo-pay.jpeg");
+    let y=30;
+    if(logo){
+      const lw=150;
+      x.drawImage(logo,pad,y,lw,lw*logo.height/logo.width);
+    }else{
+      x.fillStyle="#DA291C";rrect(x,pad,y,140,64,3);x.fill();
+      x.fillStyle="#F5B317";x.fillRect(pad+6,y,128,6);x.fillRect(pad+6,y+58,128,6);
+      x.fillStyle="#DA291C";x.font="900 24px Arial Black,Arial,sans-serif";
+      x.textAlign="center";x.fillText("OXXO",pad+70,y+20);x.textAlign="left";
+      x.fillStyle="#9AA3AE";x.fillRect(pad+152,y+10,1.5,44);
+      x.fillStyle="#2B4A7D";x.font="italic 900 32px Arial Black,Arial,sans-serif";
+      x.fillText("PAY",pad+164,y+15);
+    }
+    y+=76;
+
+    x.fillStyle="#141414";x.font="700 24px Inter,Arial,sans-serif";
+    y=envolver(x,"¡Referencia de pago OXXO generada!",pad,y,W-pad*2,30)+12;
+
+    const th=92,hw=(W-pad*2)/2;
+    x.strokeStyle="#D9D3CA";x.lineWidth=1.5;
+    rrect(x,pad,y,W-pad*2,th,10);x.stroke();
+    x.beginPath();x.moveTo(pad+hw,y);x.lineTo(pad+hw,y+th);x.stroke();
+    x.fillStyle="#141414";x.font="400 16px Inter,Arial,sans-serif";
+    x.fillText("Fecha de vencimiento",pad+16,y+13);
+    x.fillText("Monto",pad+hw+16,y+13);
+    x.font="700 22px Inter,Arial,sans-serif";
+    x.fillText(fch(vd).slice(0,10),pad+16,y+38);
+    x.fillText("MXN",pad+hw+16,y+38);
+    x.fillText(total().toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2}),pad+hw+16,y+66);
+    y+=th+22;
+
+    x.font="700 22px Inter,Arial,sans-serif";x.fillText("Datos para pago",pad,y);y+=30;
+    x.font="400 17px Inter,Arial,sans-serif";
+    y=envolver(x,"El importe será acreditado en su cuenta en menos de 12 minutos luego de hecho el pago en OXXO.",pad,y,W-pad*2,23)+18;
+
+    const qs=180,marco=qs+36,qx=pad+(W-pad*2-marco)/2;
+    const qr=await cargarImg("img/oxxo.jpeg");
+    if(qr){x.drawImage(qr,qx+18,y+18,qs,qs)}
+    else{
+      x.strokeStyle="#D9D3CA";rrect(x,qx+18,y+18,qs,qs,6);x.stroke();
+      x.fillStyle="#6E6E6E";x.font="400 15px Inter,Arial,sans-serif";x.textAlign="center";
+      x.fillText("QR no disponible",W/2,y+95);
+      x.fillText("Dicta el número en caja",W/2,y+118);
+      x.textAlign="left";
+    }
+    y+=marco+10;
+    x.fillStyle="#141414";x.font="400 25px monospace";
+    x.textAlign="center";x.fillText(REF_OXXO,W/2,y);
+    x.textAlign="left";y+=40;
+
+    x.fillStyle="#6E6E6E";x.font="400 15px Inter,Arial,sans-serif";
+    x.fillText("Comercio: Calzado Alrevés",pad,y);y+=19;
+    x.fillText("Cadena de pago: "+REF_OXXO.replace(/\s/g,""),pad,y);y+=26;
+
+    x.strokeStyle="#E4DED4";x.lineWidth=1;
+    x.beginPath();x.moveTo(pad,y);x.lineTo(W-pad,y);x.stroke();
+    y+=14;
+    x.fillText("Folio "+p.folio+"  ·  Generado "+fch(gen),pad,y);y+=19;
+    x.fillText("Vence "+fch(vd),pad,y);y+=19;
+    x.fillText("Calzado Alrevés  ·  55 2263 4924",pad,y);y+=19;
+    x.fillText("Este comprobante no es un documento fiscal.",pad,y);
+
+    c.toBlob(b=>{
+      const a=document.createElement("a");
+      a.href=URL.createObjectURL(b);
+      a.download="referencia-OXXO-"+p.folio+".png";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+    },"image/png");
+  }catch(e){
+    window.print();
+  }finally{
+    el.textContent=o;
+    el.disabled=false;
+  }
+}
 function fecha(){
   const d=new Date();let n=0;
   while(n<2){d.setDate(d.getDate()+1);if(d.getDay()!==0&&d.getDay()!==6)n++}
@@ -1095,7 +1217,6 @@ function reabrir(){
   pintarAct();
   window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(texto()),"_blank");
 }
-/* ---- reseñas: la fecha base se guarda y envejece sola ---- */
 function baseRev(){
   let b=0;
   try{b=+localStorage.getItem(KEYR)||0}catch(e){}
@@ -1178,7 +1299,6 @@ function tick(){
   $("#cd").textContent=String(Math.floor(s/3600)).padStart(2,"0")+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
 }
 
-/* saltos internos con margen para la cabecera fija */
 document.querySelectorAll('a[href^="#"]').forEach(a=>{
   a.addEventListener("click",e=>{
     const id=a.getAttribute("href").slice(1);
@@ -1189,7 +1309,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   });
 });
 
-/* restaurar */
 try{
   const raw=JSON.parse(localStorage.getItem(KEY)||"[]");
   if(Array.isArray(raw))sel=raw.filter(i=>PROD.some(p=>p.n===i.n&&p.base[i.talla]>0));
