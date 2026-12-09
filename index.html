@@ -84,6 +84,7 @@ nav{order:2;flex:1 1 auto;width:auto;justify-content:flex-end;padding-bottom:0}
 .filters button.on{background:var(--carb);border-color:var(--carb);color:var(--paper)}
 .sec{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:26px 0 6px;font-family:Oswald,sans-serif}
 .sub2{font-size:12px;color:var(--mut);margin:0 0 12px;line-height:1.55}
+.sub2 b{color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
 .card.tuyo{border-color:var(--carb);box-shadow:0 0 0 1px var(--carb)}
@@ -93,7 +94,6 @@ nav{order:2;flex:1 1 auto;width:auto;justify-content:flex-end;padding-bottom:0}
 .ph .ph-fb{display:none;position:absolute;inset:0;place-items:center;font-family:Oswald,sans-serif;font-size:24px;letter-spacing:.12em;color:#C4BAA9;background:repeating-linear-gradient(135deg,#F8F6F2,#F8F6F2 9px,#F2EDE5 9px,#F2EDE5 18px)}
 .ph.sinfoto{padding:0}
 .ph.sinfoto .ph-fb{display:grid}
-.b11{position:absolute;top:8px;right:8px;z-index:3;background:var(--carb);color:var(--gold-lite);font-family:Oswald,sans-serif;font-size:10px;letter-spacing:.1em;padding:3px 7px;border-radius:3px;border:1px solid var(--ochre)}
 .cn{position:absolute;top:8px;left:8px;z-index:3;background:var(--verde);color:#fff;font-family:Oswald,sans-serif;font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;padding:3px 7px;border-radius:3px}
 .cd2{padding:11px 12px 13px;display:flex;flex-direction:column;gap:5px;flex:1}
 .num{font-size:10px;letter-spacing:.12em;color:var(--mut);font-family:Oswald,sans-serif}
@@ -432,7 +432,7 @@ body{background:#fff;padding:0}
 
   <div id="cat">
     <div class="sec">Catálogo</div>
-    <p class="sub2">Precio de tienda = lo que cuesta en tienda oficial. Nuestro precio = un par. La promo es por los dos pares juntos, con envío incluido.</p>
+    <p class="sub2">Réplica <b>1:1</b> de calidad original, con caja y etiquetas. Precio de tienda = lo que cuesta en tienda oficial. Nuestro precio = un par. La promo es por los dos pares juntos, con envío incluido.</p>
     <div class="grid" id="grid"></div>
     <p class="nota">El precio de tienda es el del modelo original y puede variar según temporada. La foto es de referencia: la silueta y el modelo son los que se muestran. Cada par se entrega con caja y etiquetas.</p>
   </div>
@@ -1047,7 +1047,7 @@ function pintar(fil){
     const d=disp(p);
     c.innerHTML='<div class="ph">'+(enPedido?'<span class="cn">En tu pedido</span>':'')+
       '<span class="ph-fb">'+p.num+'</span>'+
-      '<img loading="lazy" decoding="async" src="'+p.img+'" alt="'+p.n+'" onerror="this.style.display=\'none\';this.parentElement.classList.add(\'sinfoto\')"><span class="b11">1:1</span></div>'+
+      '<img loading="lazy" decoding="async" src="'+p.img+'" alt="'+p.n+'" onerror="this.style.display=\'none\';this.parentElement.classList.add(\'sinfoto\')"></div>'+
       '<div class="cd2"><div class="num">'+p.num+'</div><div class="nm">'+p.n+'</div><div class="br">'+p.b+'</div>'+
       '<div class="precios">'+
         '<div class="pt"><span>Precio de tienda</span><s>'+mxn(p.o)+'</s></div>'+
