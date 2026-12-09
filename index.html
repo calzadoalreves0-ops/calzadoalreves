@@ -146,16 +146,25 @@ nav{order:2;flex:1 1 auto;width:auto;justify-content:flex-end;padding-bottom:0}
 .volver{background:none;border:0;color:var(--mut);font-size:12px;cursor:pointer;text-decoration:underline;padding:0;margin-bottom:12px}
 .renueva{background:#EEF4F0;border:1px solid #CFE0D6;color:var(--verde);font-size:12px;line-height:1.5;padding:9px 12px;border-radius:4px;margin-bottom:12px;display:none}
 .renueva.on{display:block}
+.renueva.ambar{background:#FFF7E8;border-color:#F0C27A;color:#8A5300}
 .desg{background:#F7F5F1;border:1px solid var(--line);padding:11px;margin-bottom:12px;font-size:12px}
 .desg div{display:flex;justify-content:space-between;padding:3px 0}
 .desg .g{color:var(--verde);font-weight:600}
 .desg .c{color:var(--mut)}
 .desg .t{border-top:1px solid var(--line);margin-top:5px;padding-top:6px;font-weight:700;font-size:13.5px}
+.delta{display:none;border-radius:10px;padding:11px 12px;margin-bottom:12px;font-size:12px;border:1px solid var(--line);background:#F7F5F1}
+.delta .dr{display:flex;justify-content:space-between;padding:2px 0;color:var(--mut);font-size:11.5px}
+.delta .dt{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:6px;padding-top:6px;font-weight:700;font-size:13.5px;color:var(--ink)}
+.delta.debe{background:#FDF3EF;border-color:#F3C4BE}
+.delta.favor{background:#EEF4F0;border-color:#CFE0D6}
+.delta.favor .dt{color:var(--verde)}
+.delta p{margin:6px 0 0;font-size:11px;color:var(--verde);line-height:1.45}
 .met{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
 .met button{display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;padding:13px 6px;font-size:11px;cursor:pointer;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em}
 .met button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .met button i{font-style:normal;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;font-family:Inter,sans-serif}
 .met button.on{border-color:var(--verde);background:#EEF4F0;color:var(--verde);font-weight:600;box-shadow:inset 0 -3px 0 var(--verde)}
+.met button:disabled{cursor:not-allowed}
 .metactual{font-size:12px;color:var(--mut);margin:0 0 12px}
 .metactual b{color:var(--ink)}
 .metactual button{background:none;border:0;color:var(--verde);font-size:12px;text-decoration:underline;cursor:pointer;padding:0}
@@ -185,6 +194,8 @@ nav{order:2;flex:1 1 auto;width:auto;justify-content:flex-end;padding-bottom:0}
 .trf .est.enviado i{background:#8FC6F5}
 .trf .est.cancelado{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.24);color:#DAD5CE}
 .trf .est.cancelado i{background:#B7B0A6}
+.trf .est.reemplazado{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#C9C2B8}
+.trf .est.reemplazado i{background:#9A948B}
 .cp{background:#fff;color:#0B3C74;border:0;border-radius:999px;padding:8px 13px;font-size:12px;font-weight:600;cursor:pointer;flex:0 0 auto;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .cp:active{transform:scale(.97)}
 .trfcard{background:#fff;border:1px solid #E3EDF9;border-radius:14px;padding:4px 14px;margin-top:12px;box-shadow:0 8px 20px -16px rgba(11,60,116,.5)}
@@ -224,6 +235,8 @@ nav{order:2;flex:1 1 auto;width:auto;justify-content:flex-end;padding-bottom:0}
 .tk .est.enviado i{background:#2E7BC4}
 .tk .est.cancelado{background:#F2F1EF;border-color:#DEDBD5;color:#6E6E6E}
 .tk .est.cancelado i{background:#9A948B}
+.tk .est.reemplazado{background:#EFEFF1;border-color:#DEDBD5;color:#6B6B72}
+.tk .est.reemplazado i{background:#9A948B}
 .tk .venc{display:inline-flex;gap:6px;align-items:center;background:#FFF1EF;border:1px solid #F5CFC9;color:#A3200F;border-radius:999px;padding:4px 10px;font-size:11px;margin-bottom:12px}
 .tk .venc b{font-family:monospace;font-size:12px}
 .tk .qrw{border:1px solid #EFE7E0;border-radius:10px;padding:8px;margin-bottom:10px}
@@ -232,6 +245,7 @@ nav{order:2;flex:1 1 auto;width:auto;justify-content:flex-end;padding-bottom:0}
 .tk .cop{width:100%;background:linear-gradient(180deg,#DA291C,#AF180E);color:#fff;border:0;border-radius:7px;padding:13px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 8px 18px -12px rgba(175,24,14,.8)}
 .tk .alt{width:100%;background:none;border:0;color:#8A7F75;font-size:12px;text-decoration:underline;padding:9px 0 0;cursor:pointer}
 .tk .pie p{margin:0;font-size:11.5px;color:#8A7F75;line-height:1.5}
+.revn{font-size:10.5px;color:#8A7F75;letter-spacing:.05em;margin-top:6px;font-family:monospace}
 .impbox{background:#fff;border:1px solid #E7E2DA;border-radius:14px;padding:16px;margin-top:12px}
 .impbox .imp-t{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;margin-bottom:12px;font-family:Inter,system-ui,sans-serif;text-transform:none}
 .impbox ul{margin:0;padding-left:20px}
@@ -361,7 +375,7 @@ footer .fbl{margin-left:0;margin-top:10px}
 @media print{
 @page{margin:12mm}
 .np,.oxt .copy{display:none!important}
-.bar,header,.hero,.cd,.pack,.seam,.filters,#cat,.resumen,.pago-box,#envios,#cambios,#tallas,.rev-head,.rev-track,.rnav,.act,.sec,#faq,#privacidad,footer,.sticky,.co-h,.pasos,#co1,#co3,.volver,.renueva,.metactual,.dato,.acepta,.wa,#aviso,.desg,.pasos-pago,.trfcard,.acts,.packs,.corte,.dudas,.garantia,.seguro{display:none!important}
+.bar,header,.hero,.cd,.pack,.seam,.filters,#cat,.resumen,.pago-box,#envios,#cambios,#tallas,.rev-head,.rev-track,.rnav,.act,.sec,#faq,#privacidad,footer,.sticky,.co-h,.pasos,#co1,#co3,.volver,.renueva,.metactual,.dato,.acepta,.wa,#aviso,.desg,.delta,.pasos-pago,.trfcard,.acts,.packs,.corte,.dudas,.garantia,.seguro{display:none!important}
 body{background:#fff;padding:0}
 .wrap{padding:0}
 .co{border:0;margin:0;display:block!important}
@@ -475,6 +489,7 @@ body{background:#fff;padding:0}
         <button class="volver" onclick="volverDatos()">← Corregir mis datos</button>
         <div class="renueva" id="renueva"></div>
         <div class="desg" id="desg"></div>
+        <div class="delta" id="delta"></div>
         <p class="metactual">Pago con <b id="metactual">transferencia</b> · <button onclick="volverDatos()">cambiar método</button></p>
         <div class="pago-cab" id="cab">
           <div class="lb">Importe a pagar</div>
@@ -691,7 +706,6 @@ body{background:#fff;padding:0}
     <p class="av"><a href="#privacidad">Aviso de privacidad</a></p>
   </div>
 </div>
-
 <script>
 /* ============================================================
    EDICIÓN RÁPIDA
@@ -706,6 +720,8 @@ body{background:#fff;padding:0}
    6. metodoSel guarda el método elegido; metTocado distingue la elección
       del cliente de un folio restaurado.
    7. REG es la hoja de registro. Si cambias de hoja, cambia solo esa línea.
+   8. estActual es el estado que manda la hoja. bloqueado() corta la edición
+      cuando el pedido ya salió o se canceló.
    ============================================================ */
 const WA="525522634924";
 const PACK=1350;
@@ -972,7 +988,7 @@ for(let i=0;i<60;i++){
 }
 ACT.sort((a,b)=>a.e-b.e);
 
-let sel=[],actual=null,talla=null,ri=0,relojT=null,foco=null,pagoActual=null,metodoSel=0,metTocado=false,estT=null;
+let sel=[],actual=null,talla=null,ri=0,relojT=null,foco=null,pagoActual=null,metodoSel=0,metTocado=false,estT=null,estActual="Pendiente",generando=false;
 const $=s=>document.querySelector(s);
 const mxn=n=>"$"+n.toLocaleString("es-MX");
 function irPedido(){document.getElementById("resumen").scrollIntoView({behavior:"smooth"})}
@@ -986,7 +1002,19 @@ function total(){
   for(let i=0;i<ps.length;i+=2){if(ps[i+1]===undefined){t+=ps[i];break}t+=Math.min(ps[i]+ps[i+1],PACK)}
   return t+(sel.length===1?ENVIO:0);
 }
+/* importe: lo que se cobra. En un cambio sobre pagado solo se cobra la diferencia. */
+function importe(){
+  if(pagoActual&&pagoActual.previo&&pagoActual.base!==undefined){
+    const d=total()-pagoActual.base;
+    if(d>0)return d;
+  }
+  return total();
+}
+function bloqueado(){
+  return generando||(!!pagoActual&&(estActual==="Enviado"||estActual==="Cancelado"));
+}
 function guardar(){try{localStorage.setItem(KEY,JSON.stringify(sel))}catch(e){}}
+function guardarPago(p){try{localStorage.setItem(KEYP,JSON.stringify(p))}catch(e){}}
 function agregar(n,t){
   const p=PROD.find(x=>x.n===n);
   if(!p||cuenta(n,t)>=p.stock[t])return;
@@ -996,6 +1024,15 @@ function agregar(n,t){
   guardar();pintar();pintarPedido();
 }
 function quitar(i){
+  if(bloqueado()){
+    const av=$("#aviso");
+    av.classList.add("on");
+    av.textContent=estActual==="Enviado"
+      ? "Tu pedido ya va en camino. Para cambiar algo hay que hacer uno nuevo."
+      : "Este pedido fue cancelado. Lo que quieras ahora va como pedido nuevo.";
+    av.scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
   const it=sel[i];const p=PROD.find(x=>x.n===it.n);
   if(p&&p.stock[it.talla]<p.base[it.talla])p.stock[it.talla]++;
   sel.splice(i,1);guardar();pintar();pintarPedido();
@@ -1063,6 +1100,12 @@ function abrir(p){
     mp.appendChild(b);
   });
   $("#ma").disabled=true;
+  if(bloqueado()){
+    $("#ma").disabled=true;
+    $("#me").textContent=estActual==="Enviado"
+      ? "Tu pedido ya va en camino. Este par quedaría para un pedido nuevo."
+      : "Este pedido fue cancelado. Este par quedaría para un pedido nuevo.";
+  }
   $("#ov").classList.add("on");
   document.body.classList.add("mod-open");
   setTimeout(()=>mp.querySelector("button:not(:disabled)")?.focus(),60);
@@ -1076,6 +1119,16 @@ function cerrar(){
 function confirmar(){
   if(!actual||!talla)return;
   const n=actual.n;
+  if(bloqueado()){
+    cerrar();
+    const av=$("#aviso");
+    av.classList.add("on");
+    av.textContent=estActual==="Enviado"
+      ? "Tu pedido ya va en camino. Para agregar este par hay que hacer uno nuevo."
+      : "Este pedido fue cancelado. Este par va como pedido nuevo.";
+    av.scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
   agregar(n,talla);
   cerrar();
   const et=[...document.querySelectorAll("#grid .num")].find(e=>e.textContent===n);
@@ -1085,7 +1138,7 @@ function cerrarCo(){
   $("#co").classList.remove("on");
   $("#co1").style.display="block";$("#co2").style.display="none";$("#co3").style.display="none";
   $("#p1").className="on";$("#p2").className="";
-  $("#renueva").classList.remove("on");
+  $("#renueva").classList.remove("on","ambar");
   metodoSel=0;metTocado=false;elegir(0,false);
   clearInterval(relojT);clearTimeout(estT);
 }
@@ -1096,10 +1149,20 @@ function volverDatos(){
   $("#f1").focus();
 }
 function elegir(i,toco=true){
+  if(toco&&pagoActual&&estActual!=="Pendiente")return;
   metodoSel=i;
   metTocado=toco;
   const m=$("#metsel");
   if(m)[...m.children].forEach((b,k)=>b.classList.toggle("on",k===i));
+}
+function pintaMet(){
+  const cong=!!pagoActual&&estActual!=="Pendiente";
+  document.querySelectorAll("#metsel button").forEach(b=>{
+    b.disabled=cong;
+    b.style.opacity=cong?".55":"";
+  });
+  const mb=document.querySelector(".metactual button");
+  if(mb)mb.style.display=cong?"none":"";
 }
 
 /* ---- firma del pedido ---- */
@@ -1125,7 +1188,9 @@ function nuevoFolio(met){
     sig:firma(),
     folio:"CA"+p(d.getDate())+p(d.getMonth()+1)+String(d.getFullYear()).slice(2)+"-"+r,
     inicio:Date.now(),
-    met:met||0
+    met:met||0,
+    rev:1,
+    tot:total()
   };
 }
 function arrancarReloj(inicio,ms){
@@ -1150,7 +1215,7 @@ function cancelarPedido(){
   clearInterval(relojT);clearTimeout(estT);
   try{localStorage.removeItem(KEYP)}catch(e){}
   try{localStorage.removeItem(KEY)}catch(e){}
-  pagoActual=null;
+  pagoActual=null;estActual="Pendiente";
   sel=[];
   PROD.forEach(p=>{p.stock=Object.assign({},p.base)});
   cerrarCo();
@@ -1166,46 +1231,80 @@ function pintaDesg(){
     (desc>0?"<div class='g'><span>Descuento por pack</span><span>−"+mxn(desc)+"</span></div>":"")+
     (sel.length===1?"<div class='c'><span>Envío (1 par)</span><span>"+mxn(ENVIO)+"</span></div>":"<div class='g'><span>Envío</span><span>Gratis</span></div>")+
     "<div class='t'><span>Total</span><span>"+mxn(total())+"</span></div>";
+  const dl=$("#delta");
+  if(!dl)return;
+  if(pagoActual&&pagoActual.previo&&pagoActual.base!==undefined){
+    const d=total()-pagoActual.base;
+    if(d===0){
+      dl.className="delta";
+      dl.style.display="block";
+      dl.innerHTML="<div class='dt'><span>Cambio sin diferencia</span><span>$0</span></div><p>Tu folio anterior quedó guardado como referencia.</p>";
+    }else if(d>0){
+      dl.className="delta debe";
+      dl.style.display="block";
+      dl.innerHTML="<div class='dr'><span>Ya pagado</span><span>"+mxn(pagoActual.base)+"</span></div>"+
+        "<div class='dr'><span>Total nuevo</span><span>"+mxn(total())+"</span></div>"+
+        "<div class='dt'><span>Diferencia a pagar</span><span>"+mxn(d)+"</span></div>";
+    }else{
+      dl.className="delta favor";
+      dl.style.display="block";
+      dl.innerHTML="<div class='dr'><span>Ya pagado</span><span>"+mxn(pagoActual.base)+"</span></div>"+
+        "<div class='dr'><span>Total nuevo</span><span>"+mxn(total())+"</span></div>"+
+        "<div class='dt'><span>Saldo a favor</span><span>"+mxn(-d)+"</span></div>"+
+        "<p>No generamos cobro. Lo abonamos a tu siguiente pedido.</p>";
+    }
+  }else dl.style.display="none";
 }
 
 /* ---- registro en la hoja ---- */
-function registrar(p){
-  try{
-    const v=id=>(document.getElementById(id)?.value||"").trim();
-    fetch(REG,{method:"POST",mode:"no-cors",keepalive:true,
-      headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify({
-        accion:"nuevo",
-        folio:p.folio,
-        nombre:v("f1"),
-        tel:v("f2"),
-        dir:v("f4")+(v("f5")?" | Col. "+v("f5"):""),
-        cp:v("f3"),
-        ciudad:v("f6")+(v("f7")?", "+v("f7"):""),
-        items:sel.map(i=>i.n+" T"+i.talla).join(" ; "),
-        total:mxn(total()),
-        metodo:p.met===1?"OXXO":"Transferencia",
-        notas:v("f8"),
-        estado:"Pendiente"
-      })});
-  }catch(e){}
-}
-function marcarComprobante(p){
+function manda(o){
   try{
     fetch(REG,{method:"POST",mode:"no-cors",keepalive:true,
       headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify({accion:"comprobante",folio:p.folio})});
+      body:JSON.stringify(o)});
   }catch(e){}
 }
+function cuerpo(p){
+  const v=id=>(document.getElementById(id)?.value||"").trim();
+  const d=(p.previo&&p.base!==undefined)?total()-p.base:0;
+  const base=v("f8");
+  let notas=base;
+  if(p.previo){
+    const marca="[Cambio de "+p.previo+"] "+
+      (d>0?"Diferencia a pagar: "+mxn(d):d<0?"Saldo a favor: "+mxn(-d)+" · abonar a siguiente pedido":"Cambio sin diferencia");
+    notas=marca+(base?" | "+base:"");
+  }
+  return {
+    folio:p.folio,
+    nombre:v("f1"),
+    tel:v("f2"),
+    dir:v("f4")+(v("f5")?" | Col. "+v("f5"):""),
+    cp:v("f3"),
+    ciudad:v("f6")+(v("f7")?", "+v("f7"):""),
+    items:sel.map(i=>i.n+" T"+i.talla).join(" ; "),
+    total:mxn(total()),
+    metodo:p.met===1?"OXXO":"Transferencia",
+    notas:notas,
+    rev:p.rev||1,
+    delta:d
+  };
+}
+function registrar(p){manda(Object.assign({accion:"nuevo",estado:"Pendiente"},cuerpo(p)))}
+function actualizar(p){manda(Object.assign({accion:"actualizar"},cuerpo(p)))}
+function reemplazar(folio){manda({accion:"reemplazar",folio:folio})}
+function marcarComprobante(p){manda({accion:"comprobante",folio:p.folio})}
 
 /* ---- estado del pedido ---- */
-const ESTADOS={"Pendiente":["","Pendiente de pago"],"Pagado":["pagado","Pagado"],"Enviado":["enviado","Enviado"],"Cancelado":["cancelado","Cancelado"]};
+const ESTADOS={"Pendiente":["","Pendiente de pago"],"Pagado":["pagado","Pagado"],"Enviado":["enviado","Enviado"],"Cancelado":["cancelado","Cancelado"],"Reemplazado":["reemplazado","Reemplazado"]};
 function pintaEstado(e){
+  estActual=ESTADOS[e]?e:"Pendiente";
   const el=$("#est"),tx=$("#estx");
-  if(!el||!tx)return;
-  const d=ESTADOS[e]||ESTADOS.Pendiente;
-  el.className=("est "+d[0]).trim();
-  tx.textContent=d[1];
+  if(el&&tx){
+    const d=ESTADOS[estActual];
+    el.className=("est "+d[0]).trim();
+    tx.textContent=d[1];
+  }
+  pintaMet();
 }
 function consultaEstado(folio){
   clearTimeout(estT);
@@ -1240,7 +1339,7 @@ function pintaCab(pago,i){
           '<div class="est" id="est"><i></i><span id="estx">Pendiente de pago</span></div>'+
           '<div class="row2">'+
             '<div><span>Vence</span><b>'+p(vd.getDate())+"/"+p(vd.getMonth()+1)+"/"+vd.getFullYear()+'</b></div>'+
-            '<div><span>Monto</span><b>MXN '+total().toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})+'</b></div>'+
+            '<div><span>Monto</span><b>MXN '+importe().toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})+'</b></div>'+
           '</div>'+
           '<div class="venc">Vence en <b id="reloj2">24:00:00</b></div>'+
           '<div class="qrw"><img class="qr" src="img/oxxo.jpeg" alt="Código QR de la referencia OXXO" onerror="cargaQR(this)"></div>'+
@@ -1249,14 +1348,15 @@ function pintaCab(pago,i){
           '<button class="alt" onclick="copiar(\'ref\',this)">Copiar número de pago</button>'+
         '</div>'+
         '<div class="cut"></div>'+
-        '<div class="bd pie"><p>Presenta el número en caja. El importe se acredita en menos de 12 minutos.</p></div>'+
+        '<div class="bd pie"><p>Presenta el número en caja. El importe se acredita en menos de 12 minutos.</p>'+
+        '<div class="revn">Rev. '+(pago.rev||1)+' · '+pago.folio+'</div></div>'+
       '</div>';
   }else{
     cab.innerHTML='<div class="trf">'+
       '<div class="est" id="est"><i></i><span id="estx">Pendiente de pago</span></div>'+
       '<div class="bank"><span class="sp">SPEI</span><span class="spl"><span>spin</span></span><b>by OXXO</b></div>'+
       '<div class="lb">Importe del pago</div>'+
-      '<div class="amt">MXN '+total().toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})+'</div>'+
+      '<div class="amt">MXN '+importe().toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})+'</div>'+
       '<div class="cl">CLABE interbancaria</div>'+
       '<div class="row"><code id="cuenta">7289 6900 0180 2912 17</code>'+
       '<button class="cp" onclick="copiarTxt(\''+CLABE+'\',this)">⧉ Copiar</button></div>'+
@@ -1265,19 +1365,56 @@ function pintaCab(pago,i){
   }
   $("#folio").textContent=pago.folio;
   const co=$("#concepto");if(co)co.textContent=pago.folio;
+  pintaEstado(estActual);
   consultaEstado(pago.folio);
 }
+
+/* Reajusta el folio según el estado: mismo folio mientras está pendiente,
+   folio nuevo y fila anterior a Reemplazado si ya estaba pagado. */
+function reajusta(){
+  let viejo=null;
+  try{viejo=JSON.parse(localStorage.getItem(KEYP)||"null")}catch(e){}
+  if(estActual==="Pendiente"&&viejo&&viejo.reg&&viejo.folio){
+    viejo.sig=firma();
+    viejo.tot=total();
+    viejo.rev=(viejo.rev||1)+1;
+    guardarPago(viejo);
+    actualizar(viejo);
+    return {pago:viejo,tipo:"act"};
+  }
+  const pago=nuevoFolio(metodoSel);
+  if(viejo&&viejo.folio&&estActual==="Pagado"){
+    pago.previo=viejo.folio;
+    pago.base=viejo.tot||0;
+    reemplazar(viejo.folio);
+    guardarPago(pago);
+    const d=total()-pago.base;
+    pintaEstado(d>0?"Pendiente":"Pagado");
+    return {pago:pago,tipo:"pag"};
+  }
+  guardarPago(pago);
+  return {pago:pago,tipo:"nuevo"};
+}
+
 function refrescaPago(){
   if($("#co2").style.display!=="block"||!pagoActual)return;
   if(!sel.length){pagoActual=null;return}
   if(estadoPago()!=="ok"){
-    pagoActual=nuevoFolio(metodoSel);
-    try{localStorage.setItem(KEYP,JSON.stringify(pagoActual))}catch(e){}
-    $("#renueva").classList.add("on");
-    $("#renueva").textContent="Cambiaste el pedido: el importe y el folio se actualizaron.";
+    const r=reajusta();
+    pagoActual=r.pago;
+    if(r.tipo==="act"){
+      $("#renueva").classList.add("on","ambar");
+      $("#renueva").textContent="Monto actualizado a "+mxn(total())+". Tu ficha anterior ya no sirve: descarga la nueva.";
+    }else{
+      $("#renueva").classList.remove("ambar");
+      $("#renueva").classList.add("on");
+      $("#renueva").textContent="Cambiaste el pedido: el folio y el importe se actualizaron. Revisa antes de mandar tu comprobante.";
+    }
   }
   pagoActual.met=metodoSel;
+  guardarPago(pagoActual);
   pintaDesg();
+  pintaMet();
   pintaCab(pagoActual,metodoSel);
   arrancarReloj(pagoActual.inicio,limite(pagoActual));
 }
@@ -1294,25 +1431,33 @@ function aPago(){
   let pago=null;
   if(estado==="ok"){try{pago=JSON.parse(localStorage.getItem(KEYP))}catch(e){}}
   if(!pago){
-    pago=nuevoFolio(metodoSel);
-    try{localStorage.setItem(KEYP,JSON.stringify(pago))}catch(e){}
+    const r=reajusta();
+    pago=r.pago;
+    if(r.tipo==="act"){
+      $("#renueva").classList.add("on","ambar");
+      $("#renueva").textContent="Monto actualizado a "+mxn(total())+". Tu ficha anterior ya no sirve: descarga la nueva.";
+    }else{
+      $("#renueva").classList.remove("ambar");
+      $("#renueva").classList.add("on");
+      $("#renueva").textContent="Cambiaste el pedido: el folio y el importe se actualizaron. Revisa antes de mandar tu comprobante.";
+    }
   }
   pagoActual=pago;
-  if(!metTocado)metodoSel=(pago.met===1?1:0);
+  if(!metTocado&&estActual==="Pendiente")metodoSel=(pago.met===1?1:0);
   elegir(metodoSel,metTocado);
   pago.met=metodoSel;
-  try{localStorage.setItem(KEYP,JSON.stringify(pago))}catch(e){}
+  guardarPago(pago);
   if(!pago.reg){
     pago.reg=1;
-    try{localStorage.setItem(KEYP,JSON.stringify(pago))}catch(e){}
+    guardarPago(pago);
     registrar(pago);
   }
 
   $("#renueva").classList.toggle("on",estado==="cambio");
-  if(estado==="cambio")$("#renueva").textContent="Cambiaste el pedido: el folio y el importe se actualizaron. Revisa antes de mandar tu comprobante.";
 
   pintaDesg();
   metodo(metodoSel);
+  pintaMet();
   $("#p1").className="";$("#p2").className="on";
   $("#co1").style.display="none";$("#co3").style.display="none";$("#co2").style.display="block";
   $("#co").scrollIntoView({behavior:"smooth",block:"start"});
@@ -1353,7 +1498,7 @@ function copiarTxt(t,el){
 function copiar(id,el){copiarTxt(document.getElementById(id).textContent.trim(),el)}
 function datosPago(){
   return "CLABE: "+CLABE+"\nBeneficiario: Deysi Torres\nBanco: SPIN by OXXO (SPEI)\nImporte: MXN "+
-    total().toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})+
+    importe().toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})+
     "\nConcepto: "+($("#folio")?.textContent||"")+"\nCalzado Alrevés · 55 2263 4924";
 }
 function copiarTodo(el){
@@ -1412,6 +1557,7 @@ async function descargar(el){
   const o=el.textContent;
   el.textContent="Generando…";
   el.disabled=true;
+  generando=true;
   try{
     await (document.fonts?document.fonts.ready:Promise.resolve());
     const AZUL="#2E3A48", W=720, pad=40, H=1500;
@@ -1455,7 +1601,7 @@ async function descargar(el){
     x.font="700 28px Inter,Arial,sans-serif";
     x.fillText(d2(vd.getDate())+"/"+d2(vd.getMonth()+1)+"/"+vd.getFullYear(),cpad+22,y+60);
     x.fillText("MXN",cpad+hw+22,y+60);
-    x.fillText(total().toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2}),cpad+hw+22,y+98);
+    x.fillText(importe().toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2}),cpad+hw+22,y+98);
     y+=132+30;
 
     x.textAlign="center";
@@ -1536,7 +1682,7 @@ async function descargar(el){
     rrect(x,pad,ic,W-pad*2,y-ic+8,16);x.stroke();
     y+=26;
     x.fillStyle="#6E6E6E";x.font="400 17px Inter,Arial,sans-serif";
-    x.fillText("Folio "+p.folio+"  ·  Calzado Alrevés  ·  55 2263 4924",pad,y);
+    x.fillText("Folio "+p.folio+" · Rev. "+(p.rev||1)+" · Calzado Alrevés · 55 2263 4924",pad,y);
 
     c.toBlob(b=>{
       const a=document.createElement("a");
@@ -1552,6 +1698,7 @@ async function descargar(el){
   }finally{
     el.textContent=o;
     el.disabled=false;
+    generando=false;
   }
 }
 function fecha(){
@@ -1571,8 +1718,6 @@ function enviar(){
   const e=estadoPago();
   if(e==="cambio"){
     aPago();
-    $("#renueva").classList.add("on");
-    $("#renueva").textContent="Cambiaste el pedido: el importe y el folio se actualizaron. Revisa y vuelve a enviar.";
     return;
   }
   if(e!=="ok"){
@@ -1585,7 +1730,7 @@ function enviar(){
   if(!p){volverAviso();return}
   if(!p.comp){
     p.comp=1;
-    try{localStorage.setItem(KEYP,JSON.stringify(p))}catch(err){}
+    guardarPago(p);
     marcarComprobante(p);
   }
   const v=id=>document.getElementById(id).value.trim();
@@ -1743,7 +1888,12 @@ try{
     cancelarPedido();
   }else{
     pagoActual=ep==="ok"?leerPago():null;
-    if(pagoActual)arrancarReloj(pagoActual.inicio,limite(pagoActual));
+    if(pagoActual){
+      arrancarReloj(pagoActual.inicio,limite(pagoActual));
+      metodoSel=pagoActual.met===1?1:0;
+      consultaEstado(pagoActual.folio);
+      pintaMet();
+    }
   }
 }catch(e){}
 
