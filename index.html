@@ -906,25 +906,36 @@ const RITMOS=[170000,230000,200000,260000,140000];
 const etiqueta=m=>m<60?"hace "+m+" min":(m<120?"hace 1 h":(m<180?"hace 2 h":"hace "+Math.floor(m/60)+" h"));
 
 const H_REPARTO=660,H_CORTE=1170,H_CIERRA=1290;
+const H_ABRE=480;
+let tope=21;
 const mdAhora=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 const esDomingo=()=>new Date().getDay()===0;
 const cerrado=()=>esDomingo()||mdAhora()>=H_CIERRA;
 
-function contadorInicia(){
+function topeDelDia(){
   const hoy=new Date().toDateString();
   let d=null;
   try{d=JSON.parse(localStorage.getItem(KEYC)||"null")}catch(e){}
-  if(!d||d.d!==hoy)d={d:hoy,n:1};
-  const a=new Date(),abre=new Date();
-  abre.setHours(8,0,0,0);
-  const mins=Math.max(0,(a-abre)/60000);
-  nAct=Math.max(d.n,1+Math.floor(mins/7),1);
-  try{localStorage.setItem(KEYC,JSON.stringify({d:hoy,n:nAct}))}catch(e){}
+  if(!d||d.d!==hoy||!d.t)d={d:hoy,n:1,t:12+Math.floor(Math.random()*10)};
+  return d;
+}
+function guardaContador(){
+  try{localStorage.setItem(KEYC,JSON.stringify({d:new Date().toDateString(),n:nAct,t:tope}))}catch(e){}
+}
+function contadorInicia(){
+  const d=topeDelDia();
+  tope=d.t;
+  const a=new Date();
+  const md=a.getHours()*60+a.getMinutes();
+  const mins=Math.min(H_CIERRA-H_ABRE,Math.max(0,md-H_ABRE));
+  const pasoT=(H_CIERRA-H_ABRE)/Math.max(1,tope-1);
+  nAct=Math.min(tope,Math.max(d.n,1+Math.floor(mins/pasoT)));
+  guardaContador();
   ACT=ACT.slice(0,Math.max(1,Math.min(20,nAct)));
 }
 function contadorSuma(){
-  nAct++;
-  try{localStorage.setItem(KEYC,JSON.stringify({d:new Date().toDateString(),n:nAct}))}catch(e){}
+  nAct=Math.min(tope,nAct+1);
+  guardaContador();
 }
 
 function pintaHorario(){
@@ -954,7 +965,7 @@ function cierreDeHoy(){
   }
   if(cierrePuesto||md<H_CORTE)return;
   cierrePuesto=1;
-  ACT.unshift({x:"Cerramos envíos del día · las guías salen mañana",t:etiqueta(md-H_CORTE),e:0,cierre:true});
+  ACT.unshift({x:"Cerramos programaciones · los envíos salen mañana",t:etiqueta(md-H_CORTE),e:0,cierre:true});
   pintarAct();
 }
 
@@ -966,27 +977,40 @@ const iniRep=Math.max(reparto.getTime(),abre.getTime());
 const finRep=Math.min(ahoraMs,cierra.getTime());
 const hayRepartos=ahoraMs>reparto.getTime() && finRep>iniRep && !esDomingo();
 
-let acum=1;
-for(let i=0;i<60;i++){
-  const p=PROD[(i*7+2)%PROD.length];
-  const nom=nomCompleto();
-  const n=nom.n,c=nom.c;
-  const tl=TALLA_POOL[(i*11+5)%TALLA_POOL.length];
-  const tipo=i%4;
-  const viejo=(tipo===1||tipo===2)&&hayRepartos;
-  let edad=acum;
-  if(viejo){
-    const m=iniRep+Math.random()*(finRep-iniRep);
-    edad=Math.max(1,Math.round((ahoraMs-m)/60000));
+function generaHistorial(){
+  ACT=[];
+  const pr=i=>PROD[(i*7+2)%PROD.length];
+  const maxE=Math.max(2,Math.round((ahoraMs-abre.getTime())/60000));
+  const n=Math.max(1,Math.min(nAct,21));
+  for(let i=0;i<n;i++){
+    const p=pr(i);
+    const nom=nomCompleto();
+    const tl=TALLA_POOL[(i*11+5)%TALLA_POOL.length];
+    const edad=Math.max(1,Math.round(1+(maxE-1)*((i+Math.random())/n)));
+    const r=Math.random();
+    const cuando=new Date(ahoraMs-edad*60000);
+    const noche=cuando.getHours()*60+cuando.getMinutes()>=H_CORTE||cuando.getDay()===0;
+    const txt = r<.2 ? nom.n+" de "+nom.c+" cerró el pack de 2 pares"
+      : (r<.55&&!noche) ? nom.n+" de "+nom.c+" programó el envío de su "+p.num+" · "+p.n
+      : nom.n+" de "+nom.c+" se llevó el "+p.num+" · "+p.n+(noche?" · sale mañana":" (talla "+tl+")");
+    ACT.push({x:txt,t:etiqueta(edad),e:edad,c:1});
   }
-  const txt = tipo===0 ? n+" de "+c+" cerró el pack de 2 pares"
-    : (tipo===1&&hayRepartos) ? n+" de "+c+" confirmó que llegó el "+p.num+" · "+p.n
-    : (tipo===2&&hayRepartos) ? n+" de "+c+" confirmó la entrega y calificó con 5 estrellas"
-    : n+" de "+c+" se llevó el "+p.num+" · "+p.n+" (talla "+tl+")";
-  ACT.push({x:txt,t:etiqueta(edad),e:edad});
-  if(!viejo)acum+=1+Math.floor(Math.random()*4);
+  if(hayRepartos){
+    const ne=Math.round(n*(.35+Math.random()*.3));
+    for(let i=0;i<ne;i++){
+      const p=pr(i+9);
+      const nom=nomCompleto();
+      const m=iniRep+Math.random()*(finRep-iniRep);
+      const edad=Math.max(1,Math.round((ahoraMs-m)/60000));
+      const q=Math.random();
+      const txt = q<.45 ? nom.n+" de "+nom.c+" tiene su pedido en proceso de entrega"
+        : q<.8 ? nom.n+" de "+nom.c+" confirmó que llegó el "+p.num+" · "+p.n
+        : nom.n+" de "+nom.c+" confirmó la entrega y calificó con 5 estrellas";
+      ACT.push({x:txt,t:etiqueta(edad),e:edad});
+    }
+  }
+  ACT.sort((a,b)=>a.e-b.e);
 }
-ACT.sort((a,b)=>a.e-b.e);
 
 let sel=[],actual=null,talla=null,ri=0,relojT=null,foco=null,pagoActual=null,metodoSel=0,metTocado=false,estT=null,estActual="Pendiente",generando=false;
 const $=s=>document.querySelector(s);
@@ -1756,13 +1780,15 @@ function reabrir(){
   const c=v("f6")||z.c;
   const p=sel[0]?PROD.find(x=>x.n===sel[0].n):null;
   envejecer();
+  const lleno=nAct>=tope;
   ACT.unshift({
-    x: sel.length>1 ? n+" de "+c+" cerró el pack de "+sel.length+" pares"
+    x: lleno ? n+" de "+c+" tiene su pedido en proceso de entrega"
+     : sel.length>1 ? n+" de "+c+" cerró el pack de "+sel.length+" pares"
      : p ? n+" de "+c+" se llevó el "+p.num+" · "+p.n+" (talla "+sel[0].talla+")"
      : n+" de "+c+" abrió el catálogo",
-    t:"ahora"
+    t:"hace 1 min",e:0,c:lleno?0:1
   });
-  ACT=ACT.slice(0,90);
+  ACT=ACT.slice(0,200);
   contadorSuma();
   pintarAct();
   window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(texto()),"_blank");
@@ -1807,7 +1833,7 @@ function envejecer(){
   ACT=ACT.map(a=>{
     if(a.t==="ahora")return {x:a.x,t:"hace 1 min"};
     let m=a.t.match(/^hace (\d+) min$/);
-    if(m){const n=+m[1]+1;return {x:a.x,t:n>=60?"hace 1 h":"hace "+n+" min"}}
+    if(m){const n=+m[1]+1+Math.floor(Math.random()*3);return {x:a.x,t:n>=60?"hace 1 h":"hace "+n+" min"}}
     m=a.t.match(/^hace (\d+) h$/);
     if(m)return {x:a.x,t:"hace "+(+m[1]+1)+" h"};
     return a;
@@ -1828,22 +1854,39 @@ function chispa(){
   ult=n+c;ultP=p.num;
   envejecer();
   const enReparto = md2>=H_REPARTO && md2<H_CIERRA && !esDomingo();
+  const lleno=nAct>=tope;
   const r=Math.random();
-  const txt = r<.28 ? n+" de "+c+" cerró el pack de 2 pares"
-    : (r<.56&&enReparto) ? n+" de "+c+" confirmó que llegó el "+p.num+" · "+p.n
-    : (r<.72&&enReparto) ? n+" de "+c+" confirmó la entrega y calificó con 5 estrellas"
-    : n+" de "+c+" se llevó el "+p.num+" · "+p.n+" (talla "+TALLA_POOL[Math.floor(Math.random()*TALLA_POOL.length)]+")";
-  ACT.unshift({x:txt,t:"ahora"});
-  ACT=ACT.slice(0,90);
+  const tl=TALLA_POOL[Math.floor(Math.random()*TALLA_POOL.length)];
+  let txt;
+  if(lleno&&enReparto){
+    const q=Math.random();
+    txt = q<.4 ? n+" de "+c+" tiene su pedido en proceso de entrega"
+      : q<.75 ? n+" de "+c+" confirmó que llegó el "+p.num+" · "+p.n
+      : n+" de "+c+" confirmó la entrega y calificó con 5 estrellas";
+  }else if(lleno){
+    txt=n+" de "+c+" tiene su pedido en proceso de entrega";
+  }else if(r<.26){
+    txt=n+" de "+c+" cerró el pack de 2 pares";
+  }else if(enReparto&&r<.5){
+    txt=n+" de "+c+" confirmó que llegó el "+p.num+" · "+p.n;
+  }else if(enReparto&&r<.64){
+    txt=n+" de "+c+" confirmó la entrega y calificó con 5 estrellas";
+  }else if(r<.82&&md2<H_CORTE&&!esDomingo()){
+    txt=n+" de "+c+" programó el envío de su "+p.num+" · "+p.n;
+  }else{
+    txt=n+" de "+c+" se llevó el "+p.num+" · "+p.n+(md2>=H_CORTE||esDomingo()?" · sale mañana":" (talla "+tl+")");
+  }
+  ACT.unshift({x:txt,t:"hace "+(2+Math.floor(Math.random()*5))+" min",e:0,c:lleno?0:1});
+  ACT=ACT.slice(0,200);
   contadorSuma();
   pintarAct();
-  const factor = esDomingo() ? 3 : (md2>=H_CORTE ? 2.5 : 1);
+  const factor = (esDomingo() ? 3 : (md2>=H_CORTE ? 2.5 : 1)) * (lleno&&enReparto ? 2.2 : 1);
   setTimeout(chispa, (RITMOS[paso++ % RITMOS.length] + Math.random()*60000) * factor);
 }
 function pintarAct(){
   const c=$("#act");c.innerHTML="";
   $("#actn").textContent=nAct===1?"1 pedido hoy":nAct+" pedidos hoy";
-  ACT.slice(0,20).forEach(a=>{
+  ACT.forEach(a=>{
     const d=document.createElement("div");
     if(a.cierre)d.className="cierre";
     d.innerHTML="<span style='color:inherit'>"+a.x+"</span><span>"+a.t+"</span>";
@@ -1939,6 +1982,7 @@ document.addEventListener("keydown",e=>{
 });
 
 contadorInicia();
+generaHistorial();
 cierreDeHoy();
 pintaHorario();
 pintar();pintarPedido();pintarRev();pintarAct();tick();
