@@ -1002,11 +1002,11 @@ function total(){
   for(let i=0;i<ps.length;i+=2){if(ps[i+1]===undefined){t+=ps[i];break}t+=Math.min(ps[i]+ps[i+1],PACK)}
   return t+(sel.length===1?ENVIO:0);
 }
-/* importe: lo que se cobra. En un cambio sobre pagado solo se cobra la diferencia. */
+/* importe: lo que se cobra. En un cambio sobre pagado solo la diferencia; si ya no hay, cero. */
 function importe(){
   if(pagoActual&&pagoActual.previo&&pagoActual.base!==undefined){
     const d=total()-pagoActual.base;
-    if(d>0)return d;
+    return d>0?d:0;
   }
   return total();
 }
@@ -1236,9 +1236,9 @@ function pintaDesg(){
   if(pagoActual&&pagoActual.previo&&pagoActual.base!==undefined){
     const d=total()-pagoActual.base;
     if(d===0){
-      dl.className="delta";
+      dl.className="delta favor";
       dl.style.display="block";
-      dl.innerHTML="<div class='dt'><span>Cambio sin diferencia</span><span>$0</span></div><p>Tu folio anterior quedó guardado como referencia.</p>";
+      dl.innerHTML="<div class='dt'><span>Cambio sin diferencia</span><span>$0</span></div><p>Tu folio anterior quedó guardado como referencia y no hay nada que pagar.</p>";
     }else if(d>0){
       dl.className="delta debe";
       dl.style.display="block";
@@ -1286,7 +1286,8 @@ function cuerpo(p){
     metodo:p.met===1?"OXXO":"Transferencia",
     notas:notas,
     rev:p.rev||1,
-    delta:d
+    delta:d,
+    ...(p.previo?{estado:(d>0?"Pendiente":"Pagado")}:{})
   };
 }
 function registrar(p){manda(Object.assign({accion:"nuevo",estado:"Pendiente"},cuerpo(p)))}
@@ -1380,6 +1381,7 @@ function reajusta(){
     viejo.rev=(viejo.rev||1)+1;
     guardarPago(viejo);
     actualizar(viejo);
+    if(viejo.previo)pintaEstado(total()-(viejo.base||0)>0?"Pendiente":"Pagado");
     return {pago:viejo,tipo:"act"};
   }
   const pago=nuevoFolio(metodoSel);
