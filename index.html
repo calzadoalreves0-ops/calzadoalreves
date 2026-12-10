@@ -1103,7 +1103,7 @@ const TALLA_POOL=[22,22.5,22.5,23,23,23.5,24,24,24.5,25,25,25,25,25.5,26,26,26,2
 const S=(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q)=>({22:a,22.5:b,23:c,23.5:d,24:e,24.5:f,25:g,25.5:h,26:i,26.5:j,27:k,27.5:l,28:m,28.5:n,29:o,29.5:p,30:q});
 const SURTIDO=S(3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3);
 const ESCASO=S(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1);
-/* stock por talla: fijo por modelo, con pocas piezas en las tallas extremas */
+/* stock por talla: fijo por modelo, corto y con las tallas extremas en 1 */
 function rnd(seed){
   let s=seed>>>0;
   return ()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};
@@ -1115,9 +1115,9 @@ function stockDe(num,escaso){
     const ext=i<2||i>=TALLAS.length-2;
     const q=r();
     let n;
-    if(escaso) n = q<.7 ? 1 : 2;
-    else n = q<.3 ? 1 : q<.75 ? 2 : 3;
-    if(ext && n>1) n=1;
+    if(escaso) n = q<.8 ? 1 : 2;
+    else n = q<.45 ? 1 : q<.85 ? 2 : 3;
+    if(ext) n=1;
     o[t]=n;
   });
   return o;
@@ -2369,6 +2369,34 @@ document.addEventListener("keydown",e=>{
     else if(!e.shiftKey&&i===f2.length-1){e.preventDefault();f2[0].focus()}
   }
 });
+
+/* ---- enlaces de botones ---- */
+$("#ma").onclick=confirmar;
+document.querySelectorAll(".cerrar").forEach(b=>b.onclick=cerrar);
+document.querySelector(".co-h button").onclick=cerrarCo;
+document.querySelector(".sig").onclick=aPago;
+document.querySelectorAll(".volver").forEach(b=>b.onclick=volverDatos);
+document.querySelectorAll("#metsel button").forEach((b,i)=>b.onclick=()=>elegir(i));
+const cps=document.querySelectorAll(".trfcard .cp");
+if(cps[0])cps[0].onclick=e=>copiarTxt("SPIN by OXXO",e.currentTarget);
+if(cps[1])cps[1].onclick=e=>copiarTxt("Deysi Torres",e.currentTarget);
+if(cps[2])cps[2].onclick=e=>copiarTxt($("#concepto").textContent,e.currentTarget);
+const bAll=document.querySelector(".acts .all"),bShr=document.querySelector(".acts .shr");
+if(bAll)bAll.onclick=e=>copiarTodo(e.currentTarget);
+if(bShr)bShr.onclick=e=>compartir(e.currentTarget);
+document.querySelectorAll(".wa").forEach(b=>b.onclick=enviar);
+document.querySelector(".dudas button").onclick=duda;
+$("#acep").onchange=e=>{$("#wa").disabled=!e.target.checked};
+document.querySelectorAll(".btn,.pack button").forEach(b=>b.onclick=irPedido);
+const rn=document.querySelectorAll(".rnav button");
+if(rn[0])rn[0].onclick=()=>moverRev(-1);
+if(rn[1])rn[1].onclick=()=>moverRev(1);
+const mab=document.querySelector(".metactual button");
+if(mab)mab.onclick=()=>metodo(metodoSel===1?0:1);
+document.querySelector(".sticky .dos").onclick=()=>{
+  $("#co").classList.add("on");
+  $("#co").scrollIntoView({behavior:"smooth",block:"start"});
+};
 
 contadorInicia();
 generaHistorial();
