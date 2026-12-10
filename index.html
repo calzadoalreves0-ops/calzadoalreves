@@ -426,7 +426,7 @@ body{background:#fff;padding:0}
 
 <section class="pack">
   <div class="wrap in">
-    <div><h3>2 pares por $1,350</h3><p>El envío va incluido en el pack. Suelto, cada par cuesta más y lleva $150 de guía.</p></div>
+    <div><h3>2 pares por $1,350</h3><p>El envío va incluido en el pack. Si llevas un solo par, son $150 de guía.</p></div>
     <button onclick="irPedido()">Armar mi pedido</button>
   </div>
 </section>
@@ -586,13 +586,13 @@ body{background:#fff;padding:0}
     <div class="pago-box">
       <p><strong>Pagas aquí mismo, al terminar tu pedido.</strong> Sin tarjeta, sin terminal y sin datos bancarios. Al confirmar te damos folio, importe y referencia.</p>
       <div class="metodos"><span>Transferencia</span><span>Depósito en OXXO</span></div>
-      <p class="mini">Se paga antes del envío, no contra entrega. Envío gratis desde 2 pares; un par solo lleva $150 de guía.</p>
+      <p class="mini">Se paga antes del envío, no contra entrega. Envío gratis desde dos pares; un par solo lleva $150 de guía.</p>
     </div>
   </div>
 
   <div id="envios" style="padding-top:30px">
     <div class="sec">Envíos</div>
-    <p style="font-size:13.5px;line-height:1.7;margin:0">Salimos el mismo día que se confirma el pago, con guía a tu nombre. Zona metropolitana y capitales: 24 a 48 horas. Resto del país: 48 a 72 horas. Municipios alejados o sin cobertura directa pueden tardar un día más y te avisamos antes de mandarlo. Envío gratis desde dos pares; un par solo lleva $150 de guía.</p>
+    <p style="font-size:13.5px;line-height:1.7;margin:0">Salimos el mismo día que se confirma el pago, con guía a tu nombre. Zona metropolitana y capitales: 24 a 48 horas. Resto del país: 48 a 72 horas. Municipios alejados o sin cobertura directa pueden tardar un día más y te avisamos antes de mandarlo. Envío gratis desde dos pares. Un par solo lleva $150 de guía.</p>
     <div class="carriers" aria-label="Paqueterías"><span class="dhl">DHL</span><span class="fdx">FedEx</span><span class="est">Estafeta</span></div>
   </div>
 
@@ -785,36 +785,36 @@ const limite=p=>{
 };
 
 const PROD=[
- {num:"01",n:"Air Force 1 '07 Blanco",b:"Nike",p:1150,o:2499,h:"Horma amplia: media talla abajo si vas justo.",img:"img/01.jpeg",stock:{...SURTIDO}},
- {num:"02",n:"Dunk Low Panda",b:"Nike",p:1200,o:2699,h:"Horma fiel. Pide tu talla.",img:"img/02.jpeg",stock:{...SURTIDO}},
- {num:"03",n:"Vomero 5 Blanco",b:"Nike",p:1260,o:2899,h:"Horma amplia: media talla abajo.",img:"img/03.jpeg",stock:{...SURTIDO}},
- {num:"04",n:"Free Metcon 6 Negro",b:"Nike",p:1285,o:2799,h:"Horma justa: media talla arriba.",img:"img/04.jpeg",stock:{...ESCASO}},
- {num:"05",n:"Blazer Mid '77 Blanco",b:"Nike",p:1145,o:2299,h:"Horma amplia: media talla abajo.",img:"img/05.jpeg",stock:{...ESCASO}},
- {num:"06",n:"Jordan 4 Cat Negro",b:"Nike",p:1245,o:2999,h:"Horma justa: media talla arriba.",img:"img/06.jpeg",stock:{...ESCASO}},
- {num:"07",n:"530 Gris Plata",b:"New Balance",p:1210,o:2499,h:"Horma amplia: media talla abajo.",img:"img/07.jpeg",stock:{...SURTIDO}},
- {num:"08",n:"550 Blanco / Verde",b:"New Balance",p:1220,o:2599,h:"Horma justa: media talla arriba si eres de empeine alto.",img:"img/08.jpeg",stock:{...SURTIDO}},
- {num:"09",n:"2002R Gris / azul",b:"New Balance",p:1270,o:3199,h:"Horma fiel. Pide tu talla normal.",img:"img/09.jpeg",stock:{...SURTIDO}},
- {num:"10",n:"9060 Negro / Gris",b:"New Balance",p:1285,o:3399,h:"Horma amplia: media talla abajo si prefieres ajuste pegado.",img:"img/10.jpeg",stock:{...SURTIDO}},
- {num:"11",n:"740 Blanco / plateado",b:"New Balance",p:1215,o:2499,h:"Horma fiel. Pide tu talla.",img:"img/11.jpeg",stock:{...SURTIDO}},
- {num:"12",n:"1906R Blanco / Dorado",b:"New Balance",p:1165,o:2399,h:"Horma angosta: media talla arriba.",img:"img/12.jpeg",stock:{...SURTIDO}},
- {num:"13",n:"Samba Blanco",b:"Adidas",p:1155,o:2299,h:"Horma angosta: media talla arriba.",img:"img/13.jpeg",stock:{...SURTIDO}},
- {num:"14",n:"Campus 00s Negro / Blanco",b:"Adidas",p:1180,o:2499,h:"Horma amplia: media talla abajo, es de volumen.",img:"img/14.jpeg",stock:{...SURTIDO}},
- {num:"15",n:"Handball Spezial Navy",b:"Adidas",p:1190,o:2599,h:"Horma angosta: media talla arriba.",img:"img/15.jpeg",stock:{...ESCASO}},
- {num:"16",n:"Forum Low Blanco",b:"Adidas",p:1175,o:2399,h:"Horma fiel. Pide tu talla.",img:"img/16.jpeg",stock:{...ESCASO}},
- {num:"17",n:"Superstar Negro / Blanco",b:"Adidas",p:1120,o:2199,h:"Horma amplia: media talla abajo.",img:"img/17.jpeg",stock:{...ESCASO}},
- {num:"18",n:"Adistar Jellyfish Blanco",b:"Adidas",p:1115,o:2099,h:"Horma fiel. Pide tu talla.",img:"img/18.jpeg",stock:{...ESCASO}},
- {num:"19",n:"Gel-NYC 2.0 Crema / Plata",b:"ASICS",p:1080,o:2899,h:"Horma amplia: media talla abajo.",img:"img/19.jpeg",stock:{...SURTIDO}},
- {num:"20",n:"Gel-NYC Crema / Gris",b:"ASICS",p:1130,o:2799,h:"Horma amplia: media talla abajo.",img:"img/20.jpeg",stock:{...ESCASO}},
- {num:"21",n:"Gel-Kayano 14 Blanco / Plata",b:"ASICS",p:1095,o:2999,h:"Horma justa: media talla arriba.",img:"img/21.jpeg",stock:{...ESCASO}},
- {num:"22",n:"Gel-1130 Negro / Plata",b:"ASICS",p:1195,o:2199,h:"Horma fiel. Pide tu talla.",img:"img/22.jpeg",stock:{...SURTIDO}},
- {num:"23",n:"Metaspeed Paris Menta / Coral",b:"ASICS",p:1125,o:4499,h:"Horma justa: media talla arriba. Es tenis de competencia, ajusta pegado.",img:"img/23.jpeg",stock:{...ESCASO}},
- {num:"24",n:"Novablast 5 Gris Carbón / Negro",b:"ASICS",p:1075,o:3199,h:"Horma amplia: media talla abajo.",img:"img/24.jpeg",stock:{...SURTIDO}},
- {num:"25",n:"Cloud 6 Negro / Blanco",b:"On",p:1285,o:3499,h:"Horma fiel. Pide tu talla.",img:"img/25.jpeg",stock:{...SURTIDO}},
- {num:"26",n:"Cloudmonster Blanco / Gris / Negro",b:"On",p:1290,o:3599,h:"Horma justa: media talla arriba.",img:"img/26.jpeg",stock:{...ESCASO}},
- {num:"27",n:"Cloudnova Form 2 Negro",b:"On",p:1275,o:3399,h:"Horma fiel. Pide tu talla.",img:"img/27.jpeg",stock:{...ESCASO}},
- {num:"28",n:"Cloudsurfer Next Gris Carbón / Negro",b:"On",p:1280,o:3599,h:"Horma justa: media talla arriba.",img:"img/28.jpeg",stock:{...SURTIDO}},
- {num:"29",n:"Cloudtilt Blanco / Gris Degradado / Negro",b:"On",p:1290,o:3899,h:"Horma fiel. Pide tu talla.",img:"img/29.jpeg",stock:{...ESCASO}},
- {num:"30",n:"Cloudsurfer Azul Pizarra / Blanco",b:"On",p:1265,o:3499,h:"Horma fiel. Pide tu talla.",img:"img/30.jpeg",stock:{...SURTIDO}}
+ {num:"01",n:"Air Force 1 '07 Blanco",b:"Nike",p:899,o:2499,h:"Horma amplia: media talla abajo si vas justo.",img:"img/01.jpeg",stock:{...SURTIDO}},
+ {num:"02",n:"Dunk Low Panda",b:"Nike",p:899,o:2699,h:"Horma fiel. Pide tu talla.",img:"img/02.jpeg",stock:{...SURTIDO}},
+ {num:"03",n:"Vomero 5 Blanco",b:"Nike",p:899,o:2899,h:"Horma amplia: media talla abajo.",img:"img/03.jpeg",stock:{...SURTIDO}},
+ {num:"04",n:"Free Metcon 6 Negro",b:"Nike",p:839,o:2799,h:"Horma justa: media talla arriba.",img:"img/04.jpeg",stock:{...ESCASO}},
+ {num:"05",n:"Blazer Mid '77 Blanco",b:"Nike",p:819,o:2299,h:"Horma amplia: media talla abajo.",img:"img/05.jpeg",stock:{...ESCASO}},
+ {num:"06",n:"Jordan 4 Cat Negro",b:"Nike",p:899,o:2999,h:"Horma justa: media talla arriba.",img:"img/06.jpeg",stock:{...ESCASO}},
+ {num:"07",n:"530 Gris Plata",b:"New Balance",p:889,o:2499,h:"Horma amplia: media talla abajo.",img:"img/07.jpeg",stock:{...SURTIDO}},
+ {num:"08",n:"550 Blanco / Verde",b:"New Balance",p:869,o:2599,h:"Horma justa: media talla arriba si eres de empeine alto.",img:"img/08.jpeg",stock:{...SURTIDO}},
+ {num:"09",n:"2002R Gris / azul",b:"New Balance",p:889,o:3199,h:"Horma fiel. Pide tu talla normal.",img:"img/09.jpeg",stock:{...SURTIDO}},
+ {num:"10",n:"9060 Negro / Gris",b:"New Balance",p:899,o:3399,h:"Horma amplia: media talla abajo si prefieres ajuste pegado.",img:"img/10.jpeg",stock:{...SURTIDO}},
+ {num:"11",n:"740 Blanco / plateado",b:"New Balance",p:869,o:2499,h:"Horma fiel. Pide tu talla.",img:"img/11.jpeg",stock:{...SURTIDO}},
+ {num:"12",n:"1906R Blanco / Dorado",b:"New Balance",p:839,o:2399,h:"Horma angosta: media talla arriba.",img:"img/12.jpeg",stock:{...SURTIDO}},
+ {num:"13",n:"Samba Blanco",b:"Adidas",p:879,o:2299,h:"Horma angosta: media talla arriba.",img:"img/13.jpeg",stock:{...SURTIDO}},
+ {num:"14",n:"Campus 00s Negro / Blanco",b:"Adidas",p:869,o:2499,h:"Horma amplia: media talla abajo, es de volumen.",img:"img/14.jpeg",stock:{...SURTIDO}},
+ {num:"15",n:"Handball Spezial Navy",b:"Adidas",p:819,o:2599,h:"Horma angosta: media talla arriba.",img:"img/15.jpeg",stock:{...ESCASO}},
+ {num:"16",n:"Forum Low Blanco",b:"Adidas",p:799,o:2399,h:"Horma fiel. Pide tu talla.",img:"img/16.jpeg",stock:{...ESCASO}},
+ {num:"17",n:"Superstar Negro / Blanco",b:"Adidas",p:789,o:2199,h:"Horma amplia: media talla abajo.",img:"img/17.jpeg",stock:{...ESCASO}},
+ {num:"18",n:"Adistar Jellyfish Blanco",b:"Adidas",p:789,o:2099,h:"Horma fiel. Pide tu talla.",img:"img/18.jpeg",stock:{...ESCASO}},
+ {num:"19",n:"Gel-NYC 2.0 Crema / Plata",b:"ASICS",p:849,o:2899,h:"Horma amplia: media talla abajo.",img:"img/19.jpeg",stock:{...SURTIDO}},
+ {num:"20",n:"Gel-NYC Crema / Gris",b:"ASICS",p:839,o:2799,h:"Horma amplia: media talla abajo.",img:"img/20.jpeg",stock:{...ESCASO}},
+ {num:"21",n:"Gel-Kayano 14 Blanco / Plata",b:"ASICS",p:879,o:2999,h:"Horma justa: media talla arriba.",img:"img/21.jpeg",stock:{...ESCASO}},
+ {num:"22",n:"Gel-1130 Negro / Plata",b:"ASICS",p:869,o:2199,h:"Horma fiel. Pide tu talla.",img:"img/22.jpeg",stock:{...SURTIDO}},
+ {num:"23",n:"Metaspeed Paris Menta / Coral",b:"ASICS",p:879,o:4499,h:"Horma justa: media talla arriba. Es tenis de competencia, ajusta pegado.",img:"img/23.jpeg",stock:{...ESCASO}},
+ {num:"24",n:"Novablast 5 Gris Carbón / Negro",b:"ASICS",p:839,o:3199,h:"Horma amplia: media talla abajo.",img:"img/24.jpeg",stock:{...SURTIDO}},
+ {num:"25",n:"Cloud 6 Negro / Blanco",b:"On",p:889,o:3499,h:"Horma fiel. Pide tu talla.",img:"img/25.jpeg",stock:{...SURTIDO}},
+ {num:"26",n:"Cloudmonster Blanco / Gris / Negro",b:"On",p:849,o:3599,h:"Horma justa: media talla arriba.",img:"img/26.jpeg",stock:{...ESCASO}},
+ {num:"27",n:"Cloudnova Form 2 Negro",b:"On",p:839,o:3399,h:"Horma fiel. Pide tu talla.",img:"img/27.jpeg",stock:{...ESCASO}},
+ {num:"28",n:"Cloudsurfer Next Gris Carbón / Negro",b:"On",p:879,o:3599,h:"Horma justa: media talla arriba.",img:"img/28.jpeg",stock:{...SURTIDO}},
+ {num:"29",n:"Cloudtilt Blanco / Gris Degradado / Negro",b:"On",p:879,o:3899,h:"Horma fiel. Pide tu talla.",img:"img/29.jpeg",stock:{...ESCASO}},
+ {num:"30",n:"Cloudsurfer Azul Pizarra / Blanco",b:"On",p:869,o:3499,h:"Horma fiel. Pide tu talla.",img:"img/30.jpeg",stock:{...SURTIDO}}
 ];
 PROD.forEach(p=>{
   const escaso=Object.values(p.stock).every(v=>v===1);
@@ -1155,7 +1155,7 @@ function abrir(p){
     const libres=p.stock[t]-cuenta(p.n,t);
     const en=cuenta(p.n,t);
     const b=document.createElement("button");
-    b.innerHTML=t+"<i>"+(libres>0?(libres<=3?libres:"ok"):"—")+"</i>"+(en>0?"<u>en pedido</u>":(libres>0&&libres<=2?"<u>últimos</u>":""));
+    b.innerHTML=t+"<i>"+(libres>0?libres:"—")+"</i>"+(en>0?"<u>en pedido</u>":(libres>0&&libres<=2?"<u>últimos</u>":""));
     if(en>0)b.classList.add("mine");
     b.disabled=libres<=0;
     b.onclick=()=>{[...mp.children].forEach(c=>c.classList.remove("sel"));b.classList.add("sel");talla=t;$("#ma").disabled=false};
@@ -2040,7 +2040,7 @@ const sc=document.createElement("script");sc.type="application/ld+json";sc.textC
 </script>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Store","name":"Calzado Alrevés","legalName":"Luis Alberto Ramírez Cárdenas","url":"https://www.calzadoalreves.store/","image":"https://www.calzadoalreves.store/img/og.png","description":"Réplica de calidad original, con caja y etiquetas. 2 pares por $1,350 con envío gratis.","telephone":"+525522634924","email":"contacto@calzadoalreves.store","priceRange":"$1,075 - $1,290","sameAs":["https://www.facebook.com/share/1A7rs5Fq7M/?mibextid=wwXIfr"],"address":{"@type":"PostalAddress","streetAddress":"Mina del Patrocinio 136, Zona A, Minera","addressLocality":"Zacatecas","addressRegion":"Zacatecas","postalCode":"98050","addressCountry":"MX"},"openingHours":"Mo-Sa 08:00-21:30","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","reviewCount":"25"}}
+{"@context":"https://schema.org","@type":"Store","name":"Calzado Alrevés","legalName":"Luis Alberto Ramírez Cárdenas","url":"https://www.calzadoalreves.store/","image":"https://www.calzadoalreves.store/img/og.png","description":"Réplica de calidad original, con caja y etiquetas. 2 pares por $1,350 con envío gratis.","telephone":"+525522634924","email":"contacto@calzadoalreves.store","priceRange":"$789 - $899","sameAs":["https://www.facebook.com/share/1A7rs5Fq7M/?mibextid=wwXIfr"],"address":{"@type":"PostalAddress","streetAddress":"Mina del Patrocinio 136, Zona A, Minera","addressLocality":"Zacatecas","addressRegion":"Zacatecas","postalCode":"98050","addressCountry":"MX"},"openingHours":"Mo-Sa 08:00-21:30","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","reviewCount":"25"}}
 </script>
 
 </body>
