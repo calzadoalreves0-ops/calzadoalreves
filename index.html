@@ -378,6 +378,17 @@ footer .fbl{margin-left:0;margin-top:10px}
 .mod .cerrar{position:sticky;bottom:0;z-index:2;width:100%;border:1px solid var(--bone);background:#fff;color:var(--carb);padding:13px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;font-family:Oswald,sans-serif;font-weight:600;cursor:pointer}
 .mod .cerrar:hover{background:var(--gris)}
 .mod .av{margin:0;text-align:center;font-size:11px;color:var(--mut);text-decoration:underline}
+/* fotos reales de bodega */
+.reales-head{text-align:center;border-top:1px solid var(--line);padding-top:26px;margin-bottom:16px}
+.reales-head h2{margin:0 0 6px;font-size:clamp(22px,5vw,30px);color:var(--ochre);letter-spacing:.04em}
+.reales-head p{margin:0;font-size:12.5px;color:var(--mut);line-height:1.55}
+.reales{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.reales figure{margin:0;background:var(--gris);border:1px solid var(--line)}
+.reales img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.reales .grande{grid-column:1/-1}
+.reales .grande img{aspect-ratio:16/10}
+.reales figcaption{font-size:11px;color:var(--mut);padding:7px 8px;line-height:1.35;border-top:1px solid var(--line);background:#fff}
+.pidemas{display:block;text-align:center;margin-top:14px;font-size:12.5px;color:var(--verde);text-decoration:underline}
 @media print{
 @page{margin:12mm}
 .np,.oxt .copy{display:none!important}
@@ -627,6 +638,20 @@ body{background:#fff;padding:0}
     </div>
   </div>
 
+  <div id="reales" style="padding-top:32px">
+    <div class="reales-head">
+      <h2>Así llegan</h2>
+      <p>Sin producción ni fotos de marca. Son de la bodega, del mismo día que salen, de cualquier modelo.</p>
+    </div>
+    <div class="reales">
+      <figure class="grande"><img src="img/real1.jpeg" alt="Par dentro de su caja, en la ventanilla de DHL" loading="lazy"><figcaption>Empacado y en ventanilla</figcaption></figure>
+      <figure><img src="img/real2.jpeg" alt="Par sostenido en la mano frente a la repisa" loading="lazy"><figcaption>El par, en la mano</figcaption></figure>
+      <figure><img src="img/real3.jpeg" alt="Suela del par sostenida en la mano" loading="lazy"><figcaption>Suela y costuras</figcaption></figure>
+      <figure><img src="img/real4.jpeg" alt="Cajas apiladas listas para envío" loading="lazy"><figcaption>Lo que se acumula en el día</figcaption></figure>
+    </div>
+    <a class="pidemas" href="https://wa.me/525522634924?text=Hola%2C%20quiero%20ver%20fotos%20reales%20del%20par">¿Quieres ver el par que te interesa? Pídeme fotos</a>
+  </div>
+
   <div style="padding-top:32px">
     <div class="rev-head">
       <div class="agg"><b>4,7</b> de 5 · 25 reseñas de compras entregadas</div>
@@ -722,7 +747,7 @@ body{background:#fff;padding:0}
    3. El stock por talla se genera solo (stockDe). Si quieres forzar
       una talla, cámbiala después del bloque PROD.forEach.
    4. Imágenes necesarias en img/: hero.jpeg, logo.jpeg, og.png, oxxo.jpeg (QR),
-      oxxo-pay.jpeg (logo) y las fotos de producto.
+      oxxo-pay.jpeg (logo), real1-4.jpeg y las fotos de producto.
    5. KEYP guarda el folio y su hora. No lo borres a mano.
    6. metodoSel guarda el método elegido; metTocado distingue la elección
       del cliente de un folio restaurado.
