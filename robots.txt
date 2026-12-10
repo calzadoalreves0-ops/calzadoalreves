@@ -1,0 +1,8 @@
+# Robots de Calzado Alrevés
+# Autoriza a los buscadores a revisar todo el sitio.
+
+User-agent: *
+Allow: /
+
+# Lista de páginas del sitio para los buscadores.
+Sitemap: https://www.calzadoalreves.store/sitemap.xml
