@@ -1681,6 +1681,9 @@ function barras(dig){
 async function descargar(el){
   const p=leerPago();
   if(!p){volverAviso();return}
+  const monto=importe();
+  const montoTxt=monto.toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const paresTxt=sel.length+(sel.length===1?" par":" pares");
   const o=el.textContent;
   el.textContent="Generando…";
   el.disabled=true;
@@ -1728,7 +1731,9 @@ async function descargar(el){
     x.font="700 28px Inter,Arial,sans-serif";
     x.fillText(d2(vd.getDate())+"/"+d2(vd.getMonth()+1)+"/"+vd.getFullYear(),cpad+22,y+60);
     x.fillText("MXN",cpad+hw+22,y+60);
-    x.fillText(importe().toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2}),cpad+hw+22,y+98);
+    x.fillText(montoTxt,cpad+hw+22,y+98);
+    x.fillStyle="#6E6E6E";x.font="400 18px Inter,Arial,sans-serif";
+    x.fillText(paresTxt+" · paga exacto",cpad+hw+22,y+104);
     y+=132+30;
 
     x.textAlign="center";
