@@ -243,10 +243,6 @@ body.enCo #grid .card button{opacity:.4}
 .corte b{color:var(--verde)}
 .dudas{font-size:11.5px;color:var(--mut);text-align:center;margin:10px 0 0}
 .dudas button{background:none;border:0;color:var(--verde);font-size:11.5px;text-decoration:underline;cursor:pointer;padding:0}
-.pasos-pago{padding-left:0;list-style:none;margin:16px 0 0;counter-reset:n}
-.pasos-pago li{counter-increment:n;margin-bottom:13px;font-size:12.5px;line-height:1.55;color:#3F3F3F;padding-left:30px;position:relative}
-.pasos-pago li::before{content:counter(n);position:absolute;left:0;top:0;width:21px;height:21px;border-radius:50%;background:var(--rojo);color:#fff;font-size:11.5px;display:grid;place-items:center;font-weight:600}
-.pasos-pago li b{display:block;color:var(--ink);font-size:12.5px;margin-bottom:1px}
 .acepta{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;color:#3F3F3F;margin:14px 0 10px;line-height:1.5}
 .acepta input{width:17px;height:17px;margin-top:1px;accent-color:var(--verde);flex:0 0 auto}
 .acepta a{text-decoration:underline;color:var(--verde)}
@@ -375,7 +371,7 @@ footer .fbl{margin-left:0;margin-top:10px}
 @media print{
 @page{margin:12mm}
 .np,.oxt .copy{display:none!important}
-.bar,header,.hero,.cd,.pack,.seam,.filters,#cat,.resumen,.pago-box,#envios,#cambios,#tallas,.rev-head,.rev-track,.rnav,.act,.sec,#faq,#privacidad,footer,.sticky,.co-h,.pasos,#co1,#co3,.volver,.renueva,.metactual,.dato,.acepta,.wa,#aviso,.desg,.delta,.pasos-pago,.trfcard,.acts,.packs,.corte,.dudas,.garantia,.seguro{display:none!important}
+.bar,header,.hero,.cd,.pack,.seam,.filters,#cat,.resumen,.pago-box,#envios,#cambios,#tallas,.rev-head,.rev-track,.rnav,.act,.sec,#faq,#privacidad,footer,.sticky,.co-h,.pasos,#co1,#co3,.volver,.renueva,.metactual,.dato,.acepta,.wa,#aviso,.desg,.delta,.trfcard,.acts,.packs,.corte,.dudas,.garantia,.seguro{display:none!important}
 body{background:#fff;padding:0}
 .wrap{padding:0}
 .co{border:0;margin:0;display:block!important}
@@ -581,7 +577,6 @@ body{background:#fff;padding:0}
           <button class="wa" id="wa" disabled onclick="enviar()">Enviar pedido por WhatsApp</button>
           <p class="garantia">Guía a tu nombre en 24 a 72 h. Si no sale, te devolvemos el dinero.</p>
           <p class="nota-p">Tu folio: <b id="folio">—</b><br>Guárdalo. Es el único que identifica tu pedido.</p>
-          <ol class="pasos-pago" id="instr"></ol>
         </div>
       </div>
 
@@ -1609,14 +1604,6 @@ function metodo(i){
   document.querySelectorAll("[data-m]").forEach(d=>d.style.display=+d.dataset.m===i?"block":"none");
   const ma=$("#metactual");
   if(ma)ma.textContent = i===1 ? "depósito en OXXO" : "transferencia";
-  const ins = i===1
-    ? [["Ten listo el número de pago","Es el que va abajo del QR, en esta hoja."],
-       ["Ve a la caja del OXXO","Dile al cajero que es un pago con referencia."],
-       ["Paga en efectivo el importe exacto","Antes de que venza la referencia."]]
-    : [["Copia la CLABE","Con el botón de arriba, tal cual."],
-       ["Entra a tu app del banco","Pega la CLABE, el importe exacto y el folio en el concepto."]];
-  $("#instr").innerHTML=ins.map(a=>"<li><b>"+a[0]+"</b>"+a[1]+"</li>").join("")+
-    "<li><b>Manda tu comprobante</b>Al WhatsApp con el folio. En cuanto cae, sale la guía.</li>";
   pintaHorario();
   if(pagoActual){
     pintaCab(pagoActual,i);
