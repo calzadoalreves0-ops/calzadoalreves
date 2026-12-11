@@ -783,16 +783,14 @@ const S=(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q)=>({22:a,22.5:b,23:c,23.5:d,24:e,24.5
 const SURTIDO=S(3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3);
 const ESCASO=S(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1);
 
-/* stock por talla: todas las tallas siempre disponibles, con fondo distinto
-   en cada modelo (2 a 4) y más carga al centro que en las puntas. Nunca deja
-   una talla en cero: la cifra solo se apaga cuando el cliente la consume. */
+/* stock por talla: todas las tallas con cifra, 4 al centro del modelo y
+   bajando hasta 1 en las puntas. La talla fuerte cambia en cada modelo. */
 function stockDe(num){
   const i=Math.max(0,parseInt(num,10)-1);
-  const fondo=2+((i*5)%3);
   const fuerte=24.5+((i*3)%7)*0.5;
   const o={};
   TALLAS.forEach(t=>{
-    let n=Math.round(fondo-Math.abs(t-fuerte)*0.55);
+    let n=Math.round(4-Math.abs(t-fuerte)*0.55);
     if(n<1)n=1;
     if(n>4)n=4;
     o[t]=n;
@@ -1219,7 +1217,7 @@ function abrir(p){
     const libres=p.stock[t]-cuenta(p.n,t);
     const en=cuenta(p.n,t);
     const b=document.createElement("button");
-    b.innerHTML=t+"<i>"+(libres<=0?"—":(libres<=2?libres:""))+"</i>"+(en>0?"<u>en pedido</u>":(libres>0&&libres<=2?"<u>último"+(libres===1?"":"s")+"</u>":""));
+    b.innerHTML=t+"<i>"+(libres>0?libres:"—")+"</i>"+(en>0?"<u>en pedido</u>":(libres>0&&libres<=2?"<u>último"+(libres===1?"":"s")+"</u>":""));
     if(en>0)b.classList.add("mine");
     b.disabled=libres<=0;
     b.onclick=()=>{[...mp.children].forEach(c=>c.classList.remove("sel"));b.classList.add("sel");talla=t;$("#ma").disabled=false};
