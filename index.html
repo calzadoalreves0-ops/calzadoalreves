@@ -455,7 +455,7 @@ body{background:#fff;padding:0}
 
   <div class="cancel" id="aviso"></div>
 
-  <div class="resumen" id="resumen">
+  <div class="resumen" id="resumen" style="display:none">
     <h4>Tu pedido</h4>
     <ul id="rlist"></ul>
     <div class="env" id="renv"></div>
@@ -720,7 +720,7 @@ body{background:#fff;padding:0}
 </footer>
 
 <div class="sticky" id="barra">
-  <button class="dos" onclick="irPedido()">Mi pedido</button>
+  <button class="dos" onclick="irPedido()" style="display:none">Mi pedido</button>
   <a href="https://wa.me/525522634924?text=Hola%2C%20quiero%20ver%20el%20cat%C3%A1logo">WhatsApp</a>
 </div>
 
@@ -1077,7 +1077,11 @@ function generaHistorial(){
 let sel=[],actual=null,talla=null,ri=0,relojT=null,foco=null,pagoActual=null,metodoSel=0,metTocado=false,estT=null,estActual="Pendiente",generando=false;
 const $=s=>document.querySelector(s);
 const mxn=n=>"$"+n.toLocaleString("es-MX");
-function irPedido(){document.getElementById("resumen").scrollIntoView({behavior:"smooth"})}
+function irPedido(){
+  const r=document.getElementById("resumen");
+  const t=r.style.display==="none"?document.getElementById("cat"):r;
+  t.scrollIntoView({behavior:"smooth"});
+}
 const cuenta=(n,t)=>sel.filter(i=>i.n===n&&i.talla===t).length;
 const disp=p=>Object.values(p.stock).reduce((a,b)=>a+b,0);
 const tallasLibres=p=>TALLAS.filter(t=>p.stock[t]-cuenta(p.n,t)>0).length;
@@ -1163,10 +1167,21 @@ function pintarPedido(){
   $("#rtot").textContent=mxn(t);
   $("#renv").textContent=sel.length===1?"Envío: "+mxn(ENVIO)+" · agrega otro par y el envío va gratis":"";
   $("#rah").textContent=a>0?"Ahorro con pack: "+mxn(a):"";
-  /* barra de abajo: el botón aparece solo cuando ya hay pares elegidos */
+  /* barra y resumen: aparecen solo cuando ya hay pares elegidos */
   const bar=document.getElementById("barra");
-  bar.classList.toggle("tiene",sel.length>0);
-  bar.querySelector(".dos").textContent=sel.length?"Mi pedido · "+sel.length:"Mi pedido";
+  const btn=bar.querySelector(".dos");
+  const res=document.getElementById("resumen");
+  if(sel.length){
+    bar.classList.add("tiene");
+    btn.textContent="Mi pedido · "+sel.length;
+    btn.style.display="block";
+    res.style.display="block";
+  }else{
+    bar.classList.remove("tiene");
+    btn.textContent="Mi pedido";
+    btn.style.display="none";
+    res.style.display="none";
+  }
   refrescaPago();
 }
 function abrir(p){
