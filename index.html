@@ -379,7 +379,7 @@ footer .fbl{margin-left:0;margin-top:10px}
 .mod .cerrar:hover{background:var(--gris)}
 .mod .av{margin:0;text-align:center;font-size:11px;color:var(--mut);text-decoration:underline}
 /* fotos reales de bodega */
-.reales-head{text-align:center;border-top:1px solid var(--line);padding-top:26px;margin-bottom:16px}
+.reales-head{text-align:center;border-top:1px solid rgba(201,162,77,.5);padding-top:26px;margin-bottom:16px}
 .reales-head h2{margin:0 0 6px;font-size:clamp(22px,5vw,30px);color:var(--ochre);letter-spacing:.04em}
 .reales-head p{margin:0;font-size:12.5px;color:var(--mut);line-height:1.55}
 .reales{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:start}
@@ -387,13 +387,10 @@ footer .fbl{margin-left:0;margin-top:10px}
 .reales img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
 .reales .grande{grid-column:1/-1}
 .reales .grande img{aspect-ratio:4/3;object-position:center}
-.reales figure:nth-child(2) img{object-position:center}
-.reales figcaption{position:relative;z-index:2;font-size:11px;color:var(--mut);padding:7px 8px;line-height:1.35;border-top:1px solid var(--line);background:#fff}
 .pidemas{display:block;text-align:center;margin-top:14px;font-size:12.5px;color:var(--verde);text-decoration:underline}
 @media(max-width:640px){
   .reales-head h2{font-size:19px}
   .reales{gap:6px}
-  .reales figcaption{font-size:10.5px;padding:6px}
 }
 @media print{
 @page{margin:12mm}
@@ -647,13 +644,13 @@ body{background:#fff;padding:0}
   <div id="reales" style="padding-top:32px">
     <div class="reales-head">
       <h2>Así llegan</h2>
-      <p>Sin producción ni fotos de marca. Son de la bodega, del mismo día que salen, de cualquier modelo.</p>
+      <p>Sin producción ni fotos de marca. Son de la bodega, del mismo día que salen, ya empacados y con guía.</p>
     </div>
     <div class="reales">
-      <figure class="grande"><img src="img/real1.jpeg" alt="Par dentro de su caja, en la ventanilla de DHL" loading="lazy"><figcaption>Pruebas de envío</figcaption></figure>
-      <figure><img src="img/real2.jpeg" alt="Par sobre su caja, frente a la repisa" loading="lazy"><figcaption>Sobre su caja, en la bodega</figcaption></figure>
-      <figure><img src="img/real4.jpeg" alt="Par sostenido en la mano frente a la repisa" loading="lazy"><figcaption>Tal cual, en la mano</figcaption></figure>
-      <figure><img src="img/real3.jpeg" alt="Suela del par sostenida en la mano" loading="lazy"><figcaption>Suela y costuras</figcaption></figure>
+      <figure class="grande"><img src="img/real1.jpeg" alt="Par dentro de su caja, en la ventanilla de DHL" loading="lazy"></figure>
+      <figure><img src="img/real2.jpeg" alt="Par sobre su caja, frente a la repisa" loading="lazy"></figure>
+      <figure><img src="img/real4.jpeg" alt="Par sostenido en la mano frente a la repisa" loading="lazy"></figure>
+      <figure><img src="img/real3.jpeg" alt="Suela del par sostenida en la mano" loading="lazy"></figure>
     </div>
     <a class="pidemas" href="https://wa.me/525522634924?text=Hola%2C%20quiero%20ver%20fotos%20reales%20del%20par">¿Quieres ver el par que te interesa? Pídeme fotos</a>
   </div>
