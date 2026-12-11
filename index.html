@@ -103,6 +103,10 @@ nav a:hover{color:var(--gold-lite)}
 .resumen.fijo .rfijo{display:block}
 .resumen.fijo li button{opacity:.35;cursor:not-allowed}
 body.enCo #grid .card button{opacity:.4}
+body.pago{overflow:hidden}
+body.pago #co{position:fixed;inset:0;z-index:60;margin:0;border:0;overflow-y:auto;overscroll-behavior:contain;background:#fff}
+body.pago .co-h{position:sticky;top:0;z-index:3}
+@media (min-width:760px){body.pago #co{inset:3vh auto 3vh 50%;transform:translateX(-50%);width:min(720px,94vw);border:1px solid var(--line);box-shadow:0 24px 60px -30px rgba(0,0,0,.6)}}
 .resumen .tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;padding:12px 3px 3px;font-weight:600}
 .resumen .tot>span:first-child{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:500;flex:0 0 auto;padding-top:2px}
 .resumen .tot #rtot{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
@@ -374,7 +378,7 @@ footer .fbl{margin-left:0;margin-top:10px}
 .bar,header,.hero,.cd,.pack,.seam,.filters,#cat,.resumen,.pago-box,#envios,#cambios,#tallas,.rev-head,.rev-track,.rnav,.act,.sec,#faq,#privacidad,footer,.sticky,.co-h,.pasos,#co1,#co3,.volver,.renueva,.metactual,.dato,.acepta,.wa,#aviso,.desg,.delta,.trfcard,.acts,.packs,.corte,.dudas,.garantia,.seguro{display:none!important}
 body{background:#fff;padding:0}
 .wrap{padding:0}
-.co{border:0;margin:0;display:block!important}
+.co{border:0;margin:0;display:block!important;position:static!important;transform:none!important;width:auto!important}
 .co-b{padding:0}
 #co2{display:block!important;max-width:none}
 }
@@ -463,7 +467,7 @@ body{background:#fff;padding:0}
 
   <div class="resumen" id="resumen" style="display:none">
     <h4>Tu pedido</h4>
-    <div class="rfijo">Estás en el pago. Si quieres cambiar pares, cierra el pedido con «Cerrar».</div>
+    <div class="rfijo">Estás en el pago. Si quieres cambiar pares, toca «Editar pedido».</div>
     <ul id="rlist"></ul>
     <div class="env" id="renv"></div>
     <div class="tot"><span>Total</span><span id="rtot">$0</span></div>
@@ -472,7 +476,7 @@ body{background:#fff;padding:0}
   </div>
 
   <div class="co" id="co">
-    <div class="co-h"><b>Pedido</b><button onclick="cerrarCo()">Cerrar</button></div>
+    <div class="co-h"><b>Pedido</b><button id="cerrarco" onclick="cerrarCo()">Cerrar</button></div>
     <div class="co-b">
       <div class="pasos"><span class="on" id="p1">1 · Tus datos</span><span id="p2">2 · Pago</span></div>
 
@@ -1106,8 +1110,8 @@ function avisoFijo(que){
   const av=$("#aviso");
   av.classList.add("on");
   av.textContent=que==="quitar"
-    ? "Ya estás en el pago. Para quitar un par, cierra el pedido con «Cerrar», edítalo y vuelve a abrirlo."
-    : "Ya estás en el pago. Para agregar un par, cierra el pedido con «Cerrar», agrégalo y vuelve a abrirlo.";
+    ? "Ya estás en el pago. Para quitar un par, toca «Editar pedido», quítalo y vuelve a entrar."
+    : "Ya estás en el pago. Para agregar un par, toca «Editar pedido», agrégalo y vuelve a entrar.";
   av.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function guardar(){try{localStorage.setItem(KEY,JSON.stringify(sel))}catch(e){}}
@@ -1240,6 +1244,8 @@ function paso(n){
   ["co1","co2","co3"].forEach((id,k)=>{
     document.getElementById(id).style.display = k===n-1 ? "block" : "none";
   });
+  document.body.classList.toggle("pago",n===2);
+  $("#cerrarco").textContent = n===2 ? "Editar pedido" : "Cerrar";
   $("#p1").className = n===1 ? "on" : "";
   $("#p2").className = n===2 ? "on" : "";
 }
@@ -2050,6 +2056,7 @@ marcas.forEach((m,i)=>{
 $("#cta").onclick=()=>{
   $("#co").classList.add("on");
   barraPedido();
+  $("#co").scrollTop=0;
   const e=estadoPago();
   if(e==="ok"&&document.getElementById("f1").value.trim()){aPago()}
   else{$("#co").scrollIntoView({behavior:"smooth"})}
