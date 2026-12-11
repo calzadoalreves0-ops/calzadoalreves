@@ -216,6 +216,8 @@ body.pago .co-h{position:sticky;top:0;z-index:3}
 .tk .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .tk .row2 span{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8A7F75;margin-bottom:3px}
 .tk .row2 b{font-family:Oswald,sans-serif;font-size:19px;color:#141414}
+.tk .det{font-size:11px;color:#8A7F75;margin:-4px 0 10px;line-height:1.45}
+.tk .det b{color:#141414}
 .tk .est{background:#FFF1EF;border-color:#F5CFC9;color:#A3200F;margin:0 0 10px}
 .tk .est i{background:#DA291C}
 .tk .est.pagado{background:#E8F7EC;border-color:#BFE3CA;color:#0B5D3B}
@@ -1473,8 +1475,9 @@ function pintaCab(pago,i){
           '<div class="est" id="est"><i></i><span id="estx">Pendiente de pago</span></div>'+
           '<div class="row2">'+
             '<div><span>Vence</span><b>'+p(vd.getDate())+"/"+p(vd.getMonth()+1)+"/"+vd.getFullYear()+'</b></div>'+
-            '<div><span>Monto</span><b>MXN '+importe().toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})+'</b></div>'+
+            '<div><span>Monto</span><b>MXN '+total().toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})+'</b></div>'+
           '</div>'+
+          (pago.previo?'<div class="det">Ya pagado <b>'+mxn(pago.base||0)+'</b> · a pagar <b>'+mxn(importe())+'</b></div>':'')+
           '<div class="venc">Vence en <b id="reloj2">24:00:00</b></div>'+
           '<div class="qrw"><img class="qr" src="img/oxxo.jpeg" alt="Código QR de la referencia OXXO" onerror="cargaQR(this)"></div>'+
           '<code id="ref">'+REF_OXXO+'</code>'+
@@ -1490,7 +1493,8 @@ function pintaCab(pago,i){
       '<div class="est" id="est"><i></i><span id="estx">Pendiente de pago</span></div>'+
       '<div class="bank"><span class="sp">SPEI</span><span class="spl"><span>spin</span></span><b>by OXXO</b></div>'+
       '<div class="lb">Importe del pago</div>'+
-      '<div class="amt">MXN '+importe().toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})+'</div>'+
+      '<div class="amt">MXN '+total().toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})+'</div>'+
+      (pago.previo?'<div class="cl">Ya pagado '+mxn(pago.base||0)+' · a pagar '+mxn(importe())+'</div>':'')+
       '<div class="cl">CLABE interbancaria</div>'+
       '<div class="row"><code id="cuenta">7289 6900 0180 2912 17</code>'+
       '<button class="cp" onclick="copiarTxt(\''+CLABE+'\',this)">⧉ Copiar</button></div>'+
@@ -1625,7 +1629,7 @@ function copiarTxt(t,el){
 function copiar(id,el){copiarTxt(document.getElementById(id).textContent.trim(),el)}
 function datosPago(){
   return "CLABE: "+CLABE+"\nBeneficiario: Deysi Torres\nBanco: SPIN by OXXO (SPEI)\nImporte: MXN "+
-    importe().toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})+
+    total().toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})+
     "\nConcepto: "+($("#folio")?.textContent||"")+"\nCalzado Alrevés · 55 2263 4924";
 }
 function copiarTodo(el){
@@ -1681,8 +1685,11 @@ function barras(dig){
 async function descargar(el){
   const p=leerPago();
   if(!p){volverAviso();return}
-  const monto=importe();
-  const montoTxt=monto.toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const totalOrd=total();
+  const pagado=(p.previo&&p.base!==undefined)?p.base:0;
+  const aPagar=pagado>0?Math.max(0,totalOrd-pagado):totalOrd;
+  const fmt=n=>n.toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const totalTxt=fmt(totalOrd), pagadoTxt=fmt(pagado), aPagarTxt=fmt(aPagar);
   const paresTxt=sel.length+(sel.length===1?" par":" pares");
   const o=el.textContent;
   el.textContent="Generando…";
@@ -1690,7 +1697,7 @@ async function descargar(el){
   generando=true;
   try{
     await (document.fonts?document.fonts.ready:Promise.resolve());
-    const AZUL="#2E3A48", W=720, pad=40, H=1500;
+    const AZUL="#2E3A48", W=720, pad=40, H=1560;
     const c=document.createElement("canvas");
     c.width=W;c.height=H;
     const x=c.getContext("2d");
@@ -1721,20 +1728,25 @@ async function descargar(el){
     const cpad=pad+30, cw=W-pad*2-60, hw=cw/2;
     y+=34;
 
+    const bh=pagado>0?196:158;
     x.textAlign="left";
     x.strokeStyle="#DCDCDC";x.lineWidth=2;
-    rrect(x,cpad,y,cw,132,12);x.stroke();
-    x.beginPath();x.moveTo(cpad+hw,y);x.lineTo(cpad+hw,y+132);x.stroke();
+    rrect(x,cpad,y,cw,bh,12);x.stroke();
+    x.beginPath();x.moveTo(cpad+hw,y);x.lineTo(cpad+hw,y+bh);x.stroke();
     x.fillStyle=AZUL;x.font="400 21px Inter,Arial,sans-serif";
     x.fillText("Fecha de vencimiento",cpad+22,y+24);
     x.fillText("Monto",cpad+hw+22,y+24);
     x.font="700 28px Inter,Arial,sans-serif";
-    x.fillText(d2(vd.getDate())+"/"+d2(vd.getMonth()+1)+"/"+vd.getFullYear(),cpad+22,y+60);
-    x.fillText("MXN",cpad+hw+22,y+60);
-    x.fillText(montoTxt,cpad+hw+22,y+98);
+    x.fillText(d2(vd.getDate())+"/"+d2(vd.getMonth()+1)+"/"+vd.getFullYear(),cpad+22,y+56);
+    x.fillText("MXN",cpad+hw+22,y+56);
+    x.fillText(totalTxt,cpad+hw+22,y+90);
     x.fillStyle="#6E6E6E";x.font="400 18px Inter,Arial,sans-serif";
-    x.fillText(paresTxt+" · paga exacto",cpad+hw+22,y+104);
-    y+=132+30;
+    x.fillText(paresTxt,cpad+hw+22,y+126);
+    if(pagado>0){
+      x.fillText("Ya pagado $"+pagadoTxt,cpad+hw+22,y+150);
+      x.fillText("A pagar $"+aPagarTxt,cpad+hw+22,y+170);
+    }
+    y+=bh+30;
 
     x.textAlign="center";
     x.font="700 30px Inter,Arial,sans-serif";
