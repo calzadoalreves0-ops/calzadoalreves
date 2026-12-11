@@ -1173,22 +1173,22 @@ function pintarPedido(){
   $("#rtot").textContent=mxn(t);
   $("#renv").textContent=sel.length===1?"Envío: "+mxn(ENVIO)+" · agrega otro par y el envío va gratis":"";
   $("#rah").textContent=a>0?"Ahorro con pack: "+mxn(a):"";
-  /* barra y resumen: aparecen solo cuando ya hay pares elegidos */
+  barraPedido();
+  refrescaPago();
+}
+/* decide si se ve la barra de abajo: nunca dentro del panel de pedido, nunca con el pedido vacío */
+function barraPedido(){
   const bar=document.getElementById("barra");
   const btn=bar.querySelector(".dos");
   const res=document.getElementById("resumen");
-  if(sel.length){
-    bar.classList.add("tiene");
-    btn.textContent="Mi pedido · "+sel.length;
-    btn.style.display="block";
-    res.style.display="block";
-  }else{
-    bar.classList.remove("tiene");
-    btn.textContent="Mi pedido";
-    btn.style.display="none";
-    res.style.display="none";
-  }
-  refrescaPago();
+  const enCo=document.getElementById("co").classList.contains("on");
+  const hay=sel.length>0;
+  res.style.display=hay?"block":"none";
+  bar.style.display=enCo?"none":"flex";
+  const ver=hay&&!enCo;
+  bar.classList.toggle("tiene",ver);
+  btn.style.display=ver?"block":"none";
+  btn.textContent=hay?"Mi pedido · "+sel.length:"Mi pedido";
 }
 function abrir(p){
   actual=p;talla=null;foco=document.activeElement;
@@ -1259,6 +1259,7 @@ function cerrarCo(){
   $("#renueva").classList.remove("on","ambar");
   metodoSel=0;metTocado=false;elegir(0,false);
   clearInterval(relojT);clearTimeout(estT);
+  barraPedido();
 }
 function volverDatos(){
   paso(1);
@@ -1578,6 +1579,7 @@ function aPago(){
   metodo(metodoSel);
   pintaMet();
   paso(2);
+  barraPedido();
   $("#co").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function verPago(){
@@ -2046,6 +2048,7 @@ marcas.forEach((m,i)=>{
 
 $("#cta").onclick=()=>{
   $("#co").classList.add("on");
+  barraPedido();
   const e=estadoPago();
   if(e==="ok"&&document.getElementById("f1").value.trim()){aPago()}
   else{$("#co").scrollIntoView({behavior:"smooth"})}
