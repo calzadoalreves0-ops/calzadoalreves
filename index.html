@@ -350,8 +350,8 @@ footer a:hover{color:var(--gold-lite)}
 footer .fbl{margin-left:0;margin-top:10px}
 .legal{border-top:1px solid var(--dline);margin-top:26px;padding-top:16px;font-size:11.5px;opacity:.65}
 .sticky{position:fixed;left:0;right:0;bottom:0;background:#100D0B;border-top:1px solid var(--gold);padding:11px 16px;display:flex;gap:10px;align-items:center;z-index:50}
-.sticky a{flex:1;text-align:center;background:var(--wa);color:#08240F;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:14px;font-size:14px;font-weight:600;border-radius:4px}
-.sticky .dos{flex:0 0 auto;background:transparent;border:1px solid var(--gold);color:var(--gold);padding:14px 16px;font-size:13px;font-family:Oswald,sans-serif;text-transform:uppercase;cursor:pointer}
+.sticky a{flex:0 0 auto;text-align:center;background:transparent;border:1px solid var(--wa);color:var(--wa);font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:14px 16px;font-size:13px;font-weight:600;border-radius:4px}
+.sticky .dos{flex:1;display:block;text-align:center;background:var(--wa);color:#08240F;border:0;padding:14px;font-size:14px;font-weight:600;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;border-radius:4px}
 .ov{position:fixed;inset:0;background:rgba(10,8,6,.72);z-index:70;display:none;align-items:flex-end;justify-content:center}
 .ov.on{display:flex}
 @media(min-width:640px){.ov{align-items:center}}
@@ -724,8 +724,8 @@ body{background:#fff;padding:0}
 </footer>
 
 <div class="sticky">
-  <a href="https://wa.me/525522634924?text=Hola%2C%20quiero%20ver%20el%20cat%C3%A1logo">Escríbenos por WhatsApp</a>
-  <button class="dos" onclick="irPedido()">Pedido</button>
+  <button class="dos" onclick="irPedido()">Mi pedido</button>
+  <a href="https://wa.me/525522634924?text=Hola%2C%20quiero%20ver%20el%20cat%C3%A1logo">WhatsApp</a>
 </div>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt">
