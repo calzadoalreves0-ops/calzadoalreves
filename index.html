@@ -1690,7 +1690,6 @@ async function descargar(el){
   const aPagar=pagado>0?Math.max(0,totalOrd-pagado):totalOrd;
   const fmt=n=>n.toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2});
   const totalTxt=fmt(totalOrd), pagadoTxt=fmt(pagado), aPagarTxt=fmt(aPagar);
-  const paresTxt=sel.length+(sel.length===1?" par":" pares");
   const o=el.textContent;
   el.textContent="Generando…";
   el.disabled=true;
@@ -1728,7 +1727,7 @@ async function descargar(el){
     const cpad=pad+30, cw=W-pad*2-60, hw=cw/2;
     y+=34;
 
-    const bh=pagado>0?196:158;
+    const bh=pagado>0?176:158;
     x.textAlign="left";
     x.strokeStyle="#DCDCDC";x.lineWidth=2;
     rrect(x,cpad,y,cw,bh,12);x.stroke();
@@ -1740,11 +1739,10 @@ async function descargar(el){
     x.fillText(d2(vd.getDate())+"/"+d2(vd.getMonth()+1)+"/"+vd.getFullYear(),cpad+22,y+56);
     x.fillText("MXN",cpad+hw+22,y+56);
     x.fillText(totalTxt,cpad+hw+22,y+90);
-    x.fillStyle="#6E6E6E";x.font="400 18px Inter,Arial,sans-serif";
-    x.fillText(paresTxt,cpad+hw+22,y+126);
     if(pagado>0){
-      x.fillText("Ya pagado $"+pagadoTxt,cpad+hw+22,y+150);
-      x.fillText("A pagar $"+aPagarTxt,cpad+hw+22,y+170);
+      x.fillStyle="#6E6E6E";x.font="400 18px Inter,Arial,sans-serif";
+      x.fillText("Ya pagado $"+pagadoTxt,cpad+hw+22,y+126);
+      x.fillText("A pagar $"+aPagarTxt,cpad+hw+22,y+146);
     }
     y+=bh+30;
 
