@@ -102,9 +102,12 @@ nav a:hover{color:var(--gold-lite)}
 .resumen .rfijo{display:none;font-size:11px;color:var(--mut);margin:-4px 0 8px;line-height:1.4}
 .resumen.fijo .rfijo{display:block}
 .resumen.fijo li button{opacity:.35;cursor:not-allowed}
-.resumen .tot{display:flex;justify-content:space-between;font-size:14px;padding-top:9px;font-weight:600}
-.resumen .ah{font-size:11.5px;color:var(--ochre);font-weight:600}
-.resumen .env{font-size:11.5px;color:var(--mut)}
+body.enCo #grid .card button{opacity:.4}
+.resumen .tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;padding:12px 3px 3px;font-weight:600}
+.resumen .tot>span:first-child{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:500;flex:0 0 auto;padding-top:2px}
+.resumen .tot #rtot{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.resumen .ah{font-size:11.5px;color:var(--ochre);font-weight:600;line-height:1.45;padding:0 3px 5px}
+.resumen .env{font-size:11.5px;color:var(--mut);padding:0 3px 2px}
 .resumen .cta{width:100%;background:var(--carb);color:var(--paper);border:0;padding:14px;margin-top:10px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
 .co{display:none;background:#fff;border:1px solid var(--line);margin:18px 0 34px}
 .co.on{display:block}
@@ -751,8 +754,8 @@ body{background:#fff;padding:0}
       num · n nombre · b marca · p precio de venta · o precio de tienda (tachado)
       h horma · img foto
    2. num es solo la etiqueta visible; img es el archivo real.
-   3. El stock por talla se genera solo (stockDe). Si quieres forzar
-      una talla, cámbiala después del bloque PROD.forEach.
+   3. El stock por talla se genera solo (stockDe). Si un modelo se quiere
+      con números a mano, se le pone fijo:1 y se le escribe su propio stock.
    4. Imágenes necesarias en img/: hero.jpeg, logo.jpeg, og.png, oxxo.jpeg (QR),
       oxxo-pay.jpeg (logo), real1-4.jpeg y las fotos de producto.
    5. KEYP guarda el folio y su hora. No lo borres a mano.
@@ -780,24 +783,18 @@ const S=(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q)=>({22:a,22.5:b,23:c,23.5:d,24:e,24.5
 const SURTIDO=S(3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3);
 const ESCASO=S(1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1);
 
-/* stock por talla: fijo por modelo, con profundidad solo donde rota */
-function rnd(seed){
-  let s=seed>>>0;
-  return ()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};
-}
-function stockDe(num,escaso){
-  const r=rnd(parseInt(num,10)*2654435761);
-  const calientes=["01","02","03","07","10","13","22","25"];
-  const cal=calientes.includes(num);
+/* stock por talla: todas las tallas siempre disponibles, con fondo distinto
+   en cada modelo (2 a 4) y más carga al centro que en las puntas. Nunca deja
+   una talla en cero: la cifra solo se apaga cuando el cliente la consume. */
+function stockDe(num){
+  const i=Math.max(0,parseInt(num,10)-1);
+  const fondo=2+((i*5)%3);
+  const fuerte=24.5+((i*3)%7)*0.5;
   const o={};
-  TALLAS.forEach((t,i)=>{
-    const fuerte = i>=6 && i<=13;
-    const medio  = (i>=4 && i<=5) || (i>=14 && i<=15);
-    const q=r();
-    let n;
-    if(fuerte) n = cal ? 3+Math.floor(q*q*4) : escaso ? 1+Math.floor(q*3) : 2+Math.floor(q*3);
-    else if(medio) n = cal ? 2+Math.floor(q*2) : 1+Math.floor(q*2);
-    else n = 1+(q<.4?1:0);
+  TALLAS.forEach(t=>{
+    let n=Math.round(fondo-Math.abs(t-fuerte)*0.55);
+    if(n<1)n=1;
+    if(n>4)n=4;
     o[t]=n;
   });
   return o;
@@ -849,8 +846,7 @@ const PROD=[
  {num:"30",n:"Cloudsurfer Azul Pizarra / Blanco",b:"On",p:869,o:3499,h:"Horma fiel. Pide tu talla.",img:"img/30.jpeg",stock:{...SURTIDO}}
 ];
 PROD.forEach(p=>{
-  const escaso=Object.values(p.stock).every(v=>v===1);
-  p.stock=stockDe(p.num,escaso);
+  if(!p.fijo)p.stock=stockDe(p.num);
   p.base=Object.assign({},p.stock);
 });
 /* modelo 23 agotado a propósito */
@@ -1111,9 +1107,20 @@ function importe(){
 function bloqueado(){
   return generando||(!!pagoActual&&(estActual==="Enviado"||estActual==="Cancelado"));
 }
+/* con la ficha de pago abierta el pedido queda congelado */
+function enPago(){return $("#co").classList.contains("on")}
+function avisoFijo(que){
+  const av=$("#aviso");
+  av.classList.add("on");
+  av.textContent=que==="quitar"
+    ? "Ya estás en el pago. Para quitar un par, cierra el pedido con «Cerrar», edítalo y vuelve a abrirlo."
+    : "Ya estás en el pago. Para agregar un par, cierra el pedido con «Cerrar», agrégalo y vuelve a abrirlo.";
+  av.scrollIntoView({behavior:"smooth",block:"center"});
+}
 function guardar(){try{localStorage.setItem(KEY,JSON.stringify(sel))}catch(e){}}
 function guardarPago(p){try{localStorage.setItem(KEYP,JSON.stringify(p))}catch(e){}}
 function agregar(n,t){
+  if(enPago()){avisoFijo("agregar");return}
   const p=PROD.find(x=>x.n===n);
   if(!p||cuenta(n,t)>=p.stock[t])return;
   p.stock[t]--;
@@ -1132,13 +1139,7 @@ function quitar(i){
     return;
   }
   /* con la ficha de pago a la vista los pares quedan fijos */
-  if($("#co").classList.contains("on")){
-    const av=$("#aviso");
-    av.classList.add("on");
-    av.textContent="Ya estás en el pago. Para cambiar pares, cierra el pedido con «Cerrar» y edita tu resumen; luego lo abres otra vez.";
-    av.scrollIntoView({behavior:"smooth",block:"center"});
-    return;
-  }
+  if(enPago()){avisoFijo("quitar");return}
   const it=sel[i];const p=PROD.find(x=>x.n===it.n);
   if(p&&p.stock[it.talla]<p.base[it.talla])p.stock[it.talla]++;
   sel.splice(i,1);guardar();pintar();pintarPedido();
@@ -1188,16 +1189,17 @@ function pintarPedido(){
   barraPedido();
   refrescaPago();
 }
-/* decide qué se ve con el panel abierto: ni barra, ni botón de continuar, ni quitar pares */
+/* decide qué se ve con el panel abierto: ni barra, ni botón de continuar, ni editar pares */
 function barraPedido(){
   const bar=document.getElementById("barra");
   const btn=bar.querySelector(".dos");
   const res=document.getElementById("resumen");
   const cta=document.getElementById("cta");
-  const enCo=document.getElementById("co").classList.contains("on");
+  const enCo=enPago();
   const hay=sel.length>0;
   res.style.display=hay?"block":"none";
   res.classList.toggle("fijo",enCo);
+  document.body.classList.toggle("enCo",enCo);
   cta.style.display=enCo?"none":"block";
   bar.style.display=enCo?"none":"flex";
   const ver=hay&&!enCo;
@@ -1206,20 +1208,18 @@ function barraPedido(){
   btn.textContent=hay?"Mi pedido · "+sel.length:"Mi pedido";
 }
 function abrir(p){
+  if(enPago()){avisoFijo("agregar");return}
   actual=p;talla=null;foco=document.activeElement;
   $("#mt").textContent=p.n;
   $("#ms").innerHTML="<b>"+mxn(p.p)+"</b> el par · <s>"+mxn(p.o)+"</s> en tienda · <b>"+mxn(PACK)+"</b> los dos pares";
   $("#mh").textContent="Calidad original. "+p.h+" Viene con caja y etiquetas.";
-  const escasas=TALLAS.filter(t=>{const l=p.stock[t]-cuenta(p.n,t);return l>0&&l<=2}).length;
-  $("#me").textContent=escasas
-    ? escasas+(escasas===1?" talla queda":" tallas quedan")+" con 1 o 2 pares. Si no alcanzas la tuya, escríbenos por WhatsApp."
-    : "Tallas 22 a 30 disponibles en este modelo.";
+  $("#me").textContent="Manejamos todas las tallas, 22 a 30. Donde no alcanza, escríbenos y lo buscamos.";
   const mp=$("#mp");mp.innerHTML="";
   TALLAS.forEach(t=>{
     const libres=p.stock[t]-cuenta(p.n,t);
     const en=cuenta(p.n,t);
     const b=document.createElement("button");
-    b.innerHTML=t+"<i>"+(libres>0?libres:"—")+"</i>"+(en>0?"<u>en pedido</u>":(libres>0&&libres<=2?"<u>últimos</u>":""));
+    b.innerHTML=t+"<i>"+(libres<=0?"—":(libres<=2?libres:""))+"</i>"+(en>0?"<u>en pedido</u>":(libres>0&&libres<=2?"<u>último"+(libres===1?"":"s")+"</u>":""));
     if(en>0)b.classList.add("mine");
     b.disabled=libres<=0;
     b.onclick=()=>{[...mp.children].forEach(c=>c.classList.remove("sel"));b.classList.add("sel");talla=t;$("#ma").disabled=false};
@@ -1263,6 +1263,7 @@ function confirmar(){
     av.scrollIntoView({behavior:"smooth",block:"center"});
     return;
   }
+  if(enPago()){cerrar();avisoFijo("agregar");return}
   agregar(n,talla);
   cerrar();
   const et=[...document.querySelectorAll("#grid .num")].find(e=>e.textContent===n);
